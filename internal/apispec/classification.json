@@ -1,0 +1,3002 @@
+{
+ "DELETE /api/v4/access_control_policies/{policy_id}": {
+  "kind": "client-only",
+  "op": "DeleteAccessControlPolicy",
+  "reason": "attribute-based access control policies, whose rules are CEL expressions rather than a shape Terraform can usefully diff; reachable through the embedded Client4"
+ },
+ "DELETE /api/v4/access_control_policies/{policy_id}/unassign": {
+  "kind": "client-only",
+  "op": "UnassignAccessControlPolicyFromChannels",
+  "reason": "attribute-based access control policies, whose rules are CEL expressions rather than a shape Terraform can usefully diff; reachable through the embedded Client4"
+ },
+ "DELETE /api/v4/audit_logs/certificate": {
+  "kind": "client-only",
+  "op": "RemoveAuditLogCertificate",
+  "reason": "the audit log's TLS client certificate, reachable through the embedded Client4"
+ },
+ "DELETE /api/v4/brand/image": {
+  "kind": "resource",
+  "op": "DeleteBrandImage",
+  "target": "mattermost_brand_image"
+ },
+ "DELETE /api/v4/channels/{channel_id}": {
+  "kind": "resource",
+  "op": "DeleteChannel",
+  "target": "mattermost_channel"
+ },
+ "DELETE /api/v4/channels/{channel_id}/bookmarks/{bookmark_id}": {
+  "kind": "resource",
+  "op": "DeleteChannelBookmark",
+  "target": "mattermost_channel_bookmark"
+ },
+ "DELETE /api/v4/channels/{channel_id}/members/{user_id}": {
+  "kind": "resource",
+  "op": "RemoveUserFromChannel",
+  "target": "mattermost_channel_member"
+ },
+ "DELETE /api/v4/channels/{channel_id}/views/{view_id}": {
+  "kind": "not-configuration",
+  "op": "DeleteChannelView",
+  "reason": "saved channel views, which each person arranges for themselves"
+ },
+ "DELETE /api/v4/commands/{command_id}": {
+  "kind": "resource",
+  "op": "DeleteCommand",
+  "target": "mattermost_command"
+ },
+ "DELETE /api/v4/custom_profile_attributes/fields/{field_id}": {
+  "kind": "resource",
+  "op": "DeleteCPAField",
+  "target": "mattermost_custom_profile_attribute"
+ },
+ "DELETE /api/v4/data_retention/policies/{policy_id}": {
+  "kind": "resource",
+  "op": "DeleteDataRetentionPolicy",
+  "target": "mattermost_data_retention_policy"
+ },
+ "DELETE /api/v4/data_retention/policies/{policy_id}/channels": {
+  "kind": "client-only",
+  "op": "RemoveChannelsFromRetentionPolicy",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "DELETE /api/v4/data_retention/policies/{policy_id}/teams": {
+  "kind": "client-only",
+  "op": "RemoveTeamsFromRetentionPolicy",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "DELETE /api/v4/emoji/{emoji_id}": {
+  "kind": "resource",
+  "op": "DeleteEmoji",
+  "target": "mattermost_emoji"
+ },
+ "DELETE /api/v4/exports/{export_name}": {
+  "kind": "client-only",
+  "op": "DeleteExport",
+  "reason": "compliance exports and bulk import, which are long-running operations driven by mattermost_job and read through the embedded Client4"
+ },
+ "DELETE /api/v4/groups/{group_id}": {
+  "kind": "resource",
+  "op": "DeleteGroup",
+  "target": "mattermost_group"
+ },
+ "DELETE /api/v4/groups/{group_id}/channels/{channel_id}/link": {
+  "kind": "resource",
+  "op": "UnlinkGroupSyncableForChannel",
+  "target": "mattermost_group_channel"
+ },
+ "DELETE /api/v4/groups/{group_id}/members": {
+  "kind": "resource",
+  "op": "DeleteGroupMembers",
+  "target": "mattermost_group_member"
+ },
+ "DELETE /api/v4/groups/{group_id}/teams/{team_id}/link": {
+  "kind": "resource",
+  "op": "UnlinkGroupSyncableForTeam",
+  "target": "mattermost_group_team"
+ },
+ "DELETE /api/v4/hooks/incoming/{hook_id}": {
+  "kind": "resource",
+  "op": "DeleteIncomingWebhook",
+  "target": "mattermost_incoming_webhook"
+ },
+ "DELETE /api/v4/hooks/outgoing/{hook_id}": {
+  "kind": "resource",
+  "op": "DeleteOutgoingWebhook",
+  "target": "mattermost_outgoing_webhook"
+ },
+ "DELETE /api/v4/imports/{import_name}": {
+  "kind": "client-only",
+  "op": "DeleteImport",
+  "reason": "compliance exports and bulk import, which are long-running operations driven by mattermost_job and read through the embedded Client4"
+ },
+ "DELETE /api/v4/ldap/certificate/private": {
+  "kind": "client-only",
+  "op": "DeleteLdapPrivateCertificate",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "DELETE /api/v4/ldap/certificate/public": {
+  "kind": "client-only",
+  "op": "DeleteLdapPublicCertificate",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "DELETE /api/v4/ldap/groups/{remote_id}/link": {
+  "kind": "resource",
+  "op": "UnlinkLdapGroup",
+  "target": "mattermost_ldap_group_link"
+ },
+ "DELETE /api/v4/license": {
+  "kind": "resource",
+  "op": "RemoveLicenseFile",
+  "target": "mattermost_license"
+ },
+ "DELETE /api/v4/oauth/apps/{app_id}": {
+  "kind": "resource",
+  "op": "DeleteOAuthApp",
+  "target": "mattermost_oauth_app"
+ },
+ "DELETE /api/v4/oauth/outgoing_connections/{outgoing_oauth_connection_id}": {
+  "kind": "resource",
+  "op": "DeleteOutgoingOAuthConnection",
+  "target": "mattermost_outgoing_oauth_connection"
+ },
+ "DELETE /api/v4/plugins/{plugin_id}": {
+  "kind": "resource",
+  "op": "RemovePlugin",
+  "target": "mattermost_plugin"
+ },
+ "DELETE /api/v4/posts/schedule/{scheduled_post_id}": {
+  "kind": "resource",
+  "op": "DeleteScheduledPost",
+  "target": "mattermost_scheduled_post"
+ },
+ "DELETE /api/v4/posts/{post_id}": {
+  "kind": "resource",
+  "op": "DeletePost",
+  "target": "mattermost_post"
+ },
+ "DELETE /api/v4/posts/{post_id}/burn": {
+  "kind": "not-configuration",
+  "op": "BurnPost",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "DELETE /api/v4/properties/groups/{group_name}/{object_type}/fields/{field_id}": {
+  "kind": "client-only",
+  "op": "DeletePropertyField",
+  "reason": "the generic property store beneath custom profile attributes, which mattermost_custom_profile_attribute covers for the one group that has a stable meaning"
+ },
+ "DELETE /api/v4/recaps/{recap_id}": {
+  "kind": "not-configuration",
+  "op": "DeleteRecap",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "DELETE /api/v4/remotecluster/{remote_id}": {
+  "kind": "resource",
+  "op": "DeleteRemoteCluster",
+  "target": "mattermost_remote_cluster"
+ },
+ "DELETE /api/v4/saml/certificate/idp": {
+  "kind": "client-only",
+  "op": "DeleteSamlIdpCertificate",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "DELETE /api/v4/saml/certificate/private": {
+  "kind": "client-only",
+  "op": "DeleteSamlPrivateCertificate",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "DELETE /api/v4/saml/certificate/public": {
+  "kind": "client-only",
+  "op": "DeleteSamlPublicCertificate",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "DELETE /api/v4/scheduled_recaps/{scheduled_recap_id}": {
+  "kind": "not-configuration",
+  "op": "DeleteScheduledRecap",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "DELETE /api/v4/schemes/{scheme_id}": {
+  "kind": "resource",
+  "op": "DeleteScheme",
+  "target": "mattermost_scheme"
+ },
+ "DELETE /api/v4/server_busy": {
+  "kind": "client-only",
+  "op": "ClearServerBusy",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "DELETE /api/v4/system/e2e/ai_bridge": {
+  "kind": "not-configuration",
+  "op": "DeleteAIBridgeTestHelper",
+  "reason": "not an administrative endpoint: a socket, a test fixture, or client telemetry"
+ },
+ "DELETE /api/v4/teams/invites/email": {
+  "kind": "not-configuration",
+  "op": "InvalidateEmailInvites",
+  "reason": "sending an invitation, which is an act rather than a state to converge on"
+ },
+ "DELETE /api/v4/teams/{team_id}": {
+  "kind": "resource",
+  "op": "SoftDeleteTeam",
+  "target": "mattermost_team"
+ },
+ "DELETE /api/v4/teams/{team_id}/image": {
+  "kind": "resource",
+  "op": "RemoveTeamIcon",
+  "target": "mattermost_team_icon"
+ },
+ "DELETE /api/v4/teams/{team_id}/members/{user_id}": {
+  "kind": "resource",
+  "op": "RemoveTeamMember",
+  "target": "mattermost_team_member"
+ },
+ "DELETE /api/v4/users": {
+  "kind": "client-only",
+  "op": "PermanentDeleteAllUsers",
+  "reason": "restoring or erasing an archived object, which Terraform expresses by creating or destroying the resource instead"
+ },
+ "DELETE /api/v4/users/{user_id}": {
+  "kind": "resource",
+  "op": "DeleteUser",
+  "target": "mattermost_user"
+ },
+ "DELETE /api/v4/users/{user_id}/channels/{channel_id}/drafts": {
+  "kind": "not-configuration",
+  "op": "DeleteDraft",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "DELETE /api/v4/users/{user_id}/channels/{channel_id}/drafts/{thread_id}": {
+  "kind": "not-configuration",
+  "op": "DeleteDraftForThread",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "DELETE /api/v4/users/{user_id}/image": {
+  "kind": "resource",
+  "op": "SetDefaultProfileImage",
+  "target": "mattermost_user_profile_image"
+ },
+ "DELETE /api/v4/users/{user_id}/posts/{post_id}/ack": {
+  "kind": "not-configuration",
+  "op": "DeleteAcknowledgementForPost",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "DELETE /api/v4/users/{user_id}/posts/{post_id}/reactions/{emoji_name}": {
+  "kind": "resource",
+  "op": "DeleteReaction",
+  "target": "mattermost_reaction"
+ },
+ "DELETE /api/v4/users/{user_id}/status/custom": {
+  "kind": "not-configuration",
+  "op": "UnsetUserCustomStatus",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "DELETE /api/v4/users/{user_id}/status/custom/recent": {
+  "kind": "not-configuration",
+  "op": "RemoveRecentCustomStatus",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "DELETE /api/v4/users/{user_id}/teams/{team_id}/channels/categories/{category_id}": {
+  "kind": "resource",
+  "op": "RemoveSidebarCategoryForTeamForUser",
+  "target": "mattermost_sidebar_category"
+ },
+ "DELETE /api/v4/users/{user_id}/teams/{team_id}/threads/{thread_id}/following": {
+  "kind": "not-configuration",
+  "op": "StopFollowingThread",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "GET /.well-known/oauth-authorization-server": {
+  "kind": "client-only",
+  "op": "GetAuthorizationServerMetadata",
+  "reason": "the OAuth protocol surface around the applications mattermost_oauth_app declares"
+ },
+ "GET /api/v4/access_control_policies/cel/autocomplete/fields": {
+  "kind": "not-configuration",
+  "op": "GetAccessControlPolicyAutocompleteFields",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "GET /api/v4/access_control_policies/{policy_id}": {
+  "kind": "client-only",
+  "op": "GetAccessControlPolicy",
+  "reason": "attribute-based access control policies, whose rules are CEL expressions rather than a shape Terraform can usefully diff; reachable through the embedded Client4"
+ },
+ "GET /api/v4/access_control_policies/{policy_id}/activate": {
+  "kind": "not-configuration",
+  "op": "UpdateAccessControlPolicyActiveStatus",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "GET /api/v4/access_control_policies/{policy_id}/resources/channels": {
+  "kind": "client-only",
+  "op": "GetChannelsForAccessControlPolicy",
+  "reason": "attribute-based access control policies, whose rules are CEL expressions rather than a shape Terraform can usefully diff; reachable through the embedded Client4"
+ },
+ "GET /api/v4/agents": {
+  "kind": "not-configuration",
+  "op": "GetAgents",
+  "reason": "the AI assistant, whose state is per-person and per-conversation"
+ },
+ "GET /api/v4/agents/status": {
+  "kind": "not-configuration",
+  "op": "GetAgentsStatus",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "GET /api/v4/analytics/old": {
+  "kind": "client-only",
+  "op": "GetAnalyticsOld",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "GET /api/v4/audits": {
+  "kind": "client-only",
+  "op": "GetAudits",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "GET /api/v4/bots": {
+  "kind": "datasource",
+  "op": "GetBots",
+  "target": "mattermost_bots"
+ },
+ "GET /api/v4/bots/{bot_user_id}": {
+  "kind": "resource",
+  "op": "GetBot",
+  "target": "mattermost_bot"
+ },
+ "GET /api/v4/brand/image": {
+  "kind": "client-only",
+  "op": "GetBrandImage",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/channels": {
+  "kind": "datasource",
+  "op": "GetAllChannels",
+  "target": "mattermost_channels"
+ },
+ "GET /api/v4/channels/{channel_id}": {
+  "kind": "resource",
+  "op": "GetChannel",
+  "target": "mattermost_channel"
+ },
+ "GET /api/v4/channels/{channel_id}/access_control/attributes": {
+  "kind": "client-only",
+  "op": "GetChannelAccessControlAttributes",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/channels/{channel_id}/bookmarks": {
+  "kind": "resource",
+  "op": "ListChannelBookmarksForChannel",
+  "target": "mattermost_channel_bookmark"
+ },
+ "GET /api/v4/channels/{channel_id}/common_teams": {
+  "kind": "client-only",
+  "op": "GetGroupMessageMembersCommonTeams",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/channels/{channel_id}/groups": {
+  "kind": "client-only",
+  "op": "GetGroupsByChannel",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/channels/{channel_id}/member_counts_by_group": {
+  "kind": "client-only",
+  "op": "GetChannelMemberCountsByGroup",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/channels/{channel_id}/members": {
+  "kind": "datasource",
+  "op": "GetChannelMembers",
+  "target": "mattermost_channel_members"
+ },
+ "GET /api/v4/channels/{channel_id}/members/{user_id}": {
+  "kind": "resource",
+  "op": "GetChannelMember",
+  "target": "mattermost_channel_member"
+ },
+ "GET /api/v4/channels/{channel_id}/members_minus_group_members": {
+  "kind": "client-only",
+  "op": "ChannelMembersMinusGroupMembers",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/channels/{channel_id}/moderations": {
+  "kind": "resource",
+  "op": "GetChannelModerations",
+  "target": "mattermost_channel_moderation"
+ },
+ "GET /api/v4/channels/{channel_id}/pinned": {
+  "kind": "client-only",
+  "op": "GetPinnedPosts",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/channels/{channel_id}/posts": {
+  "kind": "client-only",
+  "op": "GetPostsForChannel",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/channels/{channel_id}/stats": {
+  "kind": "client-only",
+  "op": "GetChannelStats",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/channels/{channel_id}/timezones": {
+  "kind": "client-only",
+  "op": "GetChannelMembersTimezones",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/channels/{channel_id}/views": {
+  "kind": "not-configuration",
+  "op": "ListChannelViews",
+  "reason": "saved channel views, which each person arranges for themselves"
+ },
+ "GET /api/v4/channels/{channel_id}/views/{view_id}": {
+  "kind": "not-configuration",
+  "op": "GetChannelView",
+  "reason": "saved channel views, which each person arranges for themselves"
+ },
+ "GET /api/v4/channels/{channel_id}/views/{view_id}/posts": {
+  "kind": "not-configuration",
+  "op": "GetPostsForView",
+  "reason": "saved channel views, which each person arranges for themselves"
+ },
+ "GET /api/v4/cloud/check-cws-connection": {
+  "kind": "not-configuration",
+  "op": "CheckCWSConnection",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "GET /api/v4/cloud/customer": {
+  "kind": "not-configuration",
+  "op": "GetCloudCustomer",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "GET /api/v4/cloud/installation": {
+  "kind": "not-configuration",
+  "op": "GetEndpointForInstallationInformation",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "GET /api/v4/cloud/limits": {
+  "kind": "not-configuration",
+  "op": "GetCloudLimits",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "GET /api/v4/cloud/preview/modal_data": {
+  "kind": "not-configuration",
+  "op": "GetPreviewModalData",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "GET /api/v4/cloud/products": {
+  "kind": "not-configuration",
+  "op": "GetCloudProducts",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "GET /api/v4/cloud/subscription": {
+  "kind": "not-configuration",
+  "op": "GetSubscription",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "GET /api/v4/cloud/subscription/invoices": {
+  "kind": "not-configuration",
+  "op": "GetInvoicesForSubscription",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "GET /api/v4/cloud/subscription/invoices/{invoice_id}/pdf": {
+  "kind": "not-configuration",
+  "op": "GetInvoiceForSubscriptionAsPdf",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "GET /api/v4/cluster/status": {
+  "kind": "not-configuration",
+  "op": "GetClusterStatus",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "GET /api/v4/commands": {
+  "kind": "datasource",
+  "op": "ListCommands",
+  "target": "mattermost_commands"
+ },
+ "GET /api/v4/commands/{command_id}": {
+  "kind": "resource",
+  "op": "GetCommandById",
+  "target": "mattermost_command"
+ },
+ "GET /api/v4/compliance/reports": {
+  "kind": "client-only",
+  "op": "GetComplianceReports",
+  "reason": "compliance exports and bulk import, which are long-running operations driven by mattermost_job and read through the embedded Client4"
+ },
+ "GET /api/v4/compliance/reports/{report_id}": {
+  "kind": "client-only",
+  "op": "GetComplianceReport",
+  "reason": "compliance exports and bulk import, which are long-running operations driven by mattermost_job and read through the embedded Client4"
+ },
+ "GET /api/v4/compliance/reports/{report_id}/download": {
+  "kind": "client-only",
+  "op": "DownloadComplianceReport",
+  "reason": "compliance exports and bulk import, which are long-running operations driven by mattermost_job and read through the embedded Client4"
+ },
+ "GET /api/v4/config": {
+  "kind": "resource",
+  "op": "GetConfig",
+  "target": "mattermost_config"
+ },
+ "GET /api/v4/config/client": {
+  "kind": "client-only",
+  "op": "GetClientConfig",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/config/environment": {
+  "kind": "client-only",
+  "op": "GetEnvironmentConfig",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/content_flagging/config": {
+  "kind": "not-configuration",
+  "op": "GetCFConfig",
+  "reason": "the content moderation queue, which reviewers work through post by post"
+ },
+ "GET /api/v4/content_flagging/fields": {
+  "kind": "not-configuration",
+  "op": "GetCFFields",
+  "reason": "the content moderation queue, which reviewers work through post by post"
+ },
+ "GET /api/v4/content_flagging/flag/config": {
+  "kind": "not-configuration",
+  "op": "GetCFFlagConfig",
+  "reason": "the content moderation queue, which reviewers work through post by post"
+ },
+ "GET /api/v4/content_flagging/post/{post_id}": {
+  "kind": "not-configuration",
+  "op": "GetCFPost",
+  "reason": "the content moderation queue, which reviewers work through post by post"
+ },
+ "GET /api/v4/content_flagging/post/{post_id}/field_values": {
+  "kind": "not-configuration",
+  "op": "GetCFPostFieldValues",
+  "reason": "the content moderation queue, which reviewers work through post by post"
+ },
+ "GET /api/v4/content_flagging/team/{team_id}/reviewers/search": {
+  "kind": "not-configuration",
+  "op": "SearchCFTeamReviewers",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "GET /api/v4/content_flagging/team/{team_id}/status": {
+  "kind": "not-configuration",
+  "op": "GetCFTeamStatus",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "GET /api/v4/custom_profile_attributes/fields": {
+  "kind": "resource",
+  "op": "ListAllCPAFields",
+  "target": "mattermost_custom_profile_attribute"
+ },
+ "GET /api/v4/custom_profile_attributes/group": {
+  "kind": "client-only",
+  "op": "GetCPAGroup",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/data_retention/policies": {
+  "kind": "client-only",
+  "op": "GetDataRetentionPolicies",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/data_retention/policies/{policy_id}": {
+  "kind": "resource",
+  "op": "GetDataRetentionPolicyByID",
+  "target": "mattermost_data_retention_policy"
+ },
+ "GET /api/v4/data_retention/policies/{policy_id}/channels": {
+  "kind": "resource",
+  "op": "GetChannelsForRetentionPolicy",
+  "target": "mattermost_data_retention_policy"
+ },
+ "GET /api/v4/data_retention/policies/{policy_id}/teams": {
+  "kind": "resource",
+  "op": "GetTeamsForRetentionPolicy",
+  "target": "mattermost_data_retention_policy"
+ },
+ "GET /api/v4/data_retention/policies_count": {
+  "kind": "client-only",
+  "op": "GetDataRetentionPoliciesCount",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/data_retention/policy": {
+  "kind": "client-only",
+  "op": "GetDataRetentionPolicy",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/emoji": {
+  "kind": "datasource",
+  "op": "GetEmojiList",
+  "target": "mattermost_emojis"
+ },
+ "GET /api/v4/emoji/autocomplete": {
+  "kind": "not-configuration",
+  "op": "AutocompleteEmoji",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "GET /api/v4/emoji/name/{emoji_name}": {
+  "kind": "datasource",
+  "op": "GetEmojiByName",
+  "target": "mattermost_emoji"
+ },
+ "GET /api/v4/emoji/{emoji_id}": {
+  "kind": "resource",
+  "op": "GetEmoji",
+  "target": "mattermost_emoji"
+ },
+ "GET /api/v4/emoji/{emoji_id}/image": {
+  "kind": "client-only",
+  "op": "GetEmojiImage",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/exports": {
+  "kind": "client-only",
+  "op": "ListExports",
+  "reason": "compliance exports and bulk import, which are long-running operations driven by mattermost_job and read through the embedded Client4"
+ },
+ "GET /api/v4/exports/{export_name}": {
+  "kind": "client-only",
+  "op": "DownloadExport",
+  "reason": "compliance exports and bulk import, which are long-running operations driven by mattermost_job and read through the embedded Client4"
+ },
+ "GET /api/v4/files/{file_id}": {
+  "kind": "not-configuration",
+  "op": "GetFile",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "GET /api/v4/files/{file_id}/info": {
+  "kind": "not-configuration",
+  "op": "GetFileInfo",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "GET /api/v4/files/{file_id}/link": {
+  "kind": "not-configuration",
+  "op": "GetFileLink",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "GET /api/v4/files/{file_id}/preview": {
+  "kind": "not-configuration",
+  "op": "GetFilePreview",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "GET /api/v4/files/{file_id}/thumbnail": {
+  "kind": "not-configuration",
+  "op": "GetFileThumbnail",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "GET /api/v4/groups": {
+  "kind": "datasource",
+  "op": "GetGroups",
+  "target": "mattermost_groups"
+ },
+ "GET /api/v4/groups/{group_id}": {
+  "kind": "resource",
+  "op": "GetGroup",
+  "target": "mattermost_group"
+ },
+ "GET /api/v4/groups/{group_id}/channels": {
+  "kind": "client-only",
+  "op": "GetGroupSyncablesChannels",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/groups/{group_id}/channels/{channel_id}": {
+  "kind": "resource",
+  "op": "GetGroupSyncableForChannelId",
+  "target": "mattermost_group_channel"
+ },
+ "GET /api/v4/groups/{group_id}/members": {
+  "kind": "resource",
+  "op": "GetGroupUsers",
+  "target": "mattermost_group_member"
+ },
+ "GET /api/v4/groups/{group_id}/stats": {
+  "kind": "client-only",
+  "op": "GetGroupStats",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/groups/{group_id}/teams": {
+  "kind": "client-only",
+  "op": "GetGroupSyncablesTeams",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/groups/{group_id}/teams/{team_id}": {
+  "kind": "resource",
+  "op": "GetGroupSyncableForTeamId",
+  "target": "mattermost_group_team"
+ },
+ "GET /api/v4/hooks/incoming": {
+  "kind": "datasource",
+  "op": "GetIncomingWebhooks",
+  "target": "mattermost_incoming_webhooks"
+ },
+ "GET /api/v4/hooks/incoming/{hook_id}": {
+  "kind": "resource",
+  "op": "GetIncomingWebhook",
+  "target": "mattermost_incoming_webhook"
+ },
+ "GET /api/v4/hooks/outgoing": {
+  "kind": "datasource",
+  "op": "GetOutgoingWebhooks",
+  "target": "mattermost_outgoing_webhooks"
+ },
+ "GET /api/v4/hooks/outgoing/{hook_id}": {
+  "kind": "resource",
+  "op": "GetOutgoingWebhook",
+  "target": "mattermost_outgoing_webhook"
+ },
+ "GET /api/v4/hosted_customer/signup_available": {
+  "kind": "not-configuration",
+  "op": "HostedCustomerSignupAvailable",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "GET /api/v4/image": {
+  "kind": "client-only",
+  "op": "GetImageByUrl",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "GET /api/v4/imports": {
+  "kind": "client-only",
+  "op": "ListImports",
+  "reason": "compliance exports and bulk import, which are long-running operations driven by mattermost_job and read through the embedded Client4"
+ },
+ "GET /api/v4/ip_filtering": {
+  "kind": "not-configuration",
+  "op": "GetIPFilters",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "GET /api/v4/ip_filtering/my_ip": {
+  "kind": "not-configuration",
+  "op": "MyIP",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "GET /api/v4/jobs": {
+  "kind": "client-only",
+  "op": "GetJobs",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/jobs/type/{job_type}": {
+  "kind": "client-only",
+  "op": "GetJobsByType",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/jobs/{job_id}": {
+  "kind": "resource",
+  "op": "GetJob",
+  "target": "mattermost_job"
+ },
+ "GET /api/v4/jobs/{job_id}/download": {
+  "kind": "client-only",
+  "op": "DownloadJob",
+  "reason": "downloading a finished job's output, reachable through the embedded Client4"
+ },
+ "GET /api/v4/latest_version": {
+  "kind": "client-only",
+  "op": "GetLatestVersion",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "GET /api/v4/ldap/groups": {
+  "kind": "client-only",
+  "op": "GetLdapGroups",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/license/client": {
+  "kind": "datasource",
+  "op": "GetClientLicense",
+  "target": "mattermost_license"
+ },
+ "GET /api/v4/license/load_metric": {
+  "kind": "client-only",
+  "op": "GetLicenseLoadMetric",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "GET /api/v4/limits/server": {
+  "kind": "client-only",
+  "op": "GetServerLimits",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "GET /api/v4/llmservices": {
+  "kind": "not-configuration",
+  "op": "GetLLMServices",
+  "reason": "the AI assistant, whose state is per-person and per-conversation"
+ },
+ "GET /api/v4/logs": {
+  "kind": "client-only",
+  "op": "GetLogs",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "GET /api/v4/logs/download": {
+  "kind": "client-only",
+  "op": "DownloadSystemLogs",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "GET /api/v4/oauth/apps": {
+  "kind": "datasource",
+  "op": "GetOAuthApps",
+  "target": "mattermost_oauth_apps"
+ },
+ "GET /api/v4/oauth/apps/{app_id}": {
+  "kind": "resource",
+  "op": "GetOAuthApp",
+  "target": "mattermost_oauth_app"
+ },
+ "GET /api/v4/oauth/apps/{app_id}/info": {
+  "kind": "client-only",
+  "op": "GetOAuthAppInfo",
+  "reason": "the OAuth protocol surface around the applications mattermost_oauth_app declares"
+ },
+ "GET /api/v4/oauth/outgoing_connections": {
+  "kind": "client-only",
+  "op": "ListOutgoingOAuthConnections",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/oauth/outgoing_connections/{outgoing_oauth_connection_id}": {
+  "kind": "resource",
+  "op": "GetOutgoingOAuthConnection",
+  "target": "mattermost_outgoing_oauth_connection"
+ },
+ "GET /api/v4/plugins": {
+  "kind": "resource",
+  "op": "GetPlugins",
+  "target": "mattermost_plugin"
+ },
+ "GET /api/v4/plugins/marketplace": {
+  "kind": "client-only",
+  "op": "GetMarketplacePlugins",
+  "reason": "the plugin marketplace and runtime, reachable through the embedded Client4"
+ },
+ "GET /api/v4/plugins/marketplace/first_admin_visit": {
+  "kind": "client-only",
+  "op": "GetMarketplaceVisitedByAdmin",
+  "reason": "the plugin marketplace and runtime, reachable through the embedded Client4"
+ },
+ "GET /api/v4/plugins/statuses": {
+  "kind": "datasource",
+  "op": "GetPluginStatuses",
+  "target": "mattermost_plugins"
+ },
+ "GET /api/v4/plugins/webapp": {
+  "kind": "client-only",
+  "op": "GetWebappPlugins",
+  "reason": "the plugin marketplace and runtime, reachable through the embedded Client4"
+ },
+ "GET /api/v4/posts/scheduled/team/{team_id}": {
+  "kind": "resource",
+  "op": "GetUserScheduledPosts",
+  "target": "mattermost_scheduled_post"
+ },
+ "GET /api/v4/posts/{post_id}": {
+  "kind": "resource",
+  "op": "GetPost",
+  "target": "mattermost_post"
+ },
+ "GET /api/v4/posts/{post_id}/edit_history": {
+  "kind": "not-configuration",
+  "op": "GetEditHistoryForPost",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "GET /api/v4/posts/{post_id}/files/info": {
+  "kind": "client-only",
+  "op": "GetFileInfosForPost",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/posts/{post_id}/info": {
+  "kind": "client-only",
+  "op": "GetPostInfo",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/posts/{post_id}/reactions": {
+  "kind": "resource",
+  "op": "GetReactions",
+  "target": "mattermost_reaction"
+ },
+ "GET /api/v4/posts/{post_id}/reveal": {
+  "kind": "not-configuration",
+  "op": "RevealPost",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "GET /api/v4/posts/{post_id}/thread": {
+  "kind": "not-configuration",
+  "op": "GetPostThread",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "GET /api/v4/properties/groups/{group_name}/system/values": {
+  "kind": "client-only",
+  "op": "GetSystemPropertyValues",
+  "reason": "the generic property store beneath custom profile attributes, which mattermost_custom_profile_attribute covers for the one group that has a stable meaning"
+ },
+ "GET /api/v4/properties/groups/{group_name}/{object_type}/fields": {
+  "kind": "client-only",
+  "op": "GetPropertyFields",
+  "reason": "the generic property store beneath custom profile attributes, which mattermost_custom_profile_attribute covers for the one group that has a stable meaning"
+ },
+ "GET /api/v4/properties/groups/{group_name}/{object_type}/values/{target_id}": {
+  "kind": "client-only",
+  "op": "GetPropertyValues",
+  "reason": "the generic property store beneath custom profile attributes, which mattermost_custom_profile_attribute covers for the one group that has a stable meaning"
+ },
+ "GET /api/v4/recaps": {
+  "kind": "not-configuration",
+  "op": "GetRecapsForUser",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "GET /api/v4/recaps/limit_status": {
+  "kind": "not-configuration",
+  "op": "GetRecapLimitStatus",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "GET /api/v4/recaps/{recap_id}": {
+  "kind": "not-configuration",
+  "op": "GetRecap",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "GET /api/v4/redirect_location": {
+  "kind": "client-only",
+  "op": "GetRedirectLocation",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "GET /api/v4/remotecluster": {
+  "kind": "client-only",
+  "op": "GetRemoteClusters",
+  "reason": "the rest of the connected-deployment protocol, which the two deployments speak to each other rather than an administrator driving"
+ },
+ "GET /api/v4/remotecluster/{remote_id}": {
+  "kind": "resource",
+  "op": "GetRemoteCluster",
+  "target": "mattermost_remote_cluster"
+ },
+ "GET /api/v4/remotecluster/{remote_id}/sharedchannelremotes": {
+  "kind": "resource",
+  "op": "GetSharedChannelRemotesByRemoteCluster",
+  "target": "mattermost_shared_channel_remote"
+ },
+ "GET /api/v4/reports/users": {
+  "kind": "client-only",
+  "op": "GetUsersForReporting",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "GET /api/v4/reports/users/count": {
+  "kind": "client-only",
+  "op": "GetUserCountForReporting",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "GET /api/v4/roles": {
+  "kind": "datasource",
+  "op": "GetAllRoles",
+  "target": "mattermost_roles"
+ },
+ "GET /api/v4/roles/name/{role_name}": {
+  "kind": "resource",
+  "op": "GetRoleByName",
+  "target": "mattermost_role"
+ },
+ "GET /api/v4/roles/{role_id}": {
+  "kind": "resource",
+  "op": "GetRole",
+  "target": "mattermost_role"
+ },
+ "GET /api/v4/saml/certificate/status": {
+  "kind": "not-configuration",
+  "op": "GetSamlCertificateStatus",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "GET /api/v4/saml/metadata": {
+  "kind": "client-only",
+  "op": "GetSamlMetadata",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "GET /api/v4/scheduled_recaps": {
+  "kind": "not-configuration",
+  "op": "GetScheduledRecaps",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "GET /api/v4/scheduled_recaps/{scheduled_recap_id}": {
+  "kind": "not-configuration",
+  "op": "GetScheduledRecap",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "GET /api/v4/schemes": {
+  "kind": "datasource",
+  "op": "GetSchemes",
+  "target": "mattermost_schemes"
+ },
+ "GET /api/v4/schemes/{scheme_id}": {
+  "kind": "resource",
+  "op": "GetScheme",
+  "target": "mattermost_scheme"
+ },
+ "GET /api/v4/schemes/{scheme_id}/channels": {
+  "kind": "client-only",
+  "op": "GetChannelsForScheme",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/schemes/{scheme_id}/teams": {
+  "kind": "client-only",
+  "op": "GetTeamsForScheme",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/server_busy": {
+  "kind": "client-only",
+  "op": "GetServerBusyExpires",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "GET /api/v4/sharedchannels/remote_info/{remote_id}": {
+  "kind": "client-only",
+  "op": "GetRemoteClusterInfo",
+  "reason": "the rest of the connected-deployment protocol, which the two deployments speak to each other rather than an administrator driving"
+ },
+ "GET /api/v4/sharedchannels/users/{user_id}/can_dm/{other_user_id}": {
+  "kind": "client-only",
+  "op": "CanUserDirectMessage",
+  "reason": "the rest of the connected-deployment protocol, which the two deployments speak to each other rather than an administrator driving"
+ },
+ "GET /api/v4/sharedchannels/{channel_id}/remotes": {
+  "kind": "client-only",
+  "op": "GetSharedChannelRemotes",
+  "reason": "the rest of the connected-deployment protocol, which the two deployments speak to each other rather than an administrator driving"
+ },
+ "GET /api/v4/sharedchannels/{team_id}": {
+  "kind": "client-only",
+  "op": "GetAllSharedChannels",
+  "reason": "the rest of the connected-deployment protocol, which the two deployments speak to each other rather than an administrator driving"
+ },
+ "GET /api/v4/system/e2e/ai_bridge": {
+  "kind": "not-configuration",
+  "op": "GetAIBridgeTestHelper",
+  "reason": "not an administrative endpoint: a socket, a test fixture, or client telemetry"
+ },
+ "GET /api/v4/system/notices/{team_id}": {
+  "kind": "client-only",
+  "op": "GetNotices",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "GET /api/v4/system/onboarding/complete": {
+  "kind": "client-only",
+  "op": "GetOnboardingComplete",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "GET /api/v4/system/ping": {
+  "kind": "datasource",
+  "op": "GetPing",
+  "target": "mattermost_server"
+ },
+ "GET /api/v4/system/schema/version": {
+  "kind": "client-only",
+  "op": "GetAppliedSchemaMigrations",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "GET /api/v4/system/support_packet": {
+  "kind": "client-only",
+  "op": "GenerateSupportPacket",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "GET /api/v4/system/timezones": {
+  "kind": "client-only",
+  "op": "GetSupportedTimezone",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "GET /api/v4/teams": {
+  "kind": "datasource",
+  "op": "GetAllTeams",
+  "target": "mattermost_teams"
+ },
+ "GET /api/v4/teams/invite/{invite_id}": {
+  "kind": "not-configuration",
+  "op": "GetTeamInviteInfo",
+  "reason": "sending an invitation, which is an act rather than a state to converge on"
+ },
+ "GET /api/v4/teams/name/{team_name}": {
+  "kind": "datasource",
+  "op": "GetTeamByName",
+  "target": "mattermost_team"
+ },
+ "GET /api/v4/teams/name/{team_name}/channels/name/{channel_name}": {
+  "kind": "client-only",
+  "op": "GetChannelByNameForTeamName",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/teams/name/{team_name}/exists": {
+  "kind": "client-only",
+  "op": "TeamExists",
+  "reason": "an existence check, which the mattermost_team data source subsumes"
+ },
+ "GET /api/v4/teams/{team_id}": {
+  "kind": "resource",
+  "op": "GetTeam",
+  "target": "mattermost_team"
+ },
+ "GET /api/v4/teams/{team_id}/access_control/attributes": {
+  "kind": "client-only",
+  "op": "GetTeamAccessControlAttributes",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/teams/{team_id}/access_control/policy": {
+  "kind": "client-only",
+  "op": "GetTeamAccessControlPolicy",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/teams/{team_id}/channels": {
+  "kind": "datasource",
+  "op": "GetPublicChannelsForTeam",
+  "target": "mattermost_channels"
+ },
+ "GET /api/v4/teams/{team_id}/channels/autocomplete": {
+  "kind": "not-configuration",
+  "op": "AutocompleteChannelsForTeam",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "GET /api/v4/teams/{team_id}/channels/deleted": {
+  "kind": "client-only",
+  "op": "GetDeletedChannelsForTeam",
+  "reason": "restoring or erasing an archived object, which Terraform expresses by creating or destroying the resource instead"
+ },
+ "GET /api/v4/teams/{team_id}/channels/managed_categories": {
+  "kind": "client-only",
+  "op": "GetManagedCategories",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/teams/{team_id}/channels/name/{channel_name}": {
+  "kind": "datasource",
+  "op": "GetChannelByName",
+  "target": "mattermost_channel"
+ },
+ "GET /api/v4/teams/{team_id}/channels/private": {
+  "kind": "client-only",
+  "op": "GetPrivateChannelsForTeam",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/teams/{team_id}/channels/recommended": {
+  "kind": "client-only",
+  "op": "GetRecommendedChannelsForTeam",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/teams/{team_id}/channels/search_autocomplete": {
+  "kind": "not-configuration",
+  "op": "AutocompleteChannelsForTeamForSearch",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "GET /api/v4/teams/{team_id}/commands/autocomplete": {
+  "kind": "not-configuration",
+  "op": "ListAutocompleteCommands",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "GET /api/v4/teams/{team_id}/commands/autocomplete_suggestions": {
+  "kind": "not-configuration",
+  "op": "ListCommandAutocompleteSuggestions",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "GET /api/v4/teams/{team_id}/groups": {
+  "kind": "client-only",
+  "op": "GetGroupsByTeam",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/teams/{team_id}/groups_by_channels": {
+  "kind": "client-only",
+  "op": "GetGroupsAssociatedToChannelsByTeam",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/teams/{team_id}/image": {
+  "kind": "client-only",
+  "op": "GetTeamIcon",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/teams/{team_id}/members": {
+  "kind": "datasource",
+  "op": "GetTeamMembers",
+  "target": "mattermost_team_members"
+ },
+ "GET /api/v4/teams/{team_id}/members/{user_id}": {
+  "kind": "resource",
+  "op": "GetTeamMember",
+  "target": "mattermost_team_member"
+ },
+ "GET /api/v4/teams/{team_id}/members_minus_group_members": {
+  "kind": "client-only",
+  "op": "TeamMembersMinusGroupMembers",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/teams/{team_id}/stats": {
+  "kind": "client-only",
+  "op": "GetTeamStats",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/terms_of_service": {
+  "kind": "resource",
+  "op": "GetTermsOfService",
+  "target": "mattermost_terms_of_service"
+ },
+ "GET /api/v4/trial-license/prev": {
+  "kind": "client-only",
+  "op": "GetPrevTrialLicense",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "GET /api/v4/upgrade_to_enterprise/allowed": {
+  "kind": "client-only",
+  "op": "IsAllowedToUpgradeToEnterprise",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "GET /api/v4/upgrade_to_enterprise/status": {
+  "kind": "not-configuration",
+  "op": "UpgradeToEnterpriseStatus",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "GET /api/v4/uploads/{upload_id}": {
+  "kind": "not-configuration",
+  "op": "GetUpload",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "GET /api/v4/usage/posts": {
+  "kind": "client-only",
+  "op": "GetPostsUsage",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "GET /api/v4/usage/storage": {
+  "kind": "client-only",
+  "op": "GetStorageUsage",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "GET /api/v4/usage/teams": {
+  "kind": "client-only",
+  "op": "GetTeamsUsage",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "GET /api/v4/users": {
+  "kind": "datasource",
+  "op": "GetUsers",
+  "target": "mattermost_users"
+ },
+ "GET /api/v4/users/auth_data": {
+  "kind": "client-only",
+  "op": "GetUserByAuthData",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/autocomplete": {
+  "kind": "not-configuration",
+  "op": "AutocompleteUsers",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "GET /api/v4/users/email/{email}": {
+  "kind": "datasource",
+  "op": "GetUserByEmail",
+  "target": "mattermost_user"
+ },
+ "GET /api/v4/users/invalid_emails": {
+  "kind": "client-only",
+  "op": "GetUsersWithInvalidEmails",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/known": {
+  "kind": "client-only",
+  "op": "GetKnownUsers",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/sessions/attributes/manifest": {
+  "kind": "client-only",
+  "op": "GetSessionAttributesManifest",
+  "reason": "session management, which is an act on a live login rather than a state to declare"
+ },
+ "GET /api/v4/users/stats": {
+  "kind": "client-only",
+  "op": "GetTotalUsersStats",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/stats/filtered": {
+  "kind": "client-only",
+  "op": "GetTotalUsersStatsFiltered",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/tokens": {
+  "kind": "client-only",
+  "op": "GetUserAccessTokens",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/tokens/non_compliant/count": {
+  "kind": "client-only",
+  "op": "GetNonCompliantUserAccessTokenCount",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/tokens/{token_id}": {
+  "kind": "resource",
+  "op": "GetUserAccessToken",
+  "target": "mattermost_user_access_token"
+ },
+ "GET /api/v4/users/username/{username}": {
+  "kind": "datasource",
+  "op": "GetUserByUsername",
+  "target": "mattermost_user"
+ },
+ "GET /api/v4/users/{user_id}": {
+  "kind": "resource",
+  "op": "GetUser",
+  "target": "mattermost_user, mattermost_me"
+ },
+ "GET /api/v4/users/{user_id}/audits": {
+  "kind": "client-only",
+  "op": "GetUserAudits",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "GET /api/v4/users/{user_id}/channel_members": {
+  "kind": "client-only",
+  "op": "GetChannelMembersWithTeamDataForUser",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/channels": {
+  "kind": "client-only",
+  "op": "GetChannelsForUser",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/channels/{channel_id}/posts/unread": {
+  "kind": "not-configuration",
+  "op": "GetPostsAroundLastUnread",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "GET /api/v4/users/{user_id}/channels/{channel_id}/unread": {
+  "kind": "not-configuration",
+  "op": "GetChannelUnread",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "GET /api/v4/users/{user_id}/custom_profile_attributes": {
+  "kind": "client-only",
+  "op": "ListCPAValues",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/data_retention/channel_policies": {
+  "kind": "client-only",
+  "op": "GetChannelPoliciesForUser",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/data_retention/team_policies": {
+  "kind": "client-only",
+  "op": "GetTeamPoliciesForUser",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/groups": {
+  "kind": "client-only",
+  "op": "GetGroupsByUserId",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/image": {
+  "kind": "client-only",
+  "op": "GetProfileImage",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/image/default": {
+  "kind": "client-only",
+  "op": "GetDefaultProfileImage",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/oauth/apps/authorized": {
+  "kind": "client-only",
+  "op": "GetAuthorizedOAuthAppsForUser",
+  "reason": "the OAuth protocol surface around the applications mattermost_oauth_app declares"
+ },
+ "GET /api/v4/users/{user_id}/posts/flagged": {
+  "kind": "not-configuration",
+  "op": "GetFlaggedPostsForUser",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "GET /api/v4/users/{user_id}/preferences": {
+  "kind": "datasource",
+  "op": "GetPreferences",
+  "target": "mattermost_preferences"
+ },
+ "GET /api/v4/users/{user_id}/preferences/{category}": {
+  "kind": "client-only",
+  "op": "GetPreferencesByCategory",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/preferences/{category}/name/{preference_name}": {
+  "kind": "resource",
+  "op": "GetPreferencesByCategoryByName",
+  "target": "mattermost_preference"
+ },
+ "GET /api/v4/users/{user_id}/sessions": {
+  "kind": "client-only",
+  "op": "GetSessions",
+  "reason": "session management, which is an act on a live login rather than a state to declare"
+ },
+ "GET /api/v4/users/{user_id}/status": {
+  "kind": "not-configuration",
+  "op": "GetUserStatus",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "GET /api/v4/users/{user_id}/teams": {
+  "kind": "client-only",
+  "op": "GetTeamsForUser",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/teams/members": {
+  "kind": "client-only",
+  "op": "GetTeamMembersForUser",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/teams/unread": {
+  "kind": "not-configuration",
+  "op": "GetTeamsUnreadForUser",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "GET /api/v4/users/{user_id}/teams/{team_id}/channels": {
+  "kind": "client-only",
+  "op": "GetChannelsForTeamForUser",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/teams/{team_id}/channels/categories": {
+  "kind": "client-only",
+  "op": "GetSidebarCategoriesForTeamForUser",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/teams/{team_id}/channels/categories/order": {
+  "kind": "client-only",
+  "op": "GetSidebarCategoryOrderForTeamForUser",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/teams/{team_id}/channels/categories/{category_id}": {
+  "kind": "resource",
+  "op": "GetSidebarCategoryForTeamForUser",
+  "target": "mattermost_sidebar_category"
+ },
+ "GET /api/v4/users/{user_id}/teams/{team_id}/channels/members": {
+  "kind": "client-only",
+  "op": "GetChannelMembersForUser",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/teams/{team_id}/drafts": {
+  "kind": "not-configuration",
+  "op": "GetDrafts",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "GET /api/v4/users/{user_id}/teams/{team_id}/threads": {
+  "kind": "not-configuration",
+  "op": "GetUserThreads",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "GET /api/v4/users/{user_id}/teams/{team_id}/threads/{thread_id}": {
+  "kind": "not-configuration",
+  "op": "GetUserThread",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "GET /api/v4/users/{user_id}/teams/{team_id}/unread": {
+  "kind": "not-configuration",
+  "op": "GetTeamUnread",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "GET /api/v4/users/{user_id}/terms_of_service": {
+  "kind": "client-only",
+  "op": "GetUserTermsOfService",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "GET /api/v4/users/{user_id}/tokens": {
+  "kind": "client-only",
+  "op": "GetUserAccessTokensForUser",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "GET /api/v4/users/{user_id}/uploads": {
+  "kind": "not-configuration",
+  "op": "GetUploadsForUser",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "GET /api/v4/websocket": {
+  "kind": "not-configuration",
+  "op": "ConnectWebSocket",
+  "reason": "not an administrative endpoint: a socket, a test fixture, or client telemetry"
+ },
+ "GET /files/{file_id}/public": {
+  "kind": "not-configuration",
+  "op": "GetFilePublic",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "GET /manualtest": {
+  "kind": "not-configuration",
+  "op": "ManualTest",
+  "reason": "not an administrative endpoint: a socket, a test fixture, or client telemetry"
+ },
+ "HEAD /api/v4/files/{file_id}": {
+  "kind": "not-configuration",
+  "op": "HeadFile",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "HEAD /api/v4/files/{file_id}/preview": {
+  "kind": "not-configuration",
+  "op": "HeadFilePreview",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "HEAD /api/v4/files/{file_id}/thumbnail": {
+  "kind": "not-configuration",
+  "op": "HeadFileThumbnail",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "HEAD /files/{file_id}/public": {
+  "kind": "not-configuration",
+  "op": "HeadFilePublic",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "PATCH /api/v4/channels/{channel_id}/bookmarks/{bookmark_id}": {
+  "kind": "resource",
+  "op": "UpdateChannelBookmark",
+  "target": "mattermost_channel_bookmark"
+ },
+ "PATCH /api/v4/channels/{channel_id}/views/{view_id}": {
+  "kind": "not-configuration",
+  "op": "UpdateChannelView",
+  "reason": "saved channel views, which each person arranges for themselves"
+ },
+ "PATCH /api/v4/custom_profile_attributes/fields/{field_id}": {
+  "kind": "resource",
+  "op": "PatchCPAField",
+  "target": "mattermost_custom_profile_attribute"
+ },
+ "PATCH /api/v4/custom_profile_attributes/values": {
+  "kind": "not-configuration",
+  "op": "PatchCPAValues",
+  "reason": "the values people put in their own profile fields, which belong to them rather than to the configuration"
+ },
+ "PATCH /api/v4/data_retention/policies/{policy_id}": {
+  "kind": "resource",
+  "op": "PatchDataRetentionPolicy",
+  "target": "mattermost_data_retention_policy"
+ },
+ "PATCH /api/v4/jobs/{job_id}/status": {
+  "kind": "not-configuration",
+  "op": "UpdateJobStatus",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "PATCH /api/v4/properties/groups/{group_name}/system/values": {
+  "kind": "client-only",
+  "op": "UpdateSystemPropertyValues",
+  "reason": "the generic property store beneath custom profile attributes, which mattermost_custom_profile_attribute covers for the one group that has a stable meaning"
+ },
+ "PATCH /api/v4/properties/groups/{group_name}/{object_type}/fields/{field_id}": {
+  "kind": "client-only",
+  "op": "UpdatePropertyField",
+  "reason": "the generic property store beneath custom profile attributes, which mattermost_custom_profile_attribute covers for the one group that has a stable meaning"
+ },
+ "PATCH /api/v4/properties/groups/{group_name}/{object_type}/values/{target_id}": {
+  "kind": "client-only",
+  "op": "UpdatePropertyValues",
+  "reason": "the generic property store beneath custom profile attributes, which mattermost_custom_profile_attribute covers for the one group that has a stable meaning"
+ },
+ "PATCH /api/v4/remotecluster/{remote_id}": {
+  "kind": "resource",
+  "op": "PatchRemoteCluster",
+  "target": "mattermost_remote_cluster"
+ },
+ "PATCH /api/v4/users/{user_id}/custom_profile_attributes": {
+  "kind": "not-configuration",
+  "op": "PatchCPAValuesForUser",
+  "reason": "the values people put in their own profile fields, which belong to them rather than to the configuration"
+ },
+ "POST /api/v4/access_control/decisions/actions/search": {
+  "kind": "not-configuration",
+  "op": "SearchAccessControlDecisionActions",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/access_control_policies/cel/check": {
+  "kind": "client-only",
+  "op": "CheckAccessControlPolicyExpression",
+  "reason": "attribute-based access control policies, whose rules are CEL expressions rather than a shape Terraform can usefully diff; reachable through the embedded Client4"
+ },
+ "POST /api/v4/access_control_policies/cel/simulate_users": {
+  "kind": "client-only",
+  "op": "SimulateAccessControlPolicyForUsers",
+  "reason": "attribute-based access control policies, whose rules are CEL expressions rather than a shape Terraform can usefully diff; reachable through the embedded Client4"
+ },
+ "POST /api/v4/access_control_policies/cel/test": {
+  "kind": "client-only",
+  "op": "TestAccessControlPolicyExpression",
+  "reason": "attribute-based access control policies, whose rules are CEL expressions rather than a shape Terraform can usefully diff; reachable through the embedded Client4"
+ },
+ "POST /api/v4/access_control_policies/cel/validate_requester": {
+  "kind": "client-only",
+  "op": "ValidateExpressionAgainstRequester",
+  "reason": "attribute-based access control policies, whose rules are CEL expressions rather than a shape Terraform can usefully diff; reachable through the embedded Client4"
+ },
+ "POST /api/v4/access_control_policies/cel/visual_ast": {
+  "kind": "client-only",
+  "op": "GetCELVisualAST",
+  "reason": "attribute-based access control policies, whose rules are CEL expressions rather than a shape Terraform can usefully diff; reachable through the embedded Client4"
+ },
+ "POST /api/v4/access_control_policies/search": {
+  "kind": "not-configuration",
+  "op": "SearchAccessControlPolicies",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/access_control_policies/{policy_id}/assign": {
+  "kind": "client-only",
+  "op": "AssignAccessControlPolicyToChannels",
+  "reason": "attribute-based access control policies, whose rules are CEL expressions rather than a shape Terraform can usefully diff; reachable through the embedded Client4"
+ },
+ "POST /api/v4/access_control_policies/{policy_id}/resources/channels/search": {
+  "kind": "not-configuration",
+  "op": "SearchChannelsForAccessControlPolicy",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/actions/dialogs/execute": {
+  "kind": "not-configuration",
+  "op": "ExecuteDialogAction",
+  "reason": "the interactive dialog protocol, which an integration drives at runtime"
+ },
+ "POST /api/v4/actions/dialogs/lookup": {
+  "kind": "not-configuration",
+  "op": "LookupInteractiveDialog",
+  "reason": "the interactive dialog protocol, which an integration drives at runtime"
+ },
+ "POST /api/v4/actions/dialogs/open": {
+  "kind": "not-configuration",
+  "op": "OpenInteractiveDialog",
+  "reason": "the interactive dialog protocol, which an integration drives at runtime"
+ },
+ "POST /api/v4/actions/dialogs/submit": {
+  "kind": "not-configuration",
+  "op": "SubmitInteractiveDialog",
+  "reason": "the interactive dialog protocol, which an integration drives at runtime"
+ },
+ "POST /api/v4/audit_logs/certificate": {
+  "kind": "client-only",
+  "op": "AddAuditLogCertificate",
+  "reason": "the audit log's TLS client certificate, reachable through the embedded Client4"
+ },
+ "POST /api/v4/boards": {
+  "kind": "client-only",
+  "op": "CreateBoard",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "POST /api/v4/bots": {
+  "kind": "resource",
+  "op": "CreateBot",
+  "target": "mattermost_bot"
+ },
+ "POST /api/v4/bots/{bot_user_id}/assign/{user_id}": {
+  "kind": "resource",
+  "op": "AssignBot",
+  "target": "mattermost_bot"
+ },
+ "POST /api/v4/bots/{bot_user_id}/convert_to_user": {
+  "kind": "client-only",
+  "op": "ConvertBotToUser",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "POST /api/v4/bots/{bot_user_id}/disable": {
+  "kind": "resource",
+  "op": "DisableBot",
+  "target": "mattermost_bot"
+ },
+ "POST /api/v4/bots/{bot_user_id}/enable": {
+  "kind": "resource",
+  "op": "EnableBot",
+  "target": "mattermost_bot"
+ },
+ "POST /api/v4/brand/image": {
+  "kind": "resource",
+  "op": "UploadBrandImage",
+  "target": "mattermost_brand_image"
+ },
+ "POST /api/v4/caches/invalidate": {
+  "kind": "client-only",
+  "op": "InvalidateCaches",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/channels": {
+  "kind": "resource",
+  "op": "CreateChannel",
+  "target": "mattermost_channel"
+ },
+ "POST /api/v4/channels/direct": {
+  "kind": "not-configuration",
+  "op": "CreateDirectChannel",
+  "reason": "a direct or group message, which is created from the people in it and has no name to declare"
+ },
+ "POST /api/v4/channels/group": {
+  "kind": "not-configuration",
+  "op": "CreateGroupChannel",
+  "reason": "a direct or group message, which is created from the people in it and has no name to declare"
+ },
+ "POST /api/v4/channels/group/search": {
+  "kind": "not-configuration",
+  "op": "SearchGroupChannels",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/channels/members/{user_id}/mark_read": {
+  "kind": "not-configuration",
+  "op": "MarkChannelsReadForUser",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "POST /api/v4/channels/members/{user_id}/view": {
+  "kind": "not-configuration",
+  "op": "ViewChannel",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "POST /api/v4/channels/search": {
+  "kind": "not-configuration",
+  "op": "SearchAllChannels",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/channels/stats/member_count": {
+  "kind": "client-only",
+  "op": "GetChannelsMemberCount",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/channels/{channel_id}/bookmarks": {
+  "kind": "resource",
+  "op": "CreateChannelBookmark",
+  "target": "mattermost_channel_bookmark"
+ },
+ "POST /api/v4/channels/{channel_id}/bookmarks/{bookmark_id}/sort_order": {
+  "kind": "client-only",
+  "op": "UpdateChannelBookmarkSortOrder",
+  "reason": "a second way to do something a resource already does: a whole-object write where the provider uses the patch, a bulk write where it works one at a time, or an ordering call the resource's own attributes cover"
+ },
+ "POST /api/v4/channels/{channel_id}/convert_to_channel": {
+  "kind": "client-only",
+  "op": "ConvertGroupMessageToChannel",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "POST /api/v4/channels/{channel_id}/members": {
+  "kind": "resource",
+  "op": "AddChannelMember",
+  "target": "mattermost_channel_member"
+ },
+ "POST /api/v4/channels/{channel_id}/members/ids": {
+  "kind": "client-only",
+  "op": "GetChannelMembersByIds",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/channels/{channel_id}/move": {
+  "kind": "client-only",
+  "op": "MoveChannel",
+  "reason": "a second way to do something a resource already does: a whole-object write where the provider uses the patch, a bulk write where it works one at a time, or an ordering call the resource's own attributes cover"
+ },
+ "POST /api/v4/channels/{channel_id}/restore": {
+  "kind": "client-only",
+  "op": "RestoreChannel",
+  "reason": "restoring or erasing an archived object, which Terraform expresses by creating or destroying the resource instead"
+ },
+ "POST /api/v4/channels/{channel_id}/views": {
+  "kind": "not-configuration",
+  "op": "CreateChannelView",
+  "reason": "saved channel views, which each person arranges for themselves"
+ },
+ "POST /api/v4/channels/{channel_id}/views/{view_id}/sort_order": {
+  "kind": "not-configuration",
+  "op": "UpdateChannelViewSortOrder",
+  "reason": "saved channel views, which each person arranges for themselves"
+ },
+ "POST /api/v4/client_perf": {
+  "kind": "not-configuration",
+  "op": "SubmitPerformanceReport",
+  "reason": "not an administrative endpoint: a socket, a test fixture, or client telemetry"
+ },
+ "POST /api/v4/cloud/validate-business-email": {
+  "kind": "not-configuration",
+  "op": "ValidateBusinessEmail",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "POST /api/v4/cloud/validate-workspace-business-email": {
+  "kind": "not-configuration",
+  "op": "ValidateWorkspaceBusinessEmail",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "POST /api/v4/cloud/webhook": {
+  "kind": "not-configuration",
+  "op": "PostEndpointForCwsWebhooks",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "POST /api/v4/commands": {
+  "kind": "resource",
+  "op": "CreateCommand",
+  "target": "mattermost_command"
+ },
+ "POST /api/v4/commands/execute": {
+  "kind": "not-configuration",
+  "op": "ExecuteCommand",
+  "reason": "running a slash command, which is an act rather than a state"
+ },
+ "POST /api/v4/compliance/reports": {
+  "kind": "client-only",
+  "op": "CreateComplianceReport",
+  "reason": "compliance exports and bulk import, which are long-running operations driven by mattermost_job and read through the embedded Client4"
+ },
+ "POST /api/v4/config/migrate": {
+  "kind": "client-only",
+  "op": "MigrateConfig",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/config/reload": {
+  "kind": "client-only",
+  "op": "ReloadConfig",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/content_flagging/post/{post_id}/assign/{content_reviewer_id}": {
+  "kind": "not-configuration",
+  "op": "PostCFPostReviewer",
+  "reason": "the content moderation queue, which reviewers work through post by post"
+ },
+ "POST /api/v4/content_flagging/post/{post_id}/exposure_report": {
+  "kind": "not-configuration",
+  "op": "GenerateCFPostExposureReport",
+  "reason": "the content moderation queue, which reviewers work through post by post"
+ },
+ "POST /api/v4/content_flagging/post/{post_id}/flag": {
+  "kind": "not-configuration",
+  "op": "PostCFPostFlag",
+  "reason": "the content moderation queue, which reviewers work through post by post"
+ },
+ "POST /api/v4/content_flagging/post/{post_id}/report": {
+  "kind": "not-configuration",
+  "op": "GenerateCFPostReport",
+  "reason": "the content moderation queue, which reviewers work through post by post"
+ },
+ "POST /api/v4/custom_profile_attributes/fields": {
+  "kind": "resource",
+  "op": "CreateCPAField",
+  "target": "mattermost_custom_profile_attribute"
+ },
+ "POST /api/v4/data_retention/policies": {
+  "kind": "resource",
+  "op": "CreateDataRetentionPolicy",
+  "target": "mattermost_data_retention_policy"
+ },
+ "POST /api/v4/data_retention/policies/{policy_id}/channels": {
+  "kind": "client-only",
+  "op": "AddChannelsToRetentionPolicy",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/data_retention/policies/{policy_id}/channels/search": {
+  "kind": "not-configuration",
+  "op": "SearchChannelsForRetentionPolicy",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/data_retention/policies/{policy_id}/teams": {
+  "kind": "client-only",
+  "op": "AddTeamsToRetentionPolicy",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/data_retention/policies/{policy_id}/teams/search": {
+  "kind": "not-configuration",
+  "op": "SearchTeamsForRetentionPolicy",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/database/recycle": {
+  "kind": "client-only",
+  "op": "DatabaseRecycle",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/drafts": {
+  "kind": "not-configuration",
+  "op": "UpsertDraft",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "POST /api/v4/elasticsearch/purge_indexes": {
+  "kind": "not-configuration",
+  "op": "PurgeElasticsearchIndexes",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/elasticsearch/test": {
+  "kind": "not-configuration",
+  "op": "TestElasticsearch",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/email/test": {
+  "kind": "client-only",
+  "op": "TestEmail",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/emoji": {
+  "kind": "resource",
+  "op": "CreateEmoji",
+  "target": "mattermost_emoji"
+ },
+ "POST /api/v4/emoji/names": {
+  "kind": "client-only",
+  "op": "GetEmojisByNames",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/emoji/search": {
+  "kind": "not-configuration",
+  "op": "SearchEmoji",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/exports/{export_name}/presign-url": {
+  "kind": "client-only",
+  "op": "PresignExport",
+  "reason": "compliance exports and bulk import, which are long-running operations driven by mattermost_job and read through the embedded Client4"
+ },
+ "POST /api/v4/file/s3_test": {
+  "kind": "client-only",
+  "op": "TestS3Connection",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/file/test": {
+  "kind": "client-only",
+  "op": "TestFileStoreConnection",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/files": {
+  "kind": "not-configuration",
+  "op": "UploadFile",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "POST /api/v4/files/search": {
+  "kind": "not-configuration",
+  "op": "SearchFiles",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/groups": {
+  "kind": "resource",
+  "op": "CreateGroup",
+  "target": "mattermost_group"
+ },
+ "POST /api/v4/groups/names": {
+  "kind": "client-only",
+  "op": "GetGroupsByNames",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/groups/{group_id}/channels/{channel_id}/link": {
+  "kind": "resource",
+  "op": "LinkGroupSyncableForChannel",
+  "target": "mattermost_group_channel"
+ },
+ "POST /api/v4/groups/{group_id}/members": {
+  "kind": "resource",
+  "op": "AddGroupMembers",
+  "target": "mattermost_group_member"
+ },
+ "POST /api/v4/groups/{group_id}/restore": {
+  "kind": "client-only",
+  "op": "RestoreGroup",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/groups/{group_id}/teams/{team_id}/link": {
+  "kind": "resource",
+  "op": "LinkGroupSyncableForTeam",
+  "target": "mattermost_group_team"
+ },
+ "POST /api/v4/hooks/incoming": {
+  "kind": "resource",
+  "op": "CreateIncomingWebhook",
+  "target": "mattermost_incoming_webhook"
+ },
+ "POST /api/v4/hooks/outgoing": {
+  "kind": "resource",
+  "op": "CreateOutgoingWebhook",
+  "target": "mattermost_outgoing_webhook"
+ },
+ "POST /api/v4/hooks/outgoing/{hook_id}/regen_token": {
+  "kind": "client-only",
+  "op": "RegenOutgoingHookToken",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "POST /api/v4/integrity": {
+  "kind": "client-only",
+  "op": "CheckIntegrity",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/ip_filtering": {
+  "kind": "not-configuration",
+  "op": "ApplyIPFilters",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "POST /api/v4/jobs": {
+  "kind": "resource",
+  "op": "CreateJob",
+  "target": "mattermost_job"
+ },
+ "POST /api/v4/jobs/{job_id}/cancel": {
+  "kind": "resource",
+  "op": "CancelJob",
+  "target": "mattermost_job"
+ },
+ "POST /api/v4/ldap/certificate/private": {
+  "kind": "client-only",
+  "op": "UploadLdapPrivateCertificate",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "POST /api/v4/ldap/certificate/public": {
+  "kind": "client-only",
+  "op": "UploadLdapPublicCertificate",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "POST /api/v4/ldap/groups/{remote_id}/link": {
+  "kind": "resource",
+  "op": "LinkLdapGroup",
+  "target": "mattermost_ldap_group_link"
+ },
+ "POST /api/v4/ldap/migrateid": {
+  "kind": "client-only",
+  "op": "MigrateIdLdap",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "POST /api/v4/ldap/sync": {
+  "kind": "client-only",
+  "op": "SyncLdap",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/ldap/test": {
+  "kind": "client-only",
+  "op": "TestLdap",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/ldap/test_connection": {
+  "kind": "client-only",
+  "op": "TestLdapConnection",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/ldap/test_diagnostics": {
+  "kind": "client-only",
+  "op": "TestLdapDiagnostics",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/ldap/users/{user_id}/group_sync_memberships": {
+  "kind": "client-only",
+  "op": "AddUserToGroupSyncables",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "POST /api/v4/license": {
+  "kind": "resource",
+  "op": "UploadLicenseFile",
+  "target": "mattermost_license"
+ },
+ "POST /api/v4/license/preview": {
+  "kind": "client-only",
+  "op": "PreviewLicenseFile",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "POST /api/v4/logs": {
+  "kind": "client-only",
+  "op": "PostLog",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "POST /api/v4/logs/query": {
+  "kind": "client-only",
+  "op": "QueryLogs",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "POST /api/v4/notifications/ack": {
+  "kind": "client-only",
+  "op": "AcknowledgeNotification",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "POST /api/v4/notifications/test": {
+  "kind": "client-only",
+  "op": "TestNotification",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/oauth/apps": {
+  "kind": "resource",
+  "op": "CreateOAuthApp",
+  "target": "mattermost_oauth_app"
+ },
+ "POST /api/v4/oauth/apps/register": {
+  "kind": "client-only",
+  "op": "RegisterOAuthClient",
+  "reason": "the OAuth protocol surface around the applications mattermost_oauth_app declares"
+ },
+ "POST /api/v4/oauth/apps/{app_id}/regen_secret": {
+  "kind": "client-only",
+  "op": "RegenerateOAuthAppSecret",
+  "reason": "the OAuth protocol surface around the applications mattermost_oauth_app declares"
+ },
+ "POST /api/v4/oauth/outgoing_connections": {
+  "kind": "resource",
+  "op": "CreateOutgoingOAuthConnection",
+  "target": "mattermost_outgoing_oauth_connection"
+ },
+ "POST /api/v4/oauth/outgoing_connections/validate": {
+  "kind": "client-only",
+  "op": "ValidateOutgoingOAuthConnection",
+  "reason": "the OAuth protocol surface around the applications mattermost_oauth_app declares"
+ },
+ "POST /api/v4/permissions/ancillary": {
+  "kind": "client-only",
+  "op": "GetAncillaryPermissionsPost",
+  "reason": "a helper that expands a permission into the ones it implies, used when building a role's permission set"
+ },
+ "POST /api/v4/plugins": {
+  "kind": "resource",
+  "op": "UploadPlugin",
+  "target": "mattermost_plugin"
+ },
+ "POST /api/v4/plugins/install_from_url": {
+  "kind": "resource",
+  "op": "InstallPluginFromUrl",
+  "target": "mattermost_plugin"
+ },
+ "POST /api/v4/plugins/marketplace": {
+  "kind": "client-only",
+  "op": "InstallMarketplacePlugin",
+  "reason": "the plugin marketplace and runtime, reachable through the embedded Client4"
+ },
+ "POST /api/v4/plugins/marketplace/first_admin_visit": {
+  "kind": "client-only",
+  "op": "UpdateMarketplaceVisitedByAdmin",
+  "reason": "the plugin marketplace and runtime, reachable through the embedded Client4"
+ },
+ "POST /api/v4/plugins/reattach": {
+  "kind": "client-only",
+  "op": "ReattachPlugin",
+  "reason": "the plugin marketplace and runtime, reachable through the embedded Client4"
+ },
+ "POST /api/v4/plugins/{plugin_id}/detach": {
+  "kind": "client-only",
+  "op": "DetachPlugin",
+  "reason": "the plugin marketplace and runtime, reachable through the embedded Client4"
+ },
+ "POST /api/v4/plugins/{plugin_id}/disable": {
+  "kind": "resource",
+  "op": "DisablePlugin",
+  "target": "mattermost_plugin"
+ },
+ "POST /api/v4/plugins/{plugin_id}/enable": {
+  "kind": "resource",
+  "op": "EnablePlugin",
+  "target": "mattermost_plugin"
+ },
+ "POST /api/v4/posts": {
+  "kind": "resource",
+  "op": "CreatePost",
+  "target": "mattermost_post"
+ },
+ "POST /api/v4/posts/ephemeral": {
+  "kind": "not-configuration",
+  "op": "CreatePostEphemeral",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "POST /api/v4/posts/ids": {
+  "kind": "client-only",
+  "op": "getPostsByIds",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/posts/rewrite": {
+  "kind": "not-configuration",
+  "op": "RewriteMessage",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "POST /api/v4/posts/schedule": {
+  "kind": "resource",
+  "op": "CreateScheduledPost",
+  "target": "mattermost_scheduled_post"
+ },
+ "POST /api/v4/posts/search": {
+  "kind": "not-configuration",
+  "op": "SearchPostsInAllTeams",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/posts/{post_id}/actions/{action_id}": {
+  "kind": "not-configuration",
+  "op": "DoPostAction",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "POST /api/v4/posts/{post_id}/move": {
+  "kind": "not-configuration",
+  "op": "MoveThread",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "POST /api/v4/posts/{post_id}/pin": {
+  "kind": "resource",
+  "op": "PinPost",
+  "target": "mattermost_post"
+ },
+ "POST /api/v4/posts/{post_id}/restore/{restore_version_id}": {
+  "kind": "not-configuration",
+  "op": "RestorePostVersion",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "POST /api/v4/posts/{post_id}/unpin": {
+  "kind": "resource",
+  "op": "UnpinPost",
+  "target": "mattermost_post"
+ },
+ "POST /api/v4/properties/groups/{group_name}/fields/search": {
+  "kind": "not-configuration",
+  "op": "SearchPropertyFields",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/properties/groups/{group_name}/{object_type}/fields": {
+  "kind": "client-only",
+  "op": "CreatePropertyField",
+  "reason": "the generic property store beneath custom profile attributes, which mattermost_custom_profile_attribute covers for the one group that has a stable meaning"
+ },
+ "POST /api/v4/reactions": {
+  "kind": "resource",
+  "op": "SaveReaction",
+  "target": "mattermost_reaction"
+ },
+ "POST /api/v4/recaps": {
+  "kind": "not-configuration",
+  "op": "CreateRecap",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "POST /api/v4/recaps/mark_viewed": {
+  "kind": "not-configuration",
+  "op": "MarkRecapsAsViewed",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "POST /api/v4/recaps/{recap_id}/read": {
+  "kind": "not-configuration",
+  "op": "MarkRecapAsRead",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "POST /api/v4/recaps/{recap_id}/regenerate": {
+  "kind": "not-configuration",
+  "op": "RegenerateRecap",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "POST /api/v4/remotecluster": {
+  "kind": "resource",
+  "op": "CreateRemoteCluster",
+  "target": "mattermost_remote_cluster"
+ },
+ "POST /api/v4/remotecluster/accept_invite": {
+  "kind": "not-configuration",
+  "op": "AcceptRemoteClusterInvite",
+  "reason": "sending an invitation, which is an act rather than a state to converge on"
+ },
+ "POST /api/v4/remotecluster/confirm_invite": {
+  "kind": "not-configuration",
+  "op": "RemoteClusterConfirmInvite",
+  "reason": "sending an invitation, which is an act rather than a state to converge on"
+ },
+ "POST /api/v4/remotecluster/msg": {
+  "kind": "client-only",
+  "op": "RemoteClusterAcceptMessage",
+  "reason": "the rest of the connected-deployment protocol, which the two deployments speak to each other rather than an administrator driving"
+ },
+ "POST /api/v4/remotecluster/ping": {
+  "kind": "client-only",
+  "op": "RemoteClusterPing",
+  "reason": "the rest of the connected-deployment protocol, which the two deployments speak to each other rather than an administrator driving"
+ },
+ "POST /api/v4/remotecluster/upload/{upload_id}": {
+  "kind": "client-only",
+  "op": "UploadRemoteClusterData",
+  "reason": "the rest of the connected-deployment protocol, which the two deployments speak to each other rather than an administrator driving"
+ },
+ "POST /api/v4/remotecluster/{remote_id}/channels/{channel_id}/invite": {
+  "kind": "resource",
+  "op": "InviteRemoteClusterToChannel",
+  "target": "mattermost_shared_channel_remote"
+ },
+ "POST /api/v4/remotecluster/{remote_id}/channels/{channel_id}/uninvite": {
+  "kind": "resource",
+  "op": "UninviteRemoteClusterToChannel",
+  "target": "mattermost_shared_channel_remote"
+ },
+ "POST /api/v4/remotecluster/{remote_id}/generate_invite": {
+  "kind": "not-configuration",
+  "op": "GenerateRemoteClusterInvite",
+  "reason": "sending an invitation, which is an act rather than a state to converge on"
+ },
+ "POST /api/v4/remotecluster/{user_id}/image": {
+  "kind": "client-only",
+  "op": "RemoteSetProfileImage",
+  "reason": "the rest of the connected-deployment protocol, which the two deployments speak to each other rather than an administrator driving"
+ },
+ "POST /api/v4/reports/posts": {
+  "kind": "client-only",
+  "op": "GetPostsForReporting",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "POST /api/v4/reports/users/export": {
+  "kind": "client-only",
+  "op": "StartBatchUsersExport",
+  "reason": "server telemetry, readable through the embedded Client4"
+ },
+ "POST /api/v4/restart": {
+  "kind": "client-only",
+  "op": "RestartServer",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/roles/names": {
+  "kind": "client-only",
+  "op": "GetRolesByNames",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/saml/certificate/idp": {
+  "kind": "client-only",
+  "op": "UploadSamlIdpCertificate",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "POST /api/v4/saml/certificate/private": {
+  "kind": "client-only",
+  "op": "UploadSamlPrivateCertificate",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "POST /api/v4/saml/certificate/public": {
+  "kind": "client-only",
+  "op": "UploadSamlPublicCertificate",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "POST /api/v4/saml/metadatafromidp": {
+  "kind": "client-only",
+  "op": "GetSamlMetadataFromIdp",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "POST /api/v4/saml/reset_auth_data": {
+  "kind": "client-only",
+  "op": "ResetSamlAuthDataToEmail",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "POST /api/v4/scheduled_recaps": {
+  "kind": "not-configuration",
+  "op": "CreateScheduledRecap",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "POST /api/v4/scheduled_recaps/{scheduled_recap_id}/pause": {
+  "kind": "not-configuration",
+  "op": "PauseScheduledRecap",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "POST /api/v4/scheduled_recaps/{scheduled_recap_id}/resume": {
+  "kind": "not-configuration",
+  "op": "ResumeScheduledRecap",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "POST /api/v4/schemes": {
+  "kind": "resource",
+  "op": "CreateScheme",
+  "target": "mattermost_scheme"
+ },
+ "POST /api/v4/server_busy": {
+  "kind": "client-only",
+  "op": "SetServerBusy",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/site_url/test": {
+  "kind": "client-only",
+  "op": "TestSiteURL",
+  "reason": "operational commands an administrator runs by hand, reachable through the embedded Client4"
+ },
+ "POST /api/v4/system/onboarding/complete": {
+  "kind": "client-only",
+  "op": "CompleteOnboarding",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "POST /api/v4/teams": {
+  "kind": "resource",
+  "op": "CreateTeam",
+  "target": "mattermost_team"
+ },
+ "POST /api/v4/teams/members/invite": {
+  "kind": "not-configuration",
+  "op": "AddTeamMemberFromInvite",
+  "reason": "sending an invitation, which is an act rather than a state to converge on"
+ },
+ "POST /api/v4/teams/search": {
+  "kind": "not-configuration",
+  "op": "SearchTeams",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/teams/{team_id}/channels/ids": {
+  "kind": "client-only",
+  "op": "GetPublicChannelsByIdsForTeam",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/teams/{team_id}/channels/search": {
+  "kind": "not-configuration",
+  "op": "SearchChannels",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/teams/{team_id}/files/search": {
+  "kind": "not-configuration",
+  "op": "SearchFiles",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/teams/{team_id}/image": {
+  "kind": "resource",
+  "op": "SetTeamIcon",
+  "target": "mattermost_team_icon"
+ },
+ "POST /api/v4/teams/{team_id}/invite-guests/email": {
+  "kind": "not-configuration",
+  "op": "InviteGuestsToTeam",
+  "reason": "sending an invitation, which is an act rather than a state to converge on"
+ },
+ "POST /api/v4/teams/{team_id}/invite/email": {
+  "kind": "not-configuration",
+  "op": "InviteUsersToTeam",
+  "reason": "sending an invitation, which is an act rather than a state to converge on"
+ },
+ "POST /api/v4/teams/{team_id}/members": {
+  "kind": "resource",
+  "op": "AddTeamMember",
+  "target": "mattermost_team_member"
+ },
+ "POST /api/v4/teams/{team_id}/members/batch": {
+  "kind": "client-only",
+  "op": "AddTeamMembers",
+  "reason": "a second way to do something a resource already does: a whole-object write where the provider uses the patch, a bulk write where it works one at a time, or an ordering call the resource's own attributes cover"
+ },
+ "POST /api/v4/teams/{team_id}/members/ids": {
+  "kind": "client-only",
+  "op": "GetTeamMembersByIds",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/teams/{team_id}/posts/search": {
+  "kind": "not-configuration",
+  "op": "SearchPosts",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/teams/{team_id}/regenerate_invite_id": {
+  "kind": "not-configuration",
+  "op": "RegenerateTeamInviteId",
+  "reason": "sending an invitation, which is an act rather than a state to converge on"
+ },
+ "POST /api/v4/teams/{team_id}/restore": {
+  "kind": "client-only",
+  "op": "RestoreTeam",
+  "reason": "restoring or erasing an archived object, which Terraform expresses by creating or destroying the resource instead"
+ },
+ "POST /api/v4/terms_of_service": {
+  "kind": "resource",
+  "op": "CreateTermsOfService",
+  "target": "mattermost_terms_of_service"
+ },
+ "POST /api/v4/trial-license": {
+  "kind": "client-only",
+  "op": "RequestTrialLicense",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "POST /api/v4/upgrade_to_enterprise": {
+  "kind": "client-only",
+  "op": "UpgradeToEnterprise",
+  "reason": "server metadata and one-off administrative actions, reachable through the embedded Client4"
+ },
+ "POST /api/v4/uploads": {
+  "kind": "not-configuration",
+  "op": "CreateUpload",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "POST /api/v4/uploads/{upload_id}": {
+  "kind": "not-configuration",
+  "op": "UploadData",
+  "reason": "file transfer, which belongs to the messages files are attached to"
+ },
+ "POST /api/v4/users": {
+  "kind": "resource",
+  "op": "CreateUser",
+  "target": "mattermost_user"
+ },
+ "POST /api/v4/users/email/verify": {
+  "kind": "client-only",
+  "op": "VerifyUserEmail",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "POST /api/v4/users/email/verify/send": {
+  "kind": "client-only",
+  "op": "SendVerificationEmail",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "POST /api/v4/users/group_channels": {
+  "kind": "client-only",
+  "op": "GetUsersByGroupChannelIds",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/users/ids": {
+  "kind": "client-only",
+  "op": "GetUsersByIds",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/users/login": {
+  "kind": "internal",
+  "op": "Login",
+  "reason": "exchanged for a session token when the provider is configured with a username and password rather than a token"
+ },
+ "POST /api/v4/users/login/cws": {
+  "kind": "not-configuration",
+  "op": "LoginByCwsToken",
+  "reason": "an alternative sign-in flow, driven by a client rather than by an administrator"
+ },
+ "POST /api/v4/users/login/desktop_token": {
+  "kind": "not-configuration",
+  "op": "LoginWithDesktopToken",
+  "reason": "an alternative sign-in flow, driven by a client rather than by an administrator"
+ },
+ "POST /api/v4/users/login/sso/code-exchange": {
+  "kind": "not-configuration",
+  "op": "LoginSSOCodeExchange",
+  "reason": "an alternative sign-in flow, driven by a client rather than by an administrator"
+ },
+ "POST /api/v4/users/login/switch": {
+  "kind": "not-configuration",
+  "op": "SwitchAccountType",
+  "reason": "an alternative sign-in flow, driven by a client rather than by an administrator"
+ },
+ "POST /api/v4/users/login/type": {
+  "kind": "client-only",
+  "op": "GetLoginType",
+  "reason": "a read the provider does not surface, reachable through the embedded Client4"
+ },
+ "POST /api/v4/users/logout": {
+  "kind": "internal",
+  "op": "Logout",
+  "reason": "exchanged for a session token when the provider is configured with a username and password rather than a token"
+ },
+ "POST /api/v4/users/migrate_auth/ldap": {
+  "kind": "client-only",
+  "op": "MigrateAuthToLdap",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "POST /api/v4/users/migrate_auth/saml": {
+  "kind": "client-only",
+  "op": "MigrateAuthToSaml",
+  "reason": "identity provider plumbing: certificate uploads and one-off migrations, reachable through the embedded Client4"
+ },
+ "POST /api/v4/users/notify-admin": {
+  "kind": "not-configuration",
+  "op": "NotifyAdmin",
+  "reason": "not an administrative endpoint: a socket, a test fixture, or client telemetry"
+ },
+ "POST /api/v4/users/password/reset": {
+  "kind": "client-only",
+  "op": "ResetPassword",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "POST /api/v4/users/password/reset/send": {
+  "kind": "client-only",
+  "op": "SendPasswordResetEmail",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "POST /api/v4/users/search": {
+  "kind": "not-configuration",
+  "op": "SearchUsers",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/users/sessions/revoke/all": {
+  "kind": "client-only",
+  "op": "RevokeSessionsFromAllUsers",
+  "reason": "session management, which is an act on a live login rather than a state to declare"
+ },
+ "POST /api/v4/users/status/ids": {
+  "kind": "not-configuration",
+  "op": "GetUsersStatusesByIds",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "POST /api/v4/users/tokens/disable": {
+  "kind": "resource",
+  "op": "DisableUserAccessToken",
+  "target": "mattermost_user_access_token"
+ },
+ "POST /api/v4/users/tokens/enable": {
+  "kind": "resource",
+  "op": "EnableUserAccessToken",
+  "target": "mattermost_user_access_token"
+ },
+ "POST /api/v4/users/tokens/non_compliant/revoke": {
+  "kind": "client-only",
+  "op": "RevokeNonCompliantUserAccessTokens",
+  "reason": "session management, which is an act on a live login rather than a state to declare"
+ },
+ "POST /api/v4/users/tokens/revoke": {
+  "kind": "resource",
+  "op": "RevokeUserAccessToken",
+  "target": "mattermost_user_access_token"
+ },
+ "POST /api/v4/users/tokens/rotate": {
+  "kind": "client-only",
+  "op": "RotateUserAccessToken",
+  "reason": "a second way to do something a resource already does: a whole-object write where the provider uses the patch, a bulk write where it works one at a time, or an ordering call the resource's own attributes cover"
+ },
+ "POST /api/v4/users/tokens/search": {
+  "kind": "not-configuration",
+  "op": "SearchUserAccessTokens",
+  "reason": "a search, which answers a question at the moment it is asked and has no state for a plan to converge on"
+ },
+ "POST /api/v4/users/trigger-notify-admin-posts": {
+  "kind": "not-configuration",
+  "op": "TriggerNotifyAdminPosts",
+  "reason": "not an administrative endpoint: a socket, a test fixture, or client telemetry"
+ },
+ "POST /api/v4/users/usernames": {
+  "kind": "client-only",
+  "op": "GetUsersByUsernames",
+  "reason": "a bulk or derived read the provider has no need of, reachable through the embedded Client4"
+ },
+ "POST /api/v4/users/{user_id}/convert_to_bot": {
+  "kind": "client-only",
+  "op": "ConvertUserToBot",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "POST /api/v4/users/{user_id}/demote": {
+  "kind": "resource",
+  "op": "DemoteUserToGuest",
+  "target": "mattermost_user"
+ },
+ "POST /api/v4/users/{user_id}/email/verify/member": {
+  "kind": "client-only",
+  "op": "VerifyUserEmailWithoutToken",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "POST /api/v4/users/{user_id}/image": {
+  "kind": "resource",
+  "op": "SetProfileImage",
+  "target": "mattermost_user_profile_image"
+ },
+ "POST /api/v4/users/{user_id}/mfa/generate": {
+  "kind": "client-only",
+  "op": "GenerateMfaSecret",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "POST /api/v4/users/{user_id}/posts/{post_id}/ack": {
+  "kind": "not-configuration",
+  "op": "SaveAcknowledgementForPost",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "POST /api/v4/users/{user_id}/posts/{post_id}/reminder": {
+  "kind": "not-configuration",
+  "op": "SetPostReminder",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "POST /api/v4/users/{user_id}/posts/{post_id}/set_unread": {
+  "kind": "not-configuration",
+  "op": "SetPostUnread",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "POST /api/v4/users/{user_id}/preferences/delete": {
+  "kind": "resource",
+  "op": "DeletePreferences",
+  "target": "mattermost_preference"
+ },
+ "POST /api/v4/users/{user_id}/promote": {
+  "kind": "resource",
+  "op": "PromoteGuestToUser",
+  "target": "mattermost_user"
+ },
+ "POST /api/v4/users/{user_id}/reset_failed_attempts": {
+  "kind": "client-only",
+  "op": "resetPasswordFailedAttempts",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "POST /api/v4/users/{user_id}/sessions/revoke": {
+  "kind": "client-only",
+  "op": "RevokeSession",
+  "reason": "session management, which is an act on a live login rather than a state to declare"
+ },
+ "POST /api/v4/users/{user_id}/sessions/revoke/all": {
+  "kind": "client-only",
+  "op": "RevokeAllSessions",
+  "reason": "session management, which is an act on a live login rather than a state to declare"
+ },
+ "POST /api/v4/users/{user_id}/status/custom/recent/delete": {
+  "kind": "not-configuration",
+  "op": "PostUserRecentCustomStatusDelete",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "POST /api/v4/users/{user_id}/teams/{team_id}/channels/categories": {
+  "kind": "resource",
+  "op": "CreateSidebarCategoryForTeamForUser",
+  "target": "mattermost_sidebar_category"
+ },
+ "POST /api/v4/users/{user_id}/teams/{team_id}/threads/{thread_id}/set_unread/{post_id}": {
+  "kind": "not-configuration",
+  "op": "SetThreadUnreadByPostId",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "POST /api/v4/users/{user_id}/terms_of_service": {
+  "kind": "client-only",
+  "op": "RegisterTermsOfServiceAction",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "POST /api/v4/users/{user_id}/tokens": {
+  "kind": "resource",
+  "op": "CreateUserAccessToken",
+  "target": "mattermost_user_access_token"
+ },
+ "POST /api/v4/users/{user_id}/typing": {
+  "kind": "not-configuration",
+  "op": "PublishUserTyping",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "POST /oauth/intune": {
+  "kind": "not-configuration",
+  "op": "LoginIntune",
+  "reason": "not an administrative endpoint: a socket, a test fixture, or client telemetry"
+ },
+ "PUT /api/v4/access_control_policies": {
+  "kind": "client-only",
+  "op": "CreateAccessControlPolicy",
+  "reason": "attribute-based access control policies, whose rules are CEL expressions rather than a shape Terraform can usefully diff; reachable through the embedded Client4"
+ },
+ "PUT /api/v4/access_control_policies/activate": {
+  "kind": "client-only",
+  "op": "UpdateAccessControlPoliciesActive",
+  "reason": "attribute-based access control policies, whose rules are CEL expressions rather than a shape Terraform can usefully diff; reachable through the embedded Client4"
+ },
+ "PUT /api/v4/bots/{bot_user_id}": {
+  "kind": "resource",
+  "op": "PatchBot",
+  "target": "mattermost_bot"
+ },
+ "PUT /api/v4/channels/members/{user_id}/direct/read": {
+  "kind": "not-configuration",
+  "op": "MarkAllDirectMessagesRead",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "PUT /api/v4/channels/{channel_id}": {
+  "kind": "client-only",
+  "op": "UpdateChannel",
+  "reason": "a second way to do something a resource already does: a whole-object write where the provider uses the patch, a bulk write where it works one at a time, or an ordering call the resource's own attributes cover"
+ },
+ "PUT /api/v4/channels/{channel_id}/members": {
+  "kind": "client-only",
+  "op": "SetChannelMembers",
+  "reason": "a second way to do something a resource already does: a whole-object write where the provider uses the patch, a bulk write where it works one at a time, or an ordering call the resource's own attributes cover"
+ },
+ "PUT /api/v4/channels/{channel_id}/members/{user_id}/autotranslation": {
+  "kind": "not-configuration",
+  "op": "UpdateChannelMemberAutotranslation",
+  "reason": "a per-person translation preference, set from the client"
+ },
+ "PUT /api/v4/channels/{channel_id}/members/{user_id}/notify_props": {
+  "kind": "resource",
+  "op": "UpdateChannelNotifyProps",
+  "target": "mattermost_channel_member"
+ },
+ "PUT /api/v4/channels/{channel_id}/members/{user_id}/roles": {
+  "kind": "client-only",
+  "op": "UpdateChannelRoles",
+  "reason": "a second way to do something a resource already does: a whole-object write where the provider uses the patch, a bulk write where it works one at a time, or an ordering call the resource's own attributes cover"
+ },
+ "PUT /api/v4/channels/{channel_id}/members/{user_id}/schemeRoles": {
+  "kind": "resource",
+  "op": "UpdateChannelMemberSchemeRoles",
+  "target": "mattermost_channel_member"
+ },
+ "PUT /api/v4/channels/{channel_id}/moderations/patch": {
+  "kind": "resource",
+  "op": "PatchChannelModerations",
+  "target": "mattermost_channel_moderation"
+ },
+ "PUT /api/v4/channels/{channel_id}/patch": {
+  "kind": "resource",
+  "op": "PatchChannel",
+  "target": "mattermost_channel"
+ },
+ "PUT /api/v4/channels/{channel_id}/privacy": {
+  "kind": "resource",
+  "op": "UpdateChannelPrivacy",
+  "target": "mattermost_channel"
+ },
+ "PUT /api/v4/channels/{channel_id}/scheme": {
+  "kind": "resource",
+  "op": "UpdateChannelScheme",
+  "target": "mattermost_channel"
+ },
+ "PUT /api/v4/cloud/customer": {
+  "kind": "not-configuration",
+  "op": "UpdateCloudCustomer",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "PUT /api/v4/cloud/customer/address": {
+  "kind": "not-configuration",
+  "op": "UpdateCloudCustomerAddress",
+  "reason": "Mattermost Cloud billing and network policy, managed in the Cloud portal rather than by an administrator of the deployment"
+ },
+ "PUT /api/v4/commands/{command_id}": {
+  "kind": "resource",
+  "op": "UpdateCommand",
+  "target": "mattermost_command"
+ },
+ "PUT /api/v4/commands/{command_id}/move": {
+  "kind": "resource",
+  "op": "MoveCommand",
+  "target": "mattermost_command"
+ },
+ "PUT /api/v4/commands/{command_id}/regen_token": {
+  "kind": "client-only",
+  "op": "RegenCommandToken",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "PUT /api/v4/config": {
+  "kind": "resource",
+  "op": "UpdateConfig",
+  "target": "mattermost_config"
+ },
+ "PUT /api/v4/config/patch": {
+  "kind": "resource",
+  "op": "PatchConfig",
+  "target": "mattermost_config"
+ },
+ "PUT /api/v4/content_flagging/config": {
+  "kind": "not-configuration",
+  "op": "UpdateCFConfig",
+  "reason": "the content moderation queue, which reviewers work through post by post"
+ },
+ "PUT /api/v4/content_flagging/post/{post_id}/keep": {
+  "kind": "not-configuration",
+  "op": "KeepCFPost",
+  "reason": "the content moderation queue, which reviewers work through post by post"
+ },
+ "PUT /api/v4/content_flagging/post/{post_id}/remove": {
+  "kind": "not-configuration",
+  "op": "RemoveCFPost",
+  "reason": "the content moderation queue, which reviewers work through post by post"
+ },
+ "PUT /api/v4/groups/{group_id}/channels/{channel_id}/patch": {
+  "kind": "resource",
+  "op": "PatchGroupSyncableForChannel",
+  "target": "mattermost_group_channel"
+ },
+ "PUT /api/v4/groups/{group_id}/patch": {
+  "kind": "resource",
+  "op": "PatchGroup",
+  "target": "mattermost_group"
+ },
+ "PUT /api/v4/groups/{group_id}/teams/{team_id}/patch": {
+  "kind": "resource",
+  "op": "PatchGroupSyncableForTeam",
+  "target": "mattermost_group_team"
+ },
+ "PUT /api/v4/hooks/incoming/{hook_id}": {
+  "kind": "resource",
+  "op": "UpdateIncomingWebhook",
+  "target": "mattermost_incoming_webhook"
+ },
+ "PUT /api/v4/hooks/outgoing/{hook_id}": {
+  "kind": "resource",
+  "op": "UpdateOutgoingWebhook",
+  "target": "mattermost_outgoing_webhook"
+ },
+ "PUT /api/v4/oauth/apps/{app_id}": {
+  "kind": "resource",
+  "op": "UpdateOAuthApp",
+  "target": "mattermost_oauth_app"
+ },
+ "PUT /api/v4/oauth/outgoing_connections/{outgoing_oauth_connection_id}": {
+  "kind": "resource",
+  "op": "UpdateOutgoingOAuthConnection",
+  "target": "mattermost_outgoing_oauth_connection"
+ },
+ "PUT /api/v4/posts/schedule/{scheduled_post_id}": {
+  "kind": "resource",
+  "op": "UpdateScheduledPost",
+  "target": "mattermost_scheduled_post"
+ },
+ "PUT /api/v4/posts/{post_id}": {
+  "kind": "resource",
+  "op": "UpdatePost",
+  "target": "mattermost_post"
+ },
+ "PUT /api/v4/posts/{post_id}/patch": {
+  "kind": "resource",
+  "op": "PatchPost",
+  "target": "mattermost_post"
+ },
+ "PUT /api/v4/roles/{role_id}/patch": {
+  "kind": "resource",
+  "op": "PatchRole",
+  "target": "mattermost_role"
+ },
+ "PUT /api/v4/scheduled_recaps/{scheduled_recap_id}": {
+  "kind": "not-configuration",
+  "op": "UpdateScheduledRecap",
+  "reason": "part of using Mattermost rather than of setting it up"
+ },
+ "PUT /api/v4/schemes/{scheme_id}/patch": {
+  "kind": "resource",
+  "op": "PatchScheme",
+  "target": "mattermost_scheme"
+ },
+ "PUT /api/v4/system/e2e/ai_bridge": {
+  "kind": "not-configuration",
+  "op": "SetAIBridgeTestHelper",
+  "reason": "not an administrative endpoint: a socket, a test fixture, or client telemetry"
+ },
+ "PUT /api/v4/system/notices/view": {
+  "kind": "not-configuration",
+  "op": "MarkNoticesViewed",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "PUT /api/v4/teams/{team_id}": {
+  "kind": "resource",
+  "op": "UpdateTeam",
+  "target": "mattermost_team"
+ },
+ "PUT /api/v4/teams/{team_id}/members/{user_id}/roles": {
+  "kind": "client-only",
+  "op": "UpdateTeamMemberRoles",
+  "reason": "a second way to do something a resource already does: a whole-object write where the provider uses the patch, a bulk write where it works one at a time, or an ordering call the resource's own attributes cover"
+ },
+ "PUT /api/v4/teams/{team_id}/members/{user_id}/schemeRoles": {
+  "kind": "resource",
+  "op": "UpdateTeamMemberSchemeRoles",
+  "target": "mattermost_team_member"
+ },
+ "PUT /api/v4/teams/{team_id}/patch": {
+  "kind": "client-only",
+  "op": "PatchTeam",
+  "reason": "a second way to do something a resource already does: a whole-object write where the provider uses the patch, a bulk write where it works one at a time, or an ordering call the resource's own attributes cover"
+ },
+ "PUT /api/v4/teams/{team_id}/privacy": {
+  "kind": "resource",
+  "op": "UpdateTeamPrivacy",
+  "target": "mattermost_team"
+ },
+ "PUT /api/v4/teams/{team_id}/scheme": {
+  "kind": "resource",
+  "op": "UpdateTeamScheme",
+  "target": "mattermost_team"
+ },
+ "PUT /api/v4/users/sessions/device": {
+  "kind": "client-only",
+  "op": "AttachDeviceExtraProps",
+  "reason": "session management, which is an act on a live login rather than a state to declare"
+ },
+ "PUT /api/v4/users/{user_id}": {
+  "kind": "resource",
+  "op": "UpdateUser",
+  "target": "mattermost_user"
+ },
+ "PUT /api/v4/users/{user_id}/active": {
+  "kind": "resource",
+  "op": "UpdateUserActive",
+  "target": "mattermost_user"
+ },
+ "PUT /api/v4/users/{user_id}/auth": {
+  "kind": "resource",
+  "op": "UpdateUserAuth",
+  "target": "mattermost_user"
+ },
+ "PUT /api/v4/users/{user_id}/mfa": {
+  "kind": "client-only",
+  "op": "UpdateUserMfa",
+  "reason": "an act on an existing object rather than a state to declare: rotating a secret, resetting a password, converting one kind of account into another"
+ },
+ "PUT /api/v4/users/{user_id}/password": {
+  "kind": "resource",
+  "op": "UpdateUserPassword",
+  "target": "mattermost_user"
+ },
+ "PUT /api/v4/users/{user_id}/patch": {
+  "kind": "resource",
+  "op": "PatchUser",
+  "target": "mattermost_user"
+ },
+ "PUT /api/v4/users/{user_id}/preferences": {
+  "kind": "resource",
+  "op": "UpdatePreferences",
+  "target": "mattermost_preference"
+ },
+ "PUT /api/v4/users/{user_id}/roles": {
+  "kind": "resource",
+  "op": "UpdateUserRoles",
+  "target": "mattermost_user"
+ },
+ "PUT /api/v4/users/{user_id}/status": {
+  "kind": "not-configuration",
+  "op": "UpdateUserStatus",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "PUT /api/v4/users/{user_id}/status/custom": {
+  "kind": "not-configuration",
+  "op": "UpdateUserCustomStatus",
+  "reason": "presence and status, which change by the second and belong to the person"
+ },
+ "PUT /api/v4/users/{user_id}/teams/{team_id}/channels/categories": {
+  "kind": "client-only",
+  "op": "UpdateSidebarCategoriesForTeamForUser",
+  "reason": "a second way to do something a resource already does: a whole-object write where the provider uses the patch, a bulk write where it works one at a time, or an ordering call the resource's own attributes cover"
+ },
+ "PUT /api/v4/users/{user_id}/teams/{team_id}/channels/categories/order": {
+  "kind": "client-only",
+  "op": "UpdateSidebarCategoryOrderForTeamForUser",
+  "reason": "a second way to do something a resource already does: a whole-object write where the provider uses the patch, a bulk write where it works one at a time, or an ordering call the resource's own attributes cover"
+ },
+ "PUT /api/v4/users/{user_id}/teams/{team_id}/channels/categories/{category_id}": {
+  "kind": "resource",
+  "op": "UpdateSidebarCategoryForTeamForUser",
+  "target": "mattermost_sidebar_category"
+ },
+ "PUT /api/v4/users/{user_id}/teams/{team_id}/read": {
+  "kind": "not-configuration",
+  "op": "MarkAllTeamChannelsRead",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "PUT /api/v4/users/{user_id}/teams/{team_id}/threads/read": {
+  "kind": "not-configuration",
+  "op": "UpdateThreadsReadForUser",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "PUT /api/v4/users/{user_id}/teams/{team_id}/threads/{thread_id}/following": {
+  "kind": "not-configuration",
+  "op": "StartFollowingThread",
+  "reason": "a read marker, which belongs to a person's session rather than to the configuration of the server"
+ },
+ "PUT /api/v4/users/{user_id}/teams/{team_id}/threads/{thread_id}/read/{timestamp}": {
+  "kind": "not-configuration",
+  "op": "UpdateThreadReadForUser",
+  "reason": "part of using Mattermost rather than of setting it up"
+ }
+}

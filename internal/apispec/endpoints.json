@@ -1,0 +1,6052 @@
+[
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies",
+"method": "PUT",
+"op": "CreateAccessControlPolicy",
+"summary": "Create an access control policy",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/cel/check",
+"method": "POST",
+"op": "CheckAccessControlPolicyExpression",
+"summary": "Check an access control policy expression",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/cel/validate_requester",
+"method": "POST",
+"op": "ValidateExpressionAgainstRequester",
+"summary": "Validate if the current user matches a CEL expression",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/cel/test",
+"method": "POST",
+"op": "TestAccessControlPolicyExpression",
+"summary": "Test an access control policy expression",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/cel/simulate_users",
+"method": "POST",
+"op": "SimulateAccessControlPolicyForUsers",
+"summary": "Simulate an access control policy decision for an explicit user list",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/search",
+"method": "POST",
+"op": "SearchAccessControlPolicies",
+"summary": "Search access control policies",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/cel/autocomplete/fields",
+"method": "GET",
+"op": "GetAccessControlPolicyAutocompleteFields",
+"summary": "Get autocomplete fields for access control policies",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/{policy_id}",
+"method": "GET",
+"op": "GetAccessControlPolicy",
+"summary": "Get an access control policy",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/{policy_id}",
+"method": "DELETE",
+"op": "DeleteAccessControlPolicy",
+"summary": "Delete an access control policy",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/{policy_id}/activate",
+"method": "GET",
+"op": "UpdateAccessControlPolicyActiveStatus",
+"summary": "Activate or deactivate an access control policy",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/{policy_id}/assign",
+"method": "POST",
+"op": "AssignAccessControlPolicyToChannels",
+"summary": "Assign an access control policy to channels or teams",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/{policy_id}/unassign",
+"method": "DELETE",
+"op": "UnassignAccessControlPolicyFromChannels",
+"summary": "Unassign an access control policy from channels or teams",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/{policy_id}/resources/channels",
+"method": "GET",
+"op": "GetChannelsForAccessControlPolicy",
+"summary": "Get channels for an access control policy",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/{policy_id}/resources/channels/search",
+"method": "POST",
+"op": "SearchChannelsForAccessControlPolicy",
+"summary": "Search channels for an access control policy",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/channels/{channel_id}/access_control/attributes",
+"method": "GET",
+"op": "GetChannelAccessControlAttributes",
+"summary": "Get access control attributes for a channel",
+"tags": [
+"access control",
+"channels"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/cel/visual_ast",
+"method": "POST",
+"op": "GetCELVisualAST",
+"summary": "Get the visual AST for a CEL expression",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control_policies/activate",
+"method": "PUT",
+"op": "UpdateAccessControlPoliciesActive",
+"summary": "Activate or deactivate access control policies",
+"tags": [
+"access control"
+]
+},
+{
+"file": "access_control",
+"path": "/api/v4/access_control/decisions/actions/search",
+"method": "POST",
+"op": "SearchAccessControlDecisionActions",
+"summary": "Search allowed actions for the current user (render-time decision)",
+"tags": [
+"access control"
+]
+},
+{
+"file": "actions",
+"path": "/api/v4/actions/dialogs/open",
+"method": "POST",
+"op": "OpenInteractiveDialog",
+"summary": "Open a dialog",
+"tags": [
+"integration_actions"
+]
+},
+{
+"file": "actions",
+"path": "/api/v4/actions/dialogs/submit",
+"method": "POST",
+"op": "SubmitInteractiveDialog",
+"summary": "Submit a dialog",
+"tags": [
+"integration_actions"
+]
+},
+{
+"file": "actions",
+"path": "/api/v4/actions/dialogs/lookup",
+"method": "POST",
+"op": "LookupInteractiveDialog",
+"summary": "Lookup dialog elements",
+"tags": [
+"integration_actions"
+]
+},
+{
+"file": "actions",
+"path": "/api/v4/actions/dialogs/execute",
+"method": "POST",
+"op": "ExecuteDialogAction",
+"summary": "Execute a dialog action button",
+"tags": [
+"integration_actions"
+]
+},
+{
+"file": "agents",
+"path": "/api/v4/agents",
+"method": "GET",
+"op": "GetAgents",
+"summary": "Get available agents",
+"tags": [
+"agents"
+]
+},
+{
+"file": "agents",
+"path": "/api/v4/agents/status",
+"method": "GET",
+"op": "GetAgentsStatus",
+"summary": "Get agents bridge status",
+"tags": [
+"agents"
+]
+},
+{
+"file": "agents",
+"path": "/api/v4/llmservices",
+"method": "GET",
+"op": "GetLLMServices",
+"summary": "Get available LLM services",
+"tags": [
+"agents"
+]
+},
+{
+"file": "audit_logging",
+"path": "/api/v4/audit_logs/certificate",
+"method": "POST",
+"op": "AddAuditLogCertificate",
+"summary": "Upload audit log certificate",
+"tags": [
+"audit_logs"
+]
+},
+{
+"file": "audit_logging",
+"path": "/api/v4/audit_logs/certificate",
+"method": "DELETE",
+"op": "RemoveAuditLogCertificate",
+"summary": "Remove audit log certificate",
+"tags": [
+"audit_logs"
+]
+},
+{
+"file": "boards",
+"path": "/api/v4/boards",
+"method": "POST",
+"op": "CreateBoard",
+"summary": "Create a board channel",
+"tags": [
+"boards"
+]
+},
+{
+"file": "bookmarks",
+"path": "/api/v4/channels/{channel_id}/bookmarks",
+"method": "GET",
+"op": "ListChannelBookmarksForChannel",
+"summary": "Get channel bookmarks for Channel",
+"tags": [
+"bookmarks"
+]
+},
+{
+"file": "bookmarks",
+"path": "/api/v4/channels/{channel_id}/bookmarks",
+"method": "POST",
+"op": "CreateChannelBookmark",
+"summary": "Create channel bookmark",
+"tags": [
+"bookmarks"
+]
+},
+{
+"file": "bookmarks",
+"path": "/api/v4/channels/{channel_id}/bookmarks/{bookmark_id}",
+"method": "PATCH",
+"op": "UpdateChannelBookmark",
+"summary": "Update channel bookmark",
+"tags": [
+"bookmarks"
+]
+},
+{
+"file": "bookmarks",
+"path": "/api/v4/channels/{channel_id}/bookmarks/{bookmark_id}",
+"method": "DELETE",
+"op": "DeleteChannelBookmark",
+"summary": "Delete channel bookmark",
+"tags": [
+"bookmarks"
+]
+},
+{
+"file": "bookmarks",
+"path": "/api/v4/channels/{channel_id}/bookmarks/{bookmark_id}/sort_order",
+"method": "POST",
+"op": "UpdateChannelBookmarkSortOrder",
+"summary": "Update channel bookmark's order",
+"tags": [
+"bookmarks"
+]
+},
+{
+"file": "bots",
+"path": "/api/v4/bots",
+"method": "POST",
+"op": "CreateBot",
+"summary": "Create a bot",
+"tags": [
+"bots"
+]
+},
+{
+"file": "bots",
+"path": "/api/v4/bots",
+"method": "GET",
+"op": "GetBots",
+"summary": "Get bots",
+"tags": [
+"bots"
+]
+},
+{
+"file": "bots",
+"path": "/api/v4/bots/{bot_user_id}",
+"method": "PUT",
+"op": "PatchBot",
+"summary": "Patch a bot",
+"tags": [
+"bots"
+]
+},
+{
+"file": "bots",
+"path": "/api/v4/bots/{bot_user_id}",
+"method": "GET",
+"op": "GetBot",
+"summary": "Get a bot",
+"tags": [
+"bots"
+]
+},
+{
+"file": "bots",
+"path": "/api/v4/bots/{bot_user_id}/disable",
+"method": "POST",
+"op": "DisableBot",
+"summary": "Disable a bot",
+"tags": [
+"bots"
+]
+},
+{
+"file": "bots",
+"path": "/api/v4/bots/{bot_user_id}/enable",
+"method": "POST",
+"op": "EnableBot",
+"summary": "Enable a bot",
+"tags": [
+"bots"
+]
+},
+{
+"file": "bots",
+"path": "/api/v4/bots/{bot_user_id}/assign/{user_id}",
+"method": "POST",
+"op": "AssignBot",
+"summary": "Assign a bot to a user",
+"tags": [
+"bots"
+]
+},
+{
+"file": "bots",
+"path": "/api/v4/bots/{bot_user_id}/convert_to_user",
+"method": "POST",
+"op": "ConvertBotToUser",
+"summary": "Convert a bot into a user",
+"tags": [
+"bots",
+"users"
+]
+},
+{
+"file": "brand",
+"path": "/api/v4/brand/image",
+"method": "GET",
+"op": "GetBrandImage",
+"summary": "Get brand image",
+"tags": [
+"brand"
+]
+},
+{
+"file": "brand",
+"path": "/api/v4/brand/image",
+"method": "POST",
+"op": "UploadBrandImage",
+"summary": "Upload brand image",
+"tags": [
+"brand"
+]
+},
+{
+"file": "brand",
+"path": "/api/v4/brand/image",
+"method": "DELETE",
+"op": "DeleteBrandImage",
+"summary": "Delete current brand image",
+"tags": [
+"brand"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels",
+"method": "GET",
+"op": "GetAllChannels",
+"summary": "Get a list of all channels",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels",
+"method": "POST",
+"op": "CreateChannel",
+"summary": "Create a channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/direct",
+"method": "POST",
+"op": "CreateDirectChannel",
+"summary": "Create a direct message channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/group",
+"method": "POST",
+"op": "CreateGroupChannel",
+"summary": "Create a group message channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/search",
+"method": "POST",
+"op": "SearchAllChannels",
+"summary": "Search all private and open type channels across all teams",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/group/search",
+"method": "POST",
+"op": "SearchGroupChannels",
+"summary": "Search Group Channels",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/teams/{team_id}/channels/ids",
+"method": "POST",
+"op": "GetPublicChannelsByIdsForTeam",
+"summary": "Get a list of channels by ids",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/timezones",
+"method": "GET",
+"op": "GetChannelMembersTimezones",
+"summary": "Get timezones in a channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}",
+"method": "GET",
+"op": "GetChannel",
+"summary": "Get a channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}",
+"method": "PUT",
+"op": "UpdateChannel",
+"summary": "Update a channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}",
+"method": "DELETE",
+"op": "DeleteChannel",
+"summary": "Delete a channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/patch",
+"method": "PUT",
+"op": "PatchChannel",
+"summary": "Patch a channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/privacy",
+"method": "PUT",
+"op": "UpdateChannelPrivacy",
+"summary": "Update channel's privacy",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/restore",
+"method": "POST",
+"op": "RestoreChannel",
+"summary": "Restore a channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/move",
+"method": "POST",
+"op": "MoveChannel",
+"summary": "Move a channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/stats",
+"method": "GET",
+"op": "GetChannelStats",
+"summary": "Get channel statistics",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/pinned",
+"method": "GET",
+"op": "GetPinnedPosts",
+"summary": "Get a channel's pinned posts",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/teams/{team_id}/channels",
+"method": "GET",
+"op": "GetPublicChannelsForTeam",
+"summary": "Get public channels",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/teams/{team_id}/channels/private",
+"method": "GET",
+"op": "GetPrivateChannelsForTeam",
+"summary": "Get private channels",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/teams/{team_id}/channels/recommended",
+"method": "GET",
+"op": "GetRecommendedChannelsForTeam",
+"summary": "Get recommended public channels for the current user",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/teams/{team_id}/channels/deleted",
+"method": "GET",
+"op": "GetDeletedChannelsForTeam",
+"summary": "Get deleted channels",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/teams/{team_id}/channels/autocomplete",
+"method": "GET",
+"op": "AutocompleteChannelsForTeam",
+"summary": "Autocomplete channels",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/teams/{team_id}/channels/search_autocomplete",
+"method": "GET",
+"op": "AutocompleteChannelsForTeamForSearch",
+"summary": "Autocomplete channels for search",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/teams/{team_id}/channels/managed_categories",
+"method": "GET",
+"op": "GetManagedCategories",
+"summary": "Get managed category mappings",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/teams/{team_id}/channels/search",
+"method": "POST",
+"op": "SearchChannels",
+"summary": "Search channels",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/teams/{team_id}/channels/name/{channel_name}",
+"method": "GET",
+"op": "GetChannelByName",
+"summary": "Get a channel by name",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/teams/name/{team_name}/channels/name/{channel_name}",
+"method": "GET",
+"op": "GetChannelByNameForTeamName",
+"summary": "Get a channel by name and team name",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/members",
+"method": "GET",
+"op": "GetChannelMembers",
+"summary": "Get channel members",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/members",
+"method": "POST",
+"op": "AddChannelMember",
+"summary": "Add user(s) to channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/members",
+"method": "PUT",
+"op": "SetChannelMembers",
+"summary": "Set channel members",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/members/ids",
+"method": "POST",
+"op": "GetChannelMembersByIds",
+"summary": "Get channel members by ids",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/members/{user_id}",
+"method": "GET",
+"op": "GetChannelMember",
+"summary": "Get channel member",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/members/{user_id}",
+"method": "DELETE",
+"op": "RemoveUserFromChannel",
+"summary": "Remove user from channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/members/{user_id}/roles",
+"method": "PUT",
+"op": "UpdateChannelRoles",
+"summary": "Update channel roles",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/members/{user_id}/schemeRoles",
+"method": "PUT",
+"op": "UpdateChannelMemberSchemeRoles",
+"summary": "Update the scheme-derived roles of a channel member.",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/members/{user_id}/notify_props",
+"method": "PUT",
+"op": "UpdateChannelNotifyProps",
+"summary": "Update channel notifications",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/members/{user_id}/autotranslation",
+"method": "PUT",
+"op": "UpdateChannelMemberAutotranslation",
+"summary": "Update channel member autotranslation setting",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/members/{user_id}/mark_read",
+"method": "POST",
+"op": "MarkChannelsReadForUser",
+"summary": "Mark multiple channels as read",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/stats/member_count",
+"method": "POST",
+"op": "GetChannelsMemberCount",
+"summary": "Get member counts for multiple channels",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/members/{user_id}/view",
+"method": "POST",
+"op": "ViewChannel",
+"summary": "View channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/members/{user_id}/direct/read",
+"method": "PUT",
+"op": "MarkAllDirectMessagesRead",
+"summary": "Mark all direct and group messages as read",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/channels/members",
+"method": "GET",
+"op": "GetChannelMembersForUser",
+"summary": "Get channel memberships and roles for a user",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/channels",
+"method": "GET",
+"op": "GetChannelsForTeamForUser",
+"summary": "Get channels for user",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/users/{user_id}/channels",
+"method": "GET",
+"op": "GetChannelsForUser",
+"summary": "Get all channels from all teams",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/users/{user_id}/channels/{channel_id}/unread",
+"method": "GET",
+"op": "GetChannelUnread",
+"summary": "Get unread messages",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/scheme",
+"method": "PUT",
+"op": "UpdateChannelScheme",
+"summary": "Set a channel's scheme",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/members_minus_group_members",
+"method": "GET",
+"op": "ChannelMembersMinusGroupMembers",
+"summary": "Channel members minus group members.",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/member_counts_by_group",
+"method": "GET",
+"op": "GetChannelMemberCountsByGroup",
+"summary": "Channel members counts for each group that has atleast one member in the channel",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/moderations",
+"method": "GET",
+"op": "GetChannelModerations",
+"summary": "Get information about channel's moderation.",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/moderations/patch",
+"method": "PUT",
+"op": "PatchChannelModerations",
+"summary": "Update a channel's moderation settings.",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/channels/categories",
+"method": "GET",
+"op": "GetSidebarCategoriesForTeamForUser",
+"summary": "Get user's sidebar categories",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/channels/categories",
+"method": "POST",
+"op": "CreateSidebarCategoryForTeamForUser",
+"summary": "Create user's sidebar category",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/channels/categories",
+"method": "PUT",
+"op": "UpdateSidebarCategoriesForTeamForUser",
+"summary": "Update user's sidebar categories",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/channels/categories/order",
+"method": "GET",
+"op": "GetSidebarCategoryOrderForTeamForUser",
+"summary": "Get user's sidebar category order",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/channels/categories/order",
+"method": "PUT",
+"op": "UpdateSidebarCategoryOrderForTeamForUser",
+"summary": "Update user's sidebar category order",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/channels/categories/{category_id}",
+"method": "GET",
+"op": "GetSidebarCategoryForTeamForUser",
+"summary": "Get sidebar category",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/channels/categories/{category_id}",
+"method": "PUT",
+"op": "UpdateSidebarCategoryForTeamForUser",
+"summary": "Update sidebar category",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/channels/categories/{category_id}",
+"method": "DELETE",
+"op": "RemoveSidebarCategoryForTeamForUser",
+"summary": "Delete sidebar category",
+"tags": [
+"channels"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/common_teams",
+"method": "GET",
+"op": "GetGroupMessageMembersCommonTeams",
+"summary": "Get common teams for members of a Group Message.",
+"tags": [
+"channels",
+"group message"
+]
+},
+{
+"file": "channels",
+"path": "/api/v4/channels/{channel_id}/convert_to_channel",
+"method": "POST",
+"op": "ConvertGroupMessageToChannel",
+"summary": "Convert group message to private channel",
+"tags": [
+"channels",
+"group message"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/limits",
+"method": "GET",
+"op": "GetCloudLimits",
+"summary": "Get cloud workspace limits",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/products",
+"method": "GET",
+"op": "GetCloudProducts",
+"summary": "Get cloud products",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/customer",
+"method": "GET",
+"op": "GetCloudCustomer",
+"summary": "Get cloud customer",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/customer",
+"method": "PUT",
+"op": "UpdateCloudCustomer",
+"summary": "Update cloud customer",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/customer/address",
+"method": "PUT",
+"op": "UpdateCloudCustomerAddress",
+"summary": "Update cloud customer address",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/validate-business-email",
+"method": "POST",
+"op": "ValidateBusinessEmail",
+"summary": "Validate business email",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/validate-workspace-business-email",
+"method": "POST",
+"op": "ValidateWorkspaceBusinessEmail",
+"summary": "Validate workspace business email",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/subscription",
+"method": "GET",
+"op": "GetSubscription",
+"summary": "Get cloud subscription",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/installation",
+"method": "GET",
+"op": "GetEndpointForInstallationInformation",
+"summary": "GET endpoint for Installation information",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/subscription/invoices",
+"method": "GET",
+"op": "GetInvoicesForSubscription",
+"summary": "Get cloud subscription invoices",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/subscription/invoices/{invoice_id}/pdf",
+"method": "GET",
+"op": "GetInvoiceForSubscriptionAsPdf",
+"summary": "Get cloud invoice PDF",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/hosted_customer/signup_available",
+"method": "GET",
+"op": "HostedCustomerSignupAvailable",
+"summary": "Check hosted signup availability",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/check-cws-connection",
+"method": "GET",
+"op": "CheckCWSConnection",
+"summary": "Check CWS connection",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/webhook",
+"method": "POST",
+"op": "PostEndpointForCwsWebhooks",
+"summary": "POST endpoint for CWS Webhooks",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cloud",
+"path": "/api/v4/cloud/preview/modal_data",
+"method": "GET",
+"op": "GetPreviewModalData",
+"summary": "Get cloud preview modal data",
+"tags": [
+"cloud"
+]
+},
+{
+"file": "cluster",
+"path": "/api/v4/cluster/status",
+"method": "GET",
+"op": "GetClusterStatus",
+"summary": "Get cluster status",
+"tags": [
+"cluster"
+]
+},
+{
+"file": "commands",
+"path": "/api/v4/commands",
+"method": "POST",
+"op": "CreateCommand",
+"summary": "Create a command",
+"tags": [
+"commands"
+]
+},
+{
+"file": "commands",
+"path": "/api/v4/commands",
+"method": "GET",
+"op": "ListCommands",
+"summary": "List commands for a team",
+"tags": [
+"commands"
+]
+},
+{
+"file": "commands",
+"path": "/api/v4/teams/{team_id}/commands/autocomplete",
+"method": "GET",
+"op": "ListAutocompleteCommands",
+"summary": "List autocomplete commands",
+"tags": [
+"commands"
+]
+},
+{
+"file": "commands",
+"path": "/api/v4/teams/{team_id}/commands/autocomplete_suggestions",
+"method": "GET",
+"op": "ListCommandAutocompleteSuggestions",
+"summary": "List commands' autocomplete data",
+"tags": [
+"commands"
+]
+},
+{
+"file": "commands",
+"path": "/api/v4/commands/{command_id}",
+"method": "GET",
+"op": "GetCommandById",
+"summary": "Get a command",
+"tags": [
+"commands"
+]
+},
+{
+"file": "commands",
+"path": "/api/v4/commands/{command_id}",
+"method": "PUT",
+"op": "UpdateCommand",
+"summary": "Update a command",
+"tags": [
+"commands"
+]
+},
+{
+"file": "commands",
+"path": "/api/v4/commands/{command_id}",
+"method": "DELETE",
+"op": "DeleteCommand",
+"summary": "Delete a command",
+"tags": [
+"commands"
+]
+},
+{
+"file": "commands",
+"path": "/api/v4/commands/{command_id}/move",
+"method": "PUT",
+"op": "MoveCommand",
+"summary": "Move a command",
+"tags": [
+"commands"
+]
+},
+{
+"file": "commands",
+"path": "/api/v4/commands/{command_id}/regen_token",
+"method": "PUT",
+"op": "RegenCommandToken",
+"summary": "Generate a new token",
+"tags": [
+"commands"
+]
+},
+{
+"file": "commands",
+"path": "/api/v4/commands/execute",
+"method": "POST",
+"op": "ExecuteCommand",
+"summary": "Execute a command",
+"tags": [
+"commands"
+]
+},
+{
+"file": "compliance",
+"path": "/api/v4/compliance/reports",
+"method": "POST",
+"op": "CreateComplianceReport",
+"summary": "Create report",
+"tags": [
+"compliance"
+]
+},
+{
+"file": "compliance",
+"path": "/api/v4/compliance/reports",
+"method": "GET",
+"op": "GetComplianceReports",
+"summary": "Get reports",
+"tags": [
+"compliance"
+]
+},
+{
+"file": "compliance",
+"path": "/api/v4/compliance/reports/{report_id}",
+"method": "GET",
+"op": "GetComplianceReport",
+"summary": "Get a report",
+"tags": [
+"compliance"
+]
+},
+{
+"file": "compliance",
+"path": "/api/v4/compliance/reports/{report_id}/download",
+"method": "GET",
+"op": "DownloadComplianceReport",
+"summary": "Download a report",
+"tags": [
+"compliance"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/flag/config",
+"method": "GET",
+"op": "GetCFFlagConfig",
+"summary": "Get content flagging configuration",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/team/{team_id}/status",
+"method": "GET",
+"op": "GetCFTeamStatus",
+"summary": "Get content flagging status for a team",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/post/{post_id}/flag",
+"method": "POST",
+"op": "PostCFPostFlag",
+"summary": "Flag a post",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/fields",
+"method": "GET",
+"op": "GetCFFields",
+"summary": "Get content flagging property fields",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/post/{post_id}/field_values",
+"method": "GET",
+"op": "GetCFPostFieldValues",
+"summary": "Get content flagging property field values for a post",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/post/{post_id}",
+"method": "GET",
+"op": "GetCFPost",
+"summary": "Get a flagged post with all its content.",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/post/{post_id}/remove",
+"method": "PUT",
+"op": "RemoveCFPost",
+"summary": "Remove a flagged post",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/post/{post_id}/keep",
+"method": "PUT",
+"op": "KeepCFPost",
+"summary": "Keep a flagged post",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/config",
+"method": "GET",
+"op": "GetCFConfig",
+"summary": "Get the system content flagging configuration",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/config",
+"method": "PUT",
+"op": "UpdateCFConfig",
+"summary": "Update the system content flagging configuration",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/team/{team_id}/reviewers/search",
+"method": "GET",
+"op": "SearchCFTeamReviewers",
+"summary": "Search content reviewers in a team",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/post/{post_id}/assign/{content_reviewer_id}",
+"method": "POST",
+"op": "PostCFPostReviewer",
+"summary": "Assign a content reviewer to a flagged post",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/post/{post_id}/report",
+"method": "POST",
+"op": "GenerateCFPostReport",
+"summary": "Generate and download a flagged post report",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "content_flagging",
+"path": "/api/v4/content_flagging/post/{post_id}/exposure_report",
+"method": "POST",
+"op": "GenerateCFPostExposureReport",
+"summary": "Generate and download a post exposure report",
+"tags": [
+"Content Flagging"
+]
+},
+{
+"file": "custom_profile_attributes",
+"path": "/api/v4/custom_profile_attributes/fields",
+"method": "GET",
+"op": "ListAllCPAFields",
+"summary": "List all the Custom Profile Attributes fields",
+"tags": [
+"custom profile attributes"
+]
+},
+{
+"file": "custom_profile_attributes",
+"path": "/api/v4/custom_profile_attributes/fields",
+"method": "POST",
+"op": "CreateCPAField",
+"summary": "Create a Custom Profile Attribute field",
+"tags": [
+"custom profile attributes"
+]
+},
+{
+"file": "custom_profile_attributes",
+"path": "/api/v4/custom_profile_attributes/fields/{field_id}",
+"method": "PATCH",
+"op": "PatchCPAField",
+"summary": "Patch a Custom Profile Attribute field",
+"tags": [
+"custom profile attributes"
+]
+},
+{
+"file": "custom_profile_attributes",
+"path": "/api/v4/custom_profile_attributes/fields/{field_id}",
+"method": "DELETE",
+"op": "DeleteCPAField",
+"summary": "Delete a Custom Profile Attribute field",
+"tags": [
+"custom profile attributes"
+]
+},
+{
+"file": "custom_profile_attributes",
+"path": "/api/v4/custom_profile_attributes/values",
+"method": "PATCH",
+"op": "PatchCPAValues",
+"summary": "Patch Custom Profile Attribute values",
+"tags": [
+"custom profile attributes"
+]
+},
+{
+"file": "custom_profile_attributes",
+"path": "/api/v4/custom_profile_attributes/group",
+"method": "GET",
+"op": "GetCPAGroup",
+"summary": "Get Custom Profile Attribute property group data",
+"tags": [
+"custom profile attributes"
+]
+},
+{
+"file": "custom_profile_attributes",
+"path": "/api/v4/users/{user_id}/custom_profile_attributes",
+"method": "GET",
+"op": "ListCPAValues",
+"summary": "List Custom Profile Attribute values",
+"tags": [
+"custom profile attributes"
+]
+},
+{
+"file": "custom_profile_attributes",
+"path": "/api/v4/users/{user_id}/custom_profile_attributes",
+"method": "PATCH",
+"op": "PatchCPAValuesForUser",
+"summary": "Update custom profile attribute values for a user",
+"tags": [
+"custom profile attributes"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policy",
+"method": "GET",
+"op": "GetDataRetentionPolicy",
+"summary": "Get the global data retention policy",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies_count",
+"method": "GET",
+"op": "GetDataRetentionPoliciesCount",
+"summary": "Get the number of granular data retention policies",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies",
+"method": "GET",
+"op": "GetDataRetentionPolicies",
+"summary": "Get the granular data retention policies",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies",
+"method": "POST",
+"op": "CreateDataRetentionPolicy",
+"summary": "Create a new granular data retention policy",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies/{policy_id}",
+"method": "GET",
+"op": "GetDataRetentionPolicyByID",
+"summary": "Get a granular data retention policy",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies/{policy_id}",
+"method": "PATCH",
+"op": "PatchDataRetentionPolicy",
+"summary": "Patch a granular data retention policy",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies/{policy_id}",
+"method": "DELETE",
+"op": "DeleteDataRetentionPolicy",
+"summary": "Delete a granular data retention policy",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies/{policy_id}/teams",
+"method": "GET",
+"op": "GetTeamsForRetentionPolicy",
+"summary": "Get the teams for a granular data retention policy",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies/{policy_id}/teams",
+"method": "POST",
+"op": "AddTeamsToRetentionPolicy",
+"summary": "Add teams to a granular data retention policy",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies/{policy_id}/teams",
+"method": "DELETE",
+"op": "RemoveTeamsFromRetentionPolicy",
+"summary": "Delete teams from a granular data retention policy",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies/{policy_id}/teams/search",
+"method": "POST",
+"op": "SearchTeamsForRetentionPolicy",
+"summary": "Search for the teams in a granular data retention policy",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies/{policy_id}/channels",
+"method": "GET",
+"op": "GetChannelsForRetentionPolicy",
+"summary": "Get the channels for a granular data retention policy",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies/{policy_id}/channels",
+"method": "POST",
+"op": "AddChannelsToRetentionPolicy",
+"summary": "Add channels to a granular data retention policy",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies/{policy_id}/channels",
+"method": "DELETE",
+"op": "RemoveChannelsFromRetentionPolicy",
+"summary": "Delete channels from a granular data retention policy",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "dataretention",
+"path": "/api/v4/data_retention/policies/{policy_id}/channels/search",
+"method": "POST",
+"op": "SearchChannelsForRetentionPolicy",
+"summary": "Search for the channels in a granular data retention policy",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "elasticsearch",
+"path": "/api/v4/elasticsearch/test",
+"method": "POST",
+"op": "TestElasticsearch",
+"summary": "Test Elasticsearch configuration",
+"tags": [
+"elasticsearch"
+]
+},
+{
+"file": "elasticsearch",
+"path": "/api/v4/elasticsearch/purge_indexes",
+"method": "POST",
+"op": "PurgeElasticsearchIndexes",
+"summary": "Purge all Elasticsearch indexes",
+"tags": [
+"elasticsearch"
+]
+},
+{
+"file": "emoji",
+"path": "/api/v4/emoji",
+"method": "POST",
+"op": "CreateEmoji",
+"summary": "Create a custom emoji",
+"tags": [
+"emoji"
+]
+},
+{
+"file": "emoji",
+"path": "/api/v4/emoji",
+"method": "GET",
+"op": "GetEmojiList",
+"summary": "Get a list of custom emoji",
+"tags": [
+"emoji"
+]
+},
+{
+"file": "emoji",
+"path": "/api/v4/emoji/{emoji_id}",
+"method": "GET",
+"op": "GetEmoji",
+"summary": "Get a custom emoji",
+"tags": [
+"emoji"
+]
+},
+{
+"file": "emoji",
+"path": "/api/v4/emoji/{emoji_id}",
+"method": "DELETE",
+"op": "DeleteEmoji",
+"summary": "Delete a custom emoji",
+"tags": [
+"emoji"
+]
+},
+{
+"file": "emoji",
+"path": "/api/v4/emoji/name/{emoji_name}",
+"method": "GET",
+"op": "GetEmojiByName",
+"summary": "Get a custom emoji by name",
+"tags": [
+"emoji"
+]
+},
+{
+"file": "emoji",
+"path": "/api/v4/emoji/{emoji_id}/image",
+"method": "GET",
+"op": "GetEmojiImage",
+"summary": "Get custom emoji image",
+"tags": [
+"emoji"
+]
+},
+{
+"file": "emoji",
+"path": "/api/v4/emoji/search",
+"method": "POST",
+"op": "SearchEmoji",
+"summary": "Search custom emoji",
+"tags": [
+"emoji"
+]
+},
+{
+"file": "emoji",
+"path": "/api/v4/emoji/autocomplete",
+"method": "GET",
+"op": "AutocompleteEmoji",
+"summary": "Autocomplete custom emoji",
+"tags": [
+"emoji"
+]
+},
+{
+"file": "emoji",
+"path": "/api/v4/emoji/names",
+"method": "POST",
+"op": "GetEmojisByNames",
+"summary": "Get custom emojis by name",
+"tags": [
+"emoji"
+]
+},
+{
+"file": "exports",
+"path": "/api/v4/exports",
+"method": "GET",
+"op": "ListExports",
+"summary": "List export files",
+"tags": [
+"exports"
+]
+},
+{
+"file": "exports",
+"path": "/api/v4/exports/{export_name}",
+"method": "GET",
+"op": "DownloadExport",
+"summary": "Download an export file",
+"tags": [
+"exports"
+]
+},
+{
+"file": "exports",
+"path": "/api/v4/exports/{export_name}",
+"method": "DELETE",
+"op": "DeleteExport",
+"summary": "Delete an export file",
+"tags": [
+"exports"
+]
+},
+{
+"file": "exports",
+"path": "/api/v4/exports/{export_name}/presign-url",
+"method": "POST",
+"op": "PresignExport",
+"summary": "Create a presigned URL for export download",
+"tags": [
+"exports"
+]
+},
+{
+"file": "files",
+"path": "/api/v4/files",
+"method": "POST",
+"op": "UploadFile",
+"summary": "Upload a file",
+"tags": [
+"files"
+]
+},
+{
+"file": "files",
+"path": "/api/v4/files/{file_id}",
+"method": "GET",
+"op": "GetFile",
+"summary": "Get a file",
+"tags": [
+"files"
+]
+},
+{
+"file": "files",
+"path": "/api/v4/files/{file_id}",
+"method": "HEAD",
+"op": "HeadFile",
+"summary": "Get file metadata headers",
+"tags": [
+"files"
+]
+},
+{
+"file": "files",
+"path": "/api/v4/files/{file_id}/thumbnail",
+"method": "GET",
+"op": "GetFileThumbnail",
+"summary": "Get a file's thumbnail",
+"tags": [
+"files"
+]
+},
+{
+"file": "files",
+"path": "/api/v4/files/{file_id}/thumbnail",
+"method": "HEAD",
+"op": "HeadFileThumbnail",
+"summary": "Get thumbnail metadata headers",
+"tags": [
+"files"
+]
+},
+{
+"file": "files",
+"path": "/api/v4/files/{file_id}/preview",
+"method": "GET",
+"op": "GetFilePreview",
+"summary": "Get a file's preview",
+"tags": [
+"files"
+]
+},
+{
+"file": "files",
+"path": "/api/v4/files/{file_id}/preview",
+"method": "HEAD",
+"op": "HeadFilePreview",
+"summary": "Get preview metadata headers",
+"tags": [
+"files"
+]
+},
+{
+"file": "files",
+"path": "/api/v4/files/{file_id}/link",
+"method": "GET",
+"op": "GetFileLink",
+"summary": "Get a public file link",
+"tags": [
+"files"
+]
+},
+{
+"file": "files",
+"path": "/api/v4/files/{file_id}/info",
+"method": "GET",
+"op": "GetFileInfo",
+"summary": "Get metadata for a file",
+"tags": [
+"files"
+]
+},
+{
+"file": "files",
+"path": "/files/{file_id}/public",
+"method": "GET",
+"op": "GetFilePublic",
+"summary": "Get a public file",
+"tags": [
+"files"
+]
+},
+{
+"file": "files",
+"path": "/files/{file_id}/public",
+"method": "HEAD",
+"op": "HeadFilePublic",
+"summary": "Get public file metadata headers",
+"tags": [
+"files"
+]
+},
+{
+"file": "files",
+"path": "/api/v4/teams/{team_id}/files/search",
+"method": "POST",
+"op": "SearchFiles",
+"summary": "Search files in a team",
+"tags": [
+"teams",
+"files",
+"search"
+]
+},
+{
+"file": "files",
+"path": "/api/v4/files/search",
+"method": "POST",
+"op": "SearchFiles",
+"summary": "Search files across the teams of the current user",
+"tags": [
+"files",
+"search"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups",
+"method": "GET",
+"op": "GetGroups",
+"summary": "Get groups",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups",
+"method": "POST",
+"op": "CreateGroup",
+"summary": "Create a custom group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}",
+"method": "GET",
+"op": "GetGroup",
+"summary": "Get a group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}",
+"method": "DELETE",
+"op": "DeleteGroup",
+"summary": "Deletes a custom group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/patch",
+"method": "PUT",
+"op": "PatchGroup",
+"summary": "Patch a group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/restore",
+"method": "POST",
+"op": "RestoreGroup",
+"summary": "Restore a previously deleted group.",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/teams/{team_id}/link",
+"method": "POST",
+"op": "LinkGroupSyncableForTeam",
+"summary": "Link a team to a group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/teams/{team_id}/link",
+"method": "DELETE",
+"op": "UnlinkGroupSyncableForTeam",
+"summary": "Unlink a team from a group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/channels/{channel_id}/link",
+"method": "POST",
+"op": "LinkGroupSyncableForChannel",
+"summary": "Link a channel to a group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/channels/{channel_id}/link",
+"method": "DELETE",
+"op": "UnlinkGroupSyncableForChannel",
+"summary": "Unlink a channel from a group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/teams/{team_id}",
+"method": "GET",
+"op": "GetGroupSyncableForTeamId",
+"summary": "Get a team syncable for a group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/channels/{channel_id}",
+"method": "GET",
+"op": "GetGroupSyncableForChannelId",
+"summary": "Get a channel syncable for a group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/teams",
+"method": "GET",
+"op": "GetGroupSyncablesTeams",
+"summary": "Get team syncables for a group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/channels",
+"method": "GET",
+"op": "GetGroupSyncablesChannels",
+"summary": "Get channel syncables for a group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/teams/{team_id}/patch",
+"method": "PUT",
+"op": "PatchGroupSyncableForTeam",
+"summary": "Patch a team syncable for a group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/channels/{channel_id}/patch",
+"method": "PUT",
+"op": "PatchGroupSyncableForChannel",
+"summary": "Patch a channel syncable for a group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/members",
+"method": "GET",
+"op": "GetGroupUsers",
+"summary": "Get group users",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/members",
+"method": "DELETE",
+"op": "DeleteGroupMembers",
+"summary": "Removes members from a custom group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/members",
+"method": "POST",
+"op": "AddGroupMembers",
+"summary": "Adds members to a custom group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/{group_id}/stats",
+"method": "GET",
+"op": "GetGroupStats",
+"summary": "Get group stats",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/channels/{channel_id}/groups",
+"method": "GET",
+"op": "GetGroupsByChannel",
+"summary": "Get channel groups",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/teams/{team_id}/groups",
+"method": "GET",
+"op": "GetGroupsByTeam",
+"summary": "Get team groups",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/teams/{team_id}/groups_by_channels",
+"method": "GET",
+"op": "GetGroupsAssociatedToChannelsByTeam",
+"summary": "Get team groups by channels",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/users/{user_id}/groups",
+"method": "GET",
+"op": "GetGroupsByUserId",
+"summary": "Get groups for a userId",
+"tags": [
+"groups"
+]
+},
+{
+"file": "groups",
+"path": "/api/v4/groups/names",
+"method": "POST",
+"op": "GetGroupsByNames",
+"summary": "Get groups by name",
+"tags": [
+"groups"
+]
+},
+{
+"file": "imports",
+"path": "/api/v4/imports",
+"method": "GET",
+"op": "ListImports",
+"summary": "List import files",
+"tags": [
+"imports"
+]
+},
+{
+"file": "imports",
+"path": "/api/v4/imports/{import_name}",
+"method": "DELETE",
+"op": "DeleteImport",
+"summary": "Delete an import file",
+"tags": [
+"imports"
+]
+},
+{
+"file": "ip_filters",
+"path": "/api/v4/ip_filtering",
+"method": "GET",
+"op": "GetIPFilters",
+"summary": "Get all IP filters",
+"tags": [
+"ip",
+"filtering"
+]
+},
+{
+"file": "ip_filters",
+"path": "/api/v4/ip_filtering",
+"method": "POST",
+"op": "ApplyIPFilters",
+"summary": "Get all IP filters",
+"tags": [
+"ip",
+"filtering"
+]
+},
+{
+"file": "ip_filters",
+"path": "/api/v4/ip_filtering/my_ip",
+"method": "GET",
+"op": "MyIP",
+"summary": "Get all IP filters",
+"tags": [
+"ip",
+"filtering"
+]
+},
+{
+"file": "jobs",
+"path": "/api/v4/jobs",
+"method": "GET",
+"op": "GetJobs",
+"summary": "Get the jobs.",
+"tags": [
+"jobs"
+]
+},
+{
+"file": "jobs",
+"path": "/api/v4/jobs",
+"method": "POST",
+"op": "CreateJob",
+"summary": "Create a new job.",
+"tags": [
+"jobs"
+]
+},
+{
+"file": "jobs",
+"path": "/api/v4/jobs/{job_id}",
+"method": "GET",
+"op": "GetJob",
+"summary": "Get a job.",
+"tags": [
+"jobs"
+]
+},
+{
+"file": "jobs",
+"path": "/api/v4/jobs/{job_id}/download",
+"method": "GET",
+"op": "DownloadJob",
+"summary": "Download the results of a job.",
+"tags": [
+"jobs"
+]
+},
+{
+"file": "jobs",
+"path": "/api/v4/jobs/{job_id}/cancel",
+"method": "POST",
+"op": "CancelJob",
+"summary": "Cancel a job.",
+"tags": [
+"jobs"
+]
+},
+{
+"file": "jobs",
+"path": "/api/v4/jobs/type/{job_type}",
+"method": "GET",
+"op": "GetJobsByType",
+"summary": "Get the jobs of the given type.",
+"tags": [
+"jobs"
+]
+},
+{
+"file": "jobs",
+"path": "/api/v4/jobs/{job_id}/status",
+"method": "PATCH",
+"op": "UpdateJobStatus",
+"summary": "Update the status of a job",
+"tags": [
+"jobs"
+]
+},
+{
+"file": "ldap",
+"path": "/api/v4/ldap/sync",
+"method": "POST",
+"op": "SyncLdap",
+"summary": "Sync with LDAP",
+"tags": [
+"LDAP"
+]
+},
+{
+"file": "ldap",
+"path": "/api/v4/ldap/test",
+"method": "POST",
+"op": "TestLdap",
+"summary": "Test LDAP configuration",
+"tags": [
+"LDAP"
+]
+},
+{
+"file": "ldap",
+"path": "/api/v4/ldap/test_connection",
+"method": "POST",
+"op": "TestLdapConnection",
+"summary": "Test LDAP connection with specific settings",
+"tags": [
+"LDAP"
+]
+},
+{
+"file": "ldap",
+"path": "/api/v4/ldap/test_diagnostics",
+"method": "POST",
+"op": "TestLdapDiagnostics",
+"summary": "Test LDAP diagnostics with specific settings",
+"tags": [
+"LDAP"
+]
+},
+{
+"file": "ldap",
+"path": "/api/v4/ldap/groups",
+"method": "GET",
+"op": "GetLdapGroups",
+"summary": "Returns a list of LDAP groups",
+"tags": [
+"LDAP"
+]
+},
+{
+"file": "ldap",
+"path": "/api/v4/ldap/groups/{remote_id}/link",
+"method": "POST",
+"op": "LinkLdapGroup",
+"summary": "Link a LDAP group",
+"tags": [
+"LDAP"
+]
+},
+{
+"file": "ldap",
+"path": "/api/v4/ldap/groups/{remote_id}/link",
+"method": "DELETE",
+"op": "UnlinkLdapGroup",
+"summary": "Delete a link for LDAP group",
+"tags": [
+"groups"
+]
+},
+{
+"file": "ldap",
+"path": "/api/v4/ldap/migrateid",
+"method": "POST",
+"op": "MigrateIdLdap",
+"summary": "Migrate Id LDAP",
+"tags": [
+"LDAP"
+]
+},
+{
+"file": "ldap",
+"path": "/api/v4/ldap/certificate/public",
+"method": "POST",
+"op": "UploadLdapPublicCertificate",
+"summary": "Upload public certificate",
+"tags": [
+"LDAP"
+]
+},
+{
+"file": "ldap",
+"path": "/api/v4/ldap/certificate/public",
+"method": "DELETE",
+"op": "DeleteLdapPublicCertificate",
+"summary": "Remove public certificate",
+"tags": [
+"LDAP"
+]
+},
+{
+"file": "ldap",
+"path": "/api/v4/ldap/certificate/private",
+"method": "POST",
+"op": "UploadLdapPrivateCertificate",
+"summary": "Upload private key",
+"tags": [
+"LDAP"
+]
+},
+{
+"file": "ldap",
+"path": "/api/v4/ldap/certificate/private",
+"method": "DELETE",
+"op": "DeleteLdapPrivateCertificate",
+"summary": "Remove private key",
+"tags": [
+"LDAP"
+]
+},
+{
+"file": "ldap",
+"path": "/api/v4/ldap/users/{user_id}/group_sync_memberships",
+"method": "POST",
+"op": "AddUserToGroupSyncables",
+"summary": "Create memberships for LDAP configured channels and teams for this user",
+"tags": [
+"LDAP"
+]
+},
+{
+"file": "limits",
+"path": "/api/v4/limits/server",
+"method": "GET",
+"op": "GetServerLimits",
+"summary": "Gets the server limits for the server",
+"tags": [
+"users"
+]
+},
+{
+"file": "logs",
+"path": "/api/v4/logs/download",
+"method": "GET",
+"op": "DownloadSystemLogs",
+"summary": "Download system logs",
+"tags": [
+"logs"
+]
+},
+{
+"file": "metrics",
+"path": "/api/v4/client_perf",
+"method": "POST",
+"op": "SubmitPerformanceReport",
+"summary": "Report client performance metrics",
+"tags": [
+"metrics"
+]
+},
+{
+"file": "oauth",
+"path": "/api/v4/oauth/apps",
+"method": "POST",
+"op": "CreateOAuthApp",
+"summary": "Register OAuth app",
+"tags": [
+"OAuth"
+]
+},
+{
+"file": "oauth",
+"path": "/api/v4/oauth/apps",
+"method": "GET",
+"op": "GetOAuthApps",
+"summary": "Get OAuth apps",
+"tags": [
+"OAuth"
+]
+},
+{
+"file": "oauth",
+"path": "/api/v4/oauth/apps/{app_id}",
+"method": "GET",
+"op": "GetOAuthApp",
+"summary": "Get an OAuth app",
+"tags": [
+"OAuth"
+]
+},
+{
+"file": "oauth",
+"path": "/api/v4/oauth/apps/{app_id}",
+"method": "PUT",
+"op": "UpdateOAuthApp",
+"summary": "Update an OAuth app",
+"tags": [
+"OAuth"
+]
+},
+{
+"file": "oauth",
+"path": "/api/v4/oauth/apps/{app_id}",
+"method": "DELETE",
+"op": "DeleteOAuthApp",
+"summary": "Delete an OAuth app",
+"tags": [
+"OAuth"
+]
+},
+{
+"file": "oauth",
+"path": "/api/v4/oauth/apps/{app_id}/regen_secret",
+"method": "POST",
+"op": "RegenerateOAuthAppSecret",
+"summary": "Regenerate OAuth app secret",
+"tags": [
+"OAuth"
+]
+},
+{
+"file": "oauth",
+"path": "/api/v4/oauth/apps/{app_id}/info",
+"method": "GET",
+"op": "GetOAuthAppInfo",
+"summary": "Get info on an OAuth app",
+"tags": [
+"OAuth"
+]
+},
+{
+"file": "oauth",
+"path": "/.well-known/oauth-authorization-server",
+"method": "GET",
+"op": "GetAuthorizationServerMetadata",
+"summary": "Get OAuth 2.0 Authorization Server Metadata",
+"tags": [
+"OAuth"
+]
+},
+{
+"file": "oauth",
+"path": "/api/v4/oauth/apps/register",
+"method": "POST",
+"op": "RegisterOAuthClient",
+"summary": "Register OAuth client using Dynamic Client Registration",
+"tags": [
+"OAuth"
+]
+},
+{
+"file": "oauth",
+"path": "/api/v4/users/{user_id}/oauth/apps/authorized",
+"method": "GET",
+"op": "GetAuthorizedOAuthAppsForUser",
+"summary": "Get authorized OAuth apps",
+"tags": [
+"OAuth"
+]
+},
+{
+"file": "outgoing_oauth_connections",
+"path": "/api/v4/oauth/outgoing_connections",
+"method": "GET",
+"op": "ListOutgoingOAuthConnections",
+"summary": "List all connections",
+"tags": [
+"oauth",
+"outgoing_connections",
+"outgoing_oauth_connections"
+]
+},
+{
+"file": "outgoing_oauth_connections",
+"path": "/api/v4/oauth/outgoing_connections",
+"method": "POST",
+"op": "CreateOutgoingOAuthConnection",
+"summary": "Create a connection",
+"tags": [
+"oauth",
+"outgoing_connections",
+"outgoing_oauth_connections"
+]
+},
+{
+"file": "outgoing_oauth_connections",
+"path": "/api/v4/oauth/outgoing_connections/{outgoing_oauth_connection_id}",
+"method": "GET",
+"op": "GetOutgoingOAuthConnection",
+"summary": "Get a connection",
+"tags": [
+"oauth",
+"outgoing_connections",
+"outgoing_oauth_connections"
+]
+},
+{
+"file": "outgoing_oauth_connections",
+"path": "/api/v4/oauth/outgoing_connections/{outgoing_oauth_connection_id}",
+"method": "PUT",
+"op": "UpdateOutgoingOAuthConnection",
+"summary": "Update a connection",
+"tags": [
+"oauth",
+"outgoing_connections",
+"outgoing_oauth_connections"
+]
+},
+{
+"file": "outgoing_oauth_connections",
+"path": "/api/v4/oauth/outgoing_connections/{outgoing_oauth_connection_id}",
+"method": "DELETE",
+"op": "DeleteOutgoingOAuthConnection",
+"summary": "Delete a connection",
+"tags": [
+"oauth",
+"outgoing_connections",
+"outgoing_oauth_connections"
+]
+},
+{
+"file": "outgoing_oauth_connections",
+"path": "/api/v4/oauth/outgoing_connections/validate",
+"method": "POST",
+"op": "ValidateOutgoingOAuthConnection",
+"summary": "Validate a connection configuration",
+"tags": [
+"oauth",
+"outgoing_connections",
+"outgoing_oauth_connections"
+]
+},
+{
+"file": "permissions",
+"path": "/api/v4/permissions/ancillary",
+"method": "POST",
+"op": "GetAncillaryPermissionsPost",
+"summary": "Return all system console subsection ancillary permissions",
+"tags": [
+"permissions"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins",
+"method": "POST",
+"op": "UploadPlugin",
+"summary": "Upload plugin",
+"tags": [
+"plugins"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins",
+"method": "GET",
+"op": "GetPlugins",
+"summary": "Get plugins",
+"tags": [
+"plugins"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins/install_from_url",
+"method": "POST",
+"op": "InstallPluginFromUrl",
+"summary": "Install plugin from url",
+"tags": [
+"plugins"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins/{plugin_id}",
+"method": "DELETE",
+"op": "RemovePlugin",
+"summary": "Remove plugin",
+"tags": [
+"plugins"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins/{plugin_id}/enable",
+"method": "POST",
+"op": "EnablePlugin",
+"summary": "Enable plugin",
+"tags": [
+"plugins"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins/{plugin_id}/disable",
+"method": "POST",
+"op": "DisablePlugin",
+"summary": "Disable plugin",
+"tags": [
+"plugins"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins/webapp",
+"method": "GET",
+"op": "GetWebappPlugins",
+"summary": "Get webapp plugins",
+"tags": [
+"plugins"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins/statuses",
+"method": "GET",
+"op": "GetPluginStatuses",
+"summary": "Get plugins status",
+"tags": [
+"plugins"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins/marketplace",
+"method": "POST",
+"op": "InstallMarketplacePlugin",
+"summary": "Installs a marketplace plugin",
+"tags": [
+"plugins"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins/marketplace",
+"method": "GET",
+"op": "GetMarketplacePlugins",
+"summary": "Gets all the marketplace plugins",
+"tags": [
+"plugins"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins/marketplace/first_admin_visit",
+"method": "GET",
+"op": "GetMarketplaceVisitedByAdmin",
+"summary": "Get if the Plugin Marketplace has been visited by at least an admin.",
+"tags": [
+"plugins"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins/marketplace/first_admin_visit",
+"method": "POST",
+"op": "UpdateMarketplaceVisitedByAdmin",
+"summary": "Stores that the Plugin Marketplace has been visited by at least an admin.",
+"tags": [
+"system"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins/reattach",
+"method": "POST",
+"op": "ReattachPlugin",
+"summary": "Reattach a plugin process",
+"tags": [
+"plugins"
+]
+},
+{
+"file": "plugins",
+"path": "/api/v4/plugins/{plugin_id}/detach",
+"method": "POST",
+"op": "DetachPlugin",
+"summary": "Detach a reattached plugin process",
+"tags": [
+"plugins"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts",
+"method": "POST",
+"op": "CreatePost",
+"summary": "Create a post",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/ephemeral",
+"method": "POST",
+"op": "CreatePostEphemeral",
+"summary": "Create a ephemeral post",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/search",
+"method": "POST",
+"op": "SearchPostsInAllTeams",
+"summary": "Search posts across all teams",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}",
+"method": "GET",
+"op": "GetPost",
+"summary": "Get a post",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}",
+"method": "DELETE",
+"op": "DeletePost",
+"summary": "Delete a post",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}",
+"method": "PUT",
+"op": "UpdatePost",
+"summary": "Update a post",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/users/{user_id}/posts/{post_id}/set_unread",
+"method": "POST",
+"op": "SetPostUnread",
+"summary": "Mark as unread from a post.",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}/patch",
+"method": "PUT",
+"op": "PatchPost",
+"summary": "Patch a post",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}/thread",
+"method": "GET",
+"op": "GetPostThread",
+"summary": "Get a thread",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/users/{user_id}/posts/flagged",
+"method": "GET",
+"op": "GetFlaggedPostsForUser",
+"summary": "Get a list of flagged posts",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}/files/info",
+"method": "GET",
+"op": "GetFileInfosForPost",
+"summary": "Get file info for post",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}/info",
+"method": "GET",
+"op": "GetPostInfo",
+"summary": "Get post info",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}/edit_history",
+"method": "GET",
+"op": "GetEditHistoryForPost",
+"summary": "Get post edit history",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/channels/{channel_id}/posts",
+"method": "GET",
+"op": "GetPostsForChannel",
+"summary": "Get posts for a channel",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/users/{user_id}/channels/{channel_id}/posts/unread",
+"method": "GET",
+"op": "GetPostsAroundLastUnread",
+"summary": "Get posts around oldest unread",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/teams/{team_id}/posts/search",
+"method": "POST",
+"op": "SearchPosts",
+"summary": "Search for team posts",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}/pin",
+"method": "POST",
+"op": "PinPost",
+"summary": "Pin a post to the channel",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}/unpin",
+"method": "POST",
+"op": "UnpinPost",
+"summary": "Unpin a post to the channel",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}/actions/{action_id}",
+"method": "POST",
+"op": "DoPostAction",
+"summary": "Perform a post action",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/ids",
+"method": "POST",
+"op": "getPostsByIds",
+"summary": "Get posts by a list of ids",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/users/{user_id}/posts/{post_id}/reminder",
+"method": "POST",
+"op": "SetPostReminder",
+"summary": "Set a post reminder",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/users/{user_id}/posts/{post_id}/ack",
+"method": "POST",
+"op": "SaveAcknowledgementForPost",
+"summary": "Acknowledge a post",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/users/{user_id}/posts/{post_id}/ack",
+"method": "DELETE",
+"op": "DeleteAcknowledgementForPost",
+"summary": "Delete a post acknowledgement",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}/move",
+"method": "POST",
+"op": "MoveThread",
+"summary": "Move a post (and any posts within that post's thread)",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}/restore/{restore_version_id}",
+"method": "POST",
+"op": "RestorePostVersion",
+"summary": "Restores a past version of a post",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}/reveal",
+"method": "GET",
+"op": "RevealPost",
+"summary": "Reveal a burn-on-read post",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/{post_id}/burn",
+"method": "DELETE",
+"op": "BurnPost",
+"summary": "Burn a burn-on-read post",
+"tags": [
+"posts"
+]
+},
+{
+"file": "posts",
+"path": "/api/v4/posts/rewrite",
+"method": "POST",
+"op": "RewriteMessage",
+"summary": "Rewrite a message using AI",
+"tags": [
+"posts"
+]
+},
+{
+"file": "preferences",
+"path": "/api/v4/users/{user_id}/preferences",
+"method": "GET",
+"op": "GetPreferences",
+"summary": "Get the user's preferences",
+"tags": [
+"preferences"
+]
+},
+{
+"file": "preferences",
+"path": "/api/v4/users/{user_id}/preferences",
+"method": "PUT",
+"op": "UpdatePreferences",
+"summary": "Save the user's preferences",
+"tags": [
+"preferences"
+]
+},
+{
+"file": "preferences",
+"path": "/api/v4/users/{user_id}/preferences/delete",
+"method": "POST",
+"op": "DeletePreferences",
+"summary": "Delete user's preferences",
+"tags": [
+"preferences"
+]
+},
+{
+"file": "preferences",
+"path": "/api/v4/users/{user_id}/preferences/{category}",
+"method": "GET",
+"op": "GetPreferencesByCategory",
+"summary": "List a user's preferences by category",
+"tags": [
+"preferences"
+]
+},
+{
+"file": "preferences",
+"path": "/api/v4/users/{user_id}/preferences/{category}/name/{preference_name}",
+"method": "GET",
+"op": "GetPreferencesByCategoryByName",
+"summary": "Get a specific user preference",
+"tags": [
+"preferences"
+]
+},
+{
+"file": "properties",
+"path": "/api/v4/properties/groups/{group_name}/{object_type}/fields",
+"method": "POST",
+"op": "CreatePropertyField",
+"summary": "Create a property field",
+"tags": [
+"properties"
+]
+},
+{
+"file": "properties",
+"path": "/api/v4/properties/groups/{group_name}/{object_type}/fields",
+"method": "GET",
+"op": "GetPropertyFields",
+"summary": "Get property fields",
+"tags": [
+"properties"
+]
+},
+{
+"file": "properties",
+"path": "/api/v4/properties/groups/{group_name}/fields/search",
+"method": "POST",
+"op": "SearchPropertyFields",
+"summary": "Search property fields across multiple object types",
+"tags": [
+"properties"
+]
+},
+{
+"file": "properties",
+"path": "/api/v4/properties/groups/{group_name}/{object_type}/fields/{field_id}",
+"method": "PATCH",
+"op": "UpdatePropertyField",
+"summary": "Update a property field",
+"tags": [
+"properties"
+]
+},
+{
+"file": "properties",
+"path": "/api/v4/properties/groups/{group_name}/{object_type}/fields/{field_id}",
+"method": "DELETE",
+"op": "DeletePropertyField",
+"summary": "Delete a property field",
+"tags": [
+"properties"
+]
+},
+{
+"file": "properties",
+"path": "/api/v4/properties/groups/{group_name}/{object_type}/values/{target_id}",
+"method": "GET",
+"op": "GetPropertyValues",
+"summary": "Get property values for a target",
+"tags": [
+"properties"
+]
+},
+{
+"file": "properties",
+"path": "/api/v4/properties/groups/{group_name}/{object_type}/values/{target_id}",
+"method": "PATCH",
+"op": "UpdatePropertyValues",
+"summary": "Update property values for a target",
+"tags": [
+"properties"
+]
+},
+{
+"file": "properties",
+"path": "/api/v4/properties/groups/{group_name}/system/values",
+"method": "GET",
+"op": "GetSystemPropertyValues",
+"summary": "Get property values for the system",
+"tags": [
+"properties"
+]
+},
+{
+"file": "properties",
+"path": "/api/v4/properties/groups/{group_name}/system/values",
+"method": "PATCH",
+"op": "UpdateSystemPropertyValues",
+"summary": "Update property values for the system",
+"tags": [
+"properties"
+]
+},
+{
+"file": "reactions",
+"path": "/api/v4/reactions",
+"method": "POST",
+"op": "SaveReaction",
+"summary": "Create a reaction",
+"tags": [
+"reactions"
+]
+},
+{
+"file": "reactions",
+"path": "/api/v4/posts/{post_id}/reactions",
+"method": "GET",
+"op": "GetReactions",
+"summary": "Get a list of reactions to a post",
+"tags": [
+"reactions"
+]
+},
+{
+"file": "reactions",
+"path": "/api/v4/users/{user_id}/posts/{post_id}/reactions/{emoji_name}",
+"method": "DELETE",
+"op": "DeleteReaction",
+"summary": "Remove a reaction from a post",
+"tags": [
+"reactions"
+]
+},
+{
+"file": "recaps",
+"path": "/api/v4/recaps",
+"method": "POST",
+"op": "CreateRecap",
+"summary": "Create a channel recap",
+"tags": [
+"recaps",
+"ai"
+]
+},
+{
+"file": "recaps",
+"path": "/api/v4/recaps",
+"method": "GET",
+"op": "GetRecapsForUser",
+"summary": "Get current user's recaps",
+"tags": [
+"recaps",
+"ai"
+]
+},
+{
+"file": "recaps",
+"path": "/api/v4/recaps/limit_status",
+"method": "GET",
+"op": "GetRecapLimitStatus",
+"summary": "Get recap limit status for the current user",
+"tags": [
+"recaps",
+"ai"
+]
+},
+{
+"file": "recaps",
+"path": "/api/v4/recaps/mark_viewed",
+"method": "POST",
+"op": "MarkRecapsAsViewed",
+"summary": "Mark all of the authenticated user's finished recaps as viewed",
+"tags": [
+"recaps",
+"ai"
+]
+},
+{
+"file": "recaps",
+"path": "/api/v4/recaps/{recap_id}",
+"method": "GET",
+"op": "GetRecap",
+"summary": "Get a specific recap",
+"tags": [
+"recaps",
+"ai"
+]
+},
+{
+"file": "recaps",
+"path": "/api/v4/recaps/{recap_id}",
+"method": "DELETE",
+"op": "DeleteRecap",
+"summary": "Delete a recap",
+"tags": [
+"recaps",
+"ai"
+]
+},
+{
+"file": "recaps",
+"path": "/api/v4/recaps/{recap_id}/read",
+"method": "POST",
+"op": "MarkRecapAsRead",
+"summary": "Mark a recap as read",
+"tags": [
+"recaps",
+"ai"
+]
+},
+{
+"file": "recaps",
+"path": "/api/v4/recaps/{recap_id}/regenerate",
+"method": "POST",
+"op": "RegenerateRecap",
+"summary": "Regenerate a recap",
+"tags": [
+"recaps",
+"ai"
+]
+},
+{
+"file": "remoteclusters",
+"path": "/api/v4/remotecluster",
+"method": "GET",
+"op": "GetRemoteClusters",
+"summary": "Get a list of remote clusters.",
+"tags": [
+"remote clusters"
+]
+},
+{
+"file": "remoteclusters",
+"path": "/api/v4/remotecluster",
+"method": "POST",
+"op": "CreateRemoteCluster",
+"summary": "Create a new remote cluster.",
+"tags": [
+"remote clusters"
+]
+},
+{
+"file": "remoteclusters",
+"path": "/api/v4/remotecluster/{remote_id}",
+"method": "GET",
+"op": "GetRemoteCluster",
+"summary": "Get a remote cluster.",
+"tags": [
+"remote clusters"
+]
+},
+{
+"file": "remoteclusters",
+"path": "/api/v4/remotecluster/{remote_id}",
+"method": "PATCH",
+"op": "PatchRemoteCluster",
+"summary": "Patch a remote cluster.",
+"tags": [
+"remote clusters"
+]
+},
+{
+"file": "remoteclusters",
+"path": "/api/v4/remotecluster/{remote_id}",
+"method": "DELETE",
+"op": "DeleteRemoteCluster",
+"summary": "Delete a remote cluster.",
+"tags": [
+"remote clusters"
+]
+},
+{
+"file": "remoteclusters",
+"path": "/api/v4/remotecluster/{remote_id}/generate_invite",
+"method": "POST",
+"op": "GenerateRemoteClusterInvite",
+"summary": "Generate invite code.",
+"tags": [
+"remote clusters"
+]
+},
+{
+"file": "remoteclusters",
+"path": "/api/v4/remotecluster/accept_invite",
+"method": "POST",
+"op": "AcceptRemoteClusterInvite",
+"summary": "Accept a remote cluster invite code.",
+"tags": [
+"remote clusters"
+]
+},
+{
+"file": "remoteclusters",
+"path": "/api/v4/remotecluster/ping",
+"method": "POST",
+"op": "RemoteClusterPing",
+"summary": "Receive a ping from a remote cluster.",
+"tags": [
+"remote clusters"
+]
+},
+{
+"file": "remoteclusters",
+"path": "/api/v4/remotecluster/msg",
+"method": "POST",
+"op": "RemoteClusterAcceptMessage",
+"summary": "Receive a remote cluster message.",
+"tags": [
+"remote clusters"
+]
+},
+{
+"file": "remoteclusters",
+"path": "/api/v4/remotecluster/confirm_invite",
+"method": "POST",
+"op": "RemoteClusterConfirmInvite",
+"summary": "Confirm an invite with a remote cluster.",
+"tags": [
+"remote clusters"
+]
+},
+{
+"file": "remoteclusters",
+"path": "/api/v4/remotecluster/upload/{upload_id}",
+"method": "POST",
+"op": "UploadRemoteClusterData",
+"summary": "Upload file data for a remote upload session.",
+"tags": [
+"remote clusters"
+]
+},
+{
+"file": "remoteclusters",
+"path": "/api/v4/remotecluster/{user_id}/image",
+"method": "POST",
+"op": "RemoteSetProfileImage",
+"summary": "Set profile image for a remote user.",
+"tags": [
+"remote clusters"
+]
+},
+{
+"file": "reports",
+"path": "/api/v4/reports/users",
+"method": "GET",
+"op": "GetUsersForReporting",
+"summary": "Get a list of paged and sorted users for admin reporting purposes",
+"tags": [
+"reports"
+]
+},
+{
+"file": "reports",
+"path": "/api/v4/reports/users/count",
+"method": "GET",
+"op": "GetUserCountForReporting",
+"summary": "Gets the full count of users that match the filter.",
+"tags": [
+"reports"
+]
+},
+{
+"file": "reports",
+"path": "/api/v4/reports/users/export",
+"method": "POST",
+"op": "StartBatchUsersExport",
+"summary": "Starts a job to export the users to a report file.",
+"tags": [
+"reports"
+]
+},
+{
+"file": "reports",
+"path": "/api/v4/reports/posts",
+"method": "POST",
+"op": "GetPostsForReporting",
+"summary": "Get posts for reporting and compliance purposes using cursor-based pagination",
+"tags": [
+"reports"
+]
+},
+{
+"file": "roles",
+"path": "/api/v4/roles",
+"method": "GET",
+"op": "GetAllRoles",
+"summary": "Get a list of all the roles",
+"tags": [
+"roles"
+]
+},
+{
+"file": "roles",
+"path": "/api/v4/roles/{role_id}",
+"method": "GET",
+"op": "GetRole",
+"summary": "Get a role",
+"tags": [
+"roles"
+]
+},
+{
+"file": "roles",
+"path": "/api/v4/roles/name/{role_name}",
+"method": "GET",
+"op": "GetRoleByName",
+"summary": "Get a role",
+"tags": [
+"roles"
+]
+},
+{
+"file": "roles",
+"path": "/api/v4/roles/{role_id}/patch",
+"method": "PUT",
+"op": "PatchRole",
+"summary": "Patch a role",
+"tags": [
+"roles"
+]
+},
+{
+"file": "roles",
+"path": "/api/v4/roles/names",
+"method": "POST",
+"op": "GetRolesByNames",
+"summary": "Get a list of roles by name",
+"tags": [
+"roles"
+]
+},
+{
+"file": "saml",
+"path": "/api/v4/saml/metadata",
+"method": "GET",
+"op": "GetSamlMetadata",
+"summary": "Get metadata",
+"tags": [
+"SAML"
+]
+},
+{
+"file": "saml",
+"path": "/api/v4/saml/metadatafromidp",
+"method": "POST",
+"op": "GetSamlMetadataFromIdp",
+"summary": "Get metadata from Identity Provider",
+"tags": [
+"SAML"
+]
+},
+{
+"file": "saml",
+"path": "/api/v4/saml/certificate/idp",
+"method": "POST",
+"op": "UploadSamlIdpCertificate",
+"summary": "Upload IDP certificate",
+"tags": [
+"SAML"
+]
+},
+{
+"file": "saml",
+"path": "/api/v4/saml/certificate/idp",
+"method": "DELETE",
+"op": "DeleteSamlIdpCertificate",
+"summary": "Remove IDP certificate",
+"tags": [
+"SAML"
+]
+},
+{
+"file": "saml",
+"path": "/api/v4/saml/certificate/public",
+"method": "POST",
+"op": "UploadSamlPublicCertificate",
+"summary": "Upload public certificate",
+"tags": [
+"SAML"
+]
+},
+{
+"file": "saml",
+"path": "/api/v4/saml/certificate/public",
+"method": "DELETE",
+"op": "DeleteSamlPublicCertificate",
+"summary": "Remove public certificate",
+"tags": [
+"SAML"
+]
+},
+{
+"file": "saml",
+"path": "/api/v4/saml/certificate/private",
+"method": "POST",
+"op": "UploadSamlPrivateCertificate",
+"summary": "Upload private key",
+"tags": [
+"SAML"
+]
+},
+{
+"file": "saml",
+"path": "/api/v4/saml/certificate/private",
+"method": "DELETE",
+"op": "DeleteSamlPrivateCertificate",
+"summary": "Remove private key",
+"tags": [
+"SAML"
+]
+},
+{
+"file": "saml",
+"path": "/api/v4/saml/certificate/status",
+"method": "GET",
+"op": "GetSamlCertificateStatus",
+"summary": "Get certificate status",
+"tags": [
+"SAML"
+]
+},
+{
+"file": "saml",
+"path": "/api/v4/saml/reset_auth_data",
+"method": "POST",
+"op": "ResetSamlAuthDataToEmail",
+"summary": "Reset AuthData to Email",
+"tags": [
+"SAML"
+]
+},
+{
+"file": "scheduled_post",
+"path": "/api/v4/posts/schedule",
+"method": "POST",
+"op": "CreateScheduledPost",
+"summary": "Creates a scheduled post",
+"tags": [
+"scheduled_post"
+]
+},
+{
+"file": "scheduled_post",
+"path": "/api/v4/posts/scheduled/team/{team_id}",
+"method": "GET",
+"op": "GetUserScheduledPosts",
+"summary": "Gets all scheduled posts for a user for the specified team..",
+"tags": [
+"scheduled_post"
+]
+},
+{
+"file": "scheduled_post",
+"path": "/api/v4/posts/schedule/{scheduled_post_id}",
+"method": "PUT",
+"op": "UpdateScheduledPost",
+"summary": "Update a scheduled post",
+"tags": [
+"scheduled_post"
+]
+},
+{
+"file": "scheduled_post",
+"path": "/api/v4/posts/schedule/{scheduled_post_id}",
+"method": "DELETE",
+"op": "DeleteScheduledPost",
+"summary": "Delete a scheduled post",
+"tags": [
+"scheduled_post"
+]
+},
+{
+"file": "scheduled_recaps",
+"path": "/api/v4/scheduled_recaps",
+"method": "POST",
+"op": "CreateScheduledRecap",
+"summary": "Create a scheduled recap",
+"tags": [
+"scheduled recaps",
+"ai"
+]
+},
+{
+"file": "scheduled_recaps",
+"path": "/api/v4/scheduled_recaps",
+"method": "GET",
+"op": "GetScheduledRecaps",
+"summary": "Get current user's scheduled recaps",
+"tags": [
+"scheduled recaps",
+"ai"
+]
+},
+{
+"file": "scheduled_recaps",
+"path": "/api/v4/scheduled_recaps/{scheduled_recap_id}",
+"method": "GET",
+"op": "GetScheduledRecap",
+"summary": "Get a scheduled recap",
+"tags": [
+"scheduled recaps",
+"ai"
+]
+},
+{
+"file": "scheduled_recaps",
+"path": "/api/v4/scheduled_recaps/{scheduled_recap_id}",
+"method": "PUT",
+"op": "UpdateScheduledRecap",
+"summary": "Update a scheduled recap",
+"tags": [
+"scheduled recaps",
+"ai"
+]
+},
+{
+"file": "scheduled_recaps",
+"path": "/api/v4/scheduled_recaps/{scheduled_recap_id}",
+"method": "DELETE",
+"op": "DeleteScheduledRecap",
+"summary": "Delete a scheduled recap",
+"tags": [
+"scheduled recaps",
+"ai"
+]
+},
+{
+"file": "scheduled_recaps",
+"path": "/api/v4/scheduled_recaps/{scheduled_recap_id}/pause",
+"method": "POST",
+"op": "PauseScheduledRecap",
+"summary": "Pause a scheduled recap",
+"tags": [
+"scheduled recaps",
+"ai"
+]
+},
+{
+"file": "scheduled_recaps",
+"path": "/api/v4/scheduled_recaps/{scheduled_recap_id}/resume",
+"method": "POST",
+"op": "ResumeScheduledRecap",
+"summary": "Resume a scheduled recap",
+"tags": [
+"scheduled recaps",
+"ai"
+]
+},
+{
+"file": "schemes",
+"path": "/api/v4/schemes",
+"method": "GET",
+"op": "GetSchemes",
+"summary": "Get the schemes.",
+"tags": [
+"schemes"
+]
+},
+{
+"file": "schemes",
+"path": "/api/v4/schemes",
+"method": "POST",
+"op": "CreateScheme",
+"summary": "Create a scheme",
+"tags": [
+"schemes"
+]
+},
+{
+"file": "schemes",
+"path": "/api/v4/schemes/{scheme_id}",
+"method": "GET",
+"op": "GetScheme",
+"summary": "Get a scheme",
+"tags": [
+"schemes"
+]
+},
+{
+"file": "schemes",
+"path": "/api/v4/schemes/{scheme_id}",
+"method": "DELETE",
+"op": "DeleteScheme",
+"summary": "Delete a scheme",
+"tags": [
+"schemes"
+]
+},
+{
+"file": "schemes",
+"path": "/api/v4/schemes/{scheme_id}/patch",
+"method": "PUT",
+"op": "PatchScheme",
+"summary": "Patch a scheme",
+"tags": [
+"schemes"
+]
+},
+{
+"file": "schemes",
+"path": "/api/v4/schemes/{scheme_id}/teams",
+"method": "GET",
+"op": "GetTeamsForScheme",
+"summary": "Get a page of teams which use this scheme.",
+"tags": [
+"schemes"
+]
+},
+{
+"file": "schemes",
+"path": "/api/v4/schemes/{scheme_id}/channels",
+"method": "GET",
+"op": "GetChannelsForScheme",
+"summary": "Get a page of channels which use this scheme.",
+"tags": [
+"schemes"
+]
+},
+{
+"file": "service_terms",
+"path": "/api/v4/terms_of_service",
+"method": "GET",
+"op": "GetTermsOfService",
+"summary": "Get latest terms of service",
+"tags": [
+"terms of service"
+]
+},
+{
+"file": "service_terms",
+"path": "/api/v4/terms_of_service",
+"method": "POST",
+"op": "CreateTermsOfService",
+"summary": "Creates a new terms of service",
+"tags": [
+"terms of service"
+]
+},
+{
+"file": "sharedchannels",
+"path": "/api/v4/sharedchannels/{team_id}",
+"method": "GET",
+"op": "GetAllSharedChannels",
+"summary": "Get all shared channels for team.",
+"tags": [
+"shared channels"
+]
+},
+{
+"file": "sharedchannels",
+"path": "/api/v4/remotecluster/{remote_id}/sharedchannelremotes",
+"method": "GET",
+"op": "GetSharedChannelRemotesByRemoteCluster",
+"summary": "Get shared channel remotes by remote cluster.",
+"tags": [
+"shared channels"
+]
+},
+{
+"file": "sharedchannels",
+"path": "/api/v4/sharedchannels/remote_info/{remote_id}",
+"method": "GET",
+"op": "GetRemoteClusterInfo",
+"summary": "Get remote cluster info by ID for user.",
+"tags": [
+"shared channels"
+]
+},
+{
+"file": "sharedchannels",
+"path": "/api/v4/remotecluster/{remote_id}/channels/{channel_id}/invite",
+"method": "POST",
+"op": "InviteRemoteClusterToChannel",
+"summary": "Invites a remote cluster to a channel.",
+"tags": [
+"shared channels"
+]
+},
+{
+"file": "sharedchannels",
+"path": "/api/v4/remotecluster/{remote_id}/channels/{channel_id}/uninvite",
+"method": "POST",
+"op": "UninviteRemoteClusterToChannel",
+"summary": "Uninvites a remote cluster to a channel.",
+"tags": [
+"shared channels"
+]
+},
+{
+"file": "sharedchannels",
+"path": "/api/v4/sharedchannels/{channel_id}/remotes",
+"method": "GET",
+"op": "GetSharedChannelRemotes",
+"summary": "Get remote clusters for a shared channel",
+"tags": [
+"shared channels"
+]
+},
+{
+"file": "sharedchannels",
+"path": "/api/v4/sharedchannels/users/{user_id}/can_dm/{other_user_id}",
+"method": "GET",
+"op": "CanUserDirectMessage",
+"summary": "Check if user can DM another user in shared channels context",
+"tags": [
+"shared channels"
+]
+},
+{
+"file": "status",
+"path": "/api/v4/users/{user_id}/status",
+"method": "GET",
+"op": "GetUserStatus",
+"summary": "Get user status",
+"tags": [
+"status"
+]
+},
+{
+"file": "status",
+"path": "/api/v4/users/{user_id}/status",
+"method": "PUT",
+"op": "UpdateUserStatus",
+"summary": "Update user status",
+"tags": [
+"status"
+]
+},
+{
+"file": "status",
+"path": "/api/v4/users/status/ids",
+"method": "POST",
+"op": "GetUsersStatusesByIds",
+"summary": "Get user statuses by id",
+"tags": [
+"status"
+]
+},
+{
+"file": "status",
+"path": "/api/v4/users/{user_id}/status/custom",
+"method": "PUT",
+"op": "UpdateUserCustomStatus",
+"summary": "Update user custom status",
+"tags": [
+"status"
+]
+},
+{
+"file": "status",
+"path": "/api/v4/users/{user_id}/status/custom",
+"method": "DELETE",
+"op": "UnsetUserCustomStatus",
+"summary": "Unsets user custom status",
+"tags": [
+"status"
+]
+},
+{
+"file": "status",
+"path": "/api/v4/users/{user_id}/status/custom/recent",
+"method": "DELETE",
+"op": "RemoveRecentCustomStatus",
+"summary": "Delete user's recent custom status",
+"tags": [
+"status"
+]
+},
+{
+"file": "status",
+"path": "/api/v4/users/{user_id}/status/custom/recent/delete",
+"method": "POST",
+"op": "PostUserRecentCustomStatusDelete",
+"summary": "Delete user's recent custom status",
+"tags": [
+"status"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/system/timezones",
+"method": "GET",
+"op": "GetSupportedTimezone",
+"summary": "Retrieve a list of supported timezones",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/system/ping",
+"method": "GET",
+"op": "GetPing",
+"summary": "Check system health",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/websocket",
+"method": "GET",
+"op": "ConnectWebSocket",
+"summary": "Open a WebSocket connection",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/manualtest",
+"method": "GET",
+"op": "ManualTest",
+"summary": "Run manual testing helpers",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/system/notices/{team_id}",
+"method": "GET",
+"op": "GetNotices",
+"summary": "Get notices for logged in user in specified team",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/system/notices/view",
+"method": "PUT",
+"op": "MarkNoticesViewed",
+"summary": "Update notices as 'viewed'",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/system/onboarding/complete",
+"method": "GET",
+"op": "GetOnboardingComplete",
+"summary": "Get first admin onboarding completion status",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/system/onboarding/complete",
+"method": "POST",
+"op": "CompleteOnboarding",
+"summary": "Complete first admin onboarding",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/system/e2e/ai_bridge",
+"method": "PUT",
+"op": "SetAIBridgeTestHelper",
+"summary": "Configure AI bridge E2E test helper",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/system/e2e/ai_bridge",
+"method": "GET",
+"op": "GetAIBridgeTestHelper",
+"summary": "Get AI bridge E2E test helper state",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/system/e2e/ai_bridge",
+"method": "DELETE",
+"op": "DeleteAIBridgeTestHelper",
+"summary": "Reset AI bridge E2E test helper",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/database/recycle",
+"method": "POST",
+"op": "DatabaseRecycle",
+"summary": "Recycle database connections",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/email/test",
+"method": "POST",
+"op": "TestEmail",
+"summary": "Send a test email",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/notifications/test",
+"method": "POST",
+"op": "TestNotification",
+"summary": "Send a test notification",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/site_url/test",
+"method": "POST",
+"op": "TestSiteURL",
+"summary": "Checks the validity of a Site URL",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/file/test",
+"method": "POST",
+"op": "TestFileStoreConnection",
+"summary": "Test the configured file storage backend",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/file/s3_test",
+"method": "POST",
+"op": "TestS3Connection",
+"summary": "Test AWS S3 connection",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/config",
+"method": "GET",
+"op": "GetConfig",
+"summary": "Get configuration",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/config",
+"method": "PUT",
+"op": "UpdateConfig",
+"summary": "Update configuration",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/config/reload",
+"method": "POST",
+"op": "ReloadConfig",
+"summary": "Reload configuration",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/config/migrate",
+"method": "POST",
+"op": "MigrateConfig",
+"summary": "Migrate config storage",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/config/client",
+"method": "GET",
+"op": "GetClientConfig",
+"summary": "Get client configuration",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/config/environment",
+"method": "GET",
+"op": "GetEnvironmentConfig",
+"summary": "Get configuration made through environment variables",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/config/patch",
+"method": "PUT",
+"op": "PatchConfig",
+"summary": "Patch configuration",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/license",
+"method": "POST",
+"op": "UploadLicenseFile",
+"summary": "Upload license file",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/license",
+"method": "DELETE",
+"op": "RemoveLicenseFile",
+"summary": "Remove license file",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/license/preview",
+"method": "POST",
+"op": "PreviewLicenseFile",
+"summary": "Preview license file",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/license/client",
+"method": "GET",
+"op": "GetClientLicense",
+"summary": "Get client license",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/license/load_metric",
+"method": "GET",
+"op": "GetLicenseLoadMetric",
+"summary": "Get license load metric",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/trial-license",
+"method": "POST",
+"op": "RequestTrialLicense",
+"summary": "Request and install a trial license for your server",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/trial-license/prev",
+"method": "GET",
+"op": "GetPrevTrialLicense",
+"summary": "Get last trial license used",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/audits",
+"method": "GET",
+"op": "GetAudits",
+"summary": "Get audits",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/caches/invalidate",
+"method": "POST",
+"op": "InvalidateCaches",
+"summary": "Invalidate all the caches",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/logs",
+"method": "GET",
+"op": "GetLogs",
+"summary": "Get logs",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/logs",
+"method": "POST",
+"op": "PostLog",
+"summary": "Add log message",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/logs/query",
+"method": "POST",
+"op": "QueryLogs",
+"summary": "Query server logs with filters",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/analytics/old",
+"method": "GET",
+"op": "GetAnalyticsOld",
+"summary": "Get analytics",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/latest_version",
+"method": "GET",
+"op": "GetLatestVersion",
+"summary": "Get latest public server release information",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/system/schema/version",
+"method": "GET",
+"op": "GetAppliedSchemaMigrations",
+"summary": "Get applied database schema migrations",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/server_busy",
+"method": "POST",
+"op": "SetServerBusy",
+"summary": "Set the server busy (high load) flag",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/server_busy",
+"method": "GET",
+"op": "GetServerBusyExpires",
+"summary": "Get server busy expiry time.",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/server_busy",
+"method": "DELETE",
+"op": "ClearServerBusy",
+"summary": "Clears the server busy (high load) flag",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/notifications/ack",
+"method": "POST",
+"op": "AcknowledgeNotification",
+"summary": "Acknowledge receiving of a notification",
+"tags": [
+"root"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/redirect_location",
+"method": "GET",
+"op": "GetRedirectLocation",
+"summary": "Get redirect location",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/image",
+"method": "GET",
+"op": "GetImageByUrl",
+"summary": "Get an image by url",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/upgrade_to_enterprise",
+"method": "POST",
+"op": "UpgradeToEnterprise",
+"summary": "Executes an inplace upgrade from Team Edition to Enterprise Edition",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/upgrade_to_enterprise/status",
+"method": "GET",
+"op": "UpgradeToEnterpriseStatus",
+"summary": "Get the current status for the inplace upgrade from Team Edition to Enterprise Edition",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/upgrade_to_enterprise/allowed",
+"method": "GET",
+"op": "IsAllowedToUpgradeToEnterprise",
+"summary": "Check if the user is allowed to upgrade to Enterprise Edition",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/restart",
+"method": "POST",
+"op": "RestartServer",
+"summary": "Restart the system after an upgrade from Team Edition to Enterprise Edition",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/integrity",
+"method": "POST",
+"op": "CheckIntegrity",
+"summary": "Perform a database integrity check",
+"tags": [
+"system"
+]
+},
+{
+"file": "system",
+"path": "/api/v4/system/support_packet",
+"method": "GET",
+"op": "GenerateSupportPacket",
+"summary": "Download a zip file which contains helpful and useful information for troubleshooting your mattermost instance.",
+"tags": [
+"system"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams",
+"method": "POST",
+"op": "CreateTeam",
+"summary": "Create a team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams",
+"method": "GET",
+"op": "GetAllTeams",
+"summary": "Get teams",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}",
+"method": "GET",
+"op": "GetTeam",
+"summary": "Get a team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}",
+"method": "PUT",
+"op": "UpdateTeam",
+"summary": "Update a team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}",
+"method": "DELETE",
+"op": "SoftDeleteTeam",
+"summary": "Delete a team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/patch",
+"method": "PUT",
+"op": "PatchTeam",
+"summary": "Patch a team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/privacy",
+"method": "PUT",
+"op": "UpdateTeamPrivacy",
+"summary": "Update teams's privacy",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/restore",
+"method": "POST",
+"op": "RestoreTeam",
+"summary": "Restore a team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/name/{team_name}",
+"method": "GET",
+"op": "GetTeamByName",
+"summary": "Get a team by name",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/search",
+"method": "POST",
+"op": "SearchTeams",
+"summary": "Search teams",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/name/{team_name}/exists",
+"method": "GET",
+"op": "TeamExists",
+"summary": "Check if team exists",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/users/{user_id}/teams",
+"method": "GET",
+"op": "GetTeamsForUser",
+"summary": "Get a user's teams",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/members",
+"method": "GET",
+"op": "GetTeamMembers",
+"summary": "Get team members",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/members",
+"method": "POST",
+"op": "AddTeamMember",
+"summary": "Add user to team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/members/invite",
+"method": "POST",
+"op": "AddTeamMemberFromInvite",
+"summary": "Add user to team from invite",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/members/batch",
+"method": "POST",
+"op": "AddTeamMembers",
+"summary": "Add multiple users to team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/users/{user_id}/teams/members",
+"method": "GET",
+"op": "GetTeamMembersForUser",
+"summary": "Get team members for a user",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/members/{user_id}",
+"method": "GET",
+"op": "GetTeamMember",
+"summary": "Get a team member",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/members/{user_id}",
+"method": "DELETE",
+"op": "RemoveTeamMember",
+"summary": "Remove user from team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/members/ids",
+"method": "POST",
+"op": "GetTeamMembersByIds",
+"summary": "Get team members by ids",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/stats",
+"method": "GET",
+"op": "GetTeamStats",
+"summary": "Get a team stats",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/access_control/policy",
+"method": "GET",
+"op": "GetTeamAccessControlPolicy",
+"summary": "Get the access control policy for a team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/access_control/attributes",
+"method": "GET",
+"op": "GetTeamAccessControlAttributes",
+"summary": "Get the access control attributes governing a team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/regenerate_invite_id",
+"method": "POST",
+"op": "RegenerateTeamInviteId",
+"summary": "Regenerate the Invite ID from a Team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/image",
+"method": "GET",
+"op": "GetTeamIcon",
+"summary": "Get the team icon",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/image",
+"method": "POST",
+"op": "SetTeamIcon",
+"summary": "Sets the team icon",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/image",
+"method": "DELETE",
+"op": "RemoveTeamIcon",
+"summary": "Remove the team icon",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/members/{user_id}/roles",
+"method": "PUT",
+"op": "UpdateTeamMemberRoles",
+"summary": "Update a team member roles",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/members/{user_id}/schemeRoles",
+"method": "PUT",
+"op": "UpdateTeamMemberSchemeRoles",
+"summary": "Update the scheme-derived roles of a team member.",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/users/{user_id}/teams/unread",
+"method": "GET",
+"op": "GetTeamsUnreadForUser",
+"summary": "Get team unreads for a user",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/unread",
+"method": "GET",
+"op": "GetTeamUnread",
+"summary": "Get unreads for a team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/invite/email",
+"method": "POST",
+"op": "InviteUsersToTeam",
+"summary": "Invite users to the team by email",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/invite-guests/email",
+"method": "POST",
+"op": "InviteGuestsToTeam",
+"summary": "Invite guests to the team by email",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/invites/email",
+"method": "DELETE",
+"op": "InvalidateEmailInvites",
+"summary": "Invalidate active email invitations",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/invite/{invite_id}",
+"method": "GET",
+"op": "GetTeamInviteInfo",
+"summary": "Get invite info for a team",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/scheme",
+"method": "PUT",
+"op": "UpdateTeamScheme",
+"summary": "Set a team's scheme",
+"tags": [
+"teams"
+]
+},
+{
+"file": "teams",
+"path": "/api/v4/teams/{team_id}/members_minus_group_members",
+"method": "GET",
+"op": "TeamMembersMinusGroupMembers",
+"summary": "Team members minus group members.",
+"tags": [
+"teams"
+]
+},
+{
+"file": "uploads",
+"path": "/api/v4/uploads",
+"method": "POST",
+"op": "CreateUpload",
+"summary": "Create an upload",
+"tags": [
+"uploads"
+]
+},
+{
+"file": "uploads",
+"path": "/api/v4/uploads/{upload_id}",
+"method": "GET",
+"op": "GetUpload",
+"summary": "Get an upload session",
+"tags": [
+"uploads"
+]
+},
+{
+"file": "uploads",
+"path": "/api/v4/uploads/{upload_id}",
+"method": "POST",
+"op": "UploadData",
+"summary": "Perform a file upload",
+"tags": [
+"uploads"
+]
+},
+{
+"file": "usage",
+"path": "/api/v4/usage/posts",
+"method": "GET",
+"op": "GetPostsUsage",
+"summary": "Get current usage of posts",
+"tags": [
+"usage"
+]
+},
+{
+"file": "usage",
+"path": "/api/v4/usage/storage",
+"method": "GET",
+"op": "GetStorageUsage",
+"summary": "Get the total file storage usage for the instance in bytes.",
+"tags": [
+"usage"
+]
+},
+{
+"file": "usage",
+"path": "/api/v4/usage/teams",
+"method": "GET",
+"op": "GetTeamsUsage",
+"summary": "Get current usage of teams",
+"tags": [
+"usage"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/login",
+"method": "POST",
+"op": "Login",
+"summary": "Login to Mattermost server",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/login/desktop_token",
+"method": "POST",
+"op": "LoginWithDesktopToken",
+"summary": "Login using desktop token",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/login/cws",
+"method": "POST",
+"op": "LoginByCwsToken",
+"summary": "Auto-Login to Mattermost server using CWS token",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/login/sso/code-exchange",
+"method": "POST",
+"op": "LoginSSOCodeExchange",
+"summary": "Exchange SSO login code for session tokens",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/oauth/intune",
+"method": "POST",
+"op": "LoginIntune",
+"summary": "Login with Microsoft Intune MAM",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/logout",
+"method": "POST",
+"op": "Logout",
+"summary": "Logout from the Mattermost server",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/notify-admin",
+"method": "POST",
+"op": "NotifyAdmin",
+"summary": "Save notify-admin intent",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/trigger-notify-admin-posts",
+"method": "POST",
+"op": "TriggerNotifyAdminPosts",
+"summary": "Trigger notify-admin posts",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users",
+"method": "POST",
+"op": "CreateUser",
+"summary": "Create a user",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users",
+"method": "GET",
+"op": "GetUsers",
+"summary": "Get users",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users",
+"method": "DELETE",
+"op": "PermanentDeleteAllUsers",
+"summary": "Permanent delete all users",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/ids",
+"method": "POST",
+"op": "GetUsersByIds",
+"summary": "Get users by ids",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/group_channels",
+"method": "POST",
+"op": "GetUsersByGroupChannelIds",
+"summary": "Get users by group channels ids",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/usernames",
+"method": "POST",
+"op": "GetUsersByUsernames",
+"summary": "Get users by usernames",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/search",
+"method": "POST",
+"op": "SearchUsers",
+"summary": "Search users",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/autocomplete",
+"method": "GET",
+"op": "AutocompleteUsers",
+"summary": "Autocomplete users",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/known",
+"method": "GET",
+"op": "GetKnownUsers",
+"summary": "Get user IDs of known users",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/stats",
+"method": "GET",
+"op": "GetTotalUsersStats",
+"summary": "Get total count of users in the system",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/stats/filtered",
+"method": "GET",
+"op": "GetTotalUsersStatsFiltered",
+"summary": "Get total count of users in the system matching the specified filters",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}",
+"method": "GET",
+"op": "GetUser",
+"summary": "Get a user",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}",
+"method": "PUT",
+"op": "UpdateUser",
+"summary": "Update a user",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}",
+"method": "DELETE",
+"op": "DeleteUser",
+"summary": "Deactivate a user account.",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/patch",
+"method": "PUT",
+"op": "PatchUser",
+"summary": "Patch a user",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/roles",
+"method": "PUT",
+"op": "UpdateUserRoles",
+"summary": "Update a user's roles",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/active",
+"method": "PUT",
+"op": "UpdateUserActive",
+"summary": "Activate or deactivate a user",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/image",
+"method": "GET",
+"op": "GetProfileImage",
+"summary": "Get user's profile image",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/image",
+"method": "POST",
+"op": "SetProfileImage",
+"summary": "Set user's profile image",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/image",
+"method": "DELETE",
+"op": "SetDefaultProfileImage",
+"summary": "Delete user's profile image",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/image/default",
+"method": "GET",
+"op": "GetDefaultProfileImage",
+"summary": "Return user's default (generated) profile image",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/username/{username}",
+"method": "GET",
+"op": "GetUserByUsername",
+"summary": "Get a user by username",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/auth_data",
+"method": "GET",
+"op": "GetUserByAuthData",
+"summary": "Get a user by auth data",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/password/reset",
+"method": "POST",
+"op": "ResetPassword",
+"summary": "Reset password",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/mfa",
+"method": "PUT",
+"op": "UpdateUserMfa",
+"summary": "Update a user's MFA",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/mfa/generate",
+"method": "POST",
+"op": "GenerateMfaSecret",
+"summary": "Generate MFA secret",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/demote",
+"method": "POST",
+"op": "DemoteUserToGuest",
+"summary": "Demote a user to a guest",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/promote",
+"method": "POST",
+"op": "PromoteGuestToUser",
+"summary": "Promote a guest to user",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/convert_to_bot",
+"method": "POST",
+"op": "ConvertUserToBot",
+"summary": "Convert a user into a bot",
+"tags": [
+"bots",
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/password",
+"method": "PUT",
+"op": "UpdateUserPassword",
+"summary": "Update a user's password",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/password/reset/send",
+"method": "POST",
+"op": "SendPasswordResetEmail",
+"summary": "Send password reset email",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/email/{email}",
+"method": "GET",
+"op": "GetUserByEmail",
+"summary": "Get a user by email",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/sessions",
+"method": "GET",
+"op": "GetSessions",
+"summary": "Get user's sessions",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/sessions/revoke",
+"method": "POST",
+"op": "RevokeSession",
+"summary": "Revoke a user session",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/sessions/revoke/all",
+"method": "POST",
+"op": "RevokeAllSessions",
+"summary": "Revoke all active sessions for a user",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/sessions/device",
+"method": "PUT",
+"op": "AttachDeviceExtraProps",
+"summary": "Attach mobile device and extra props to the session object",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/sessions/attributes/manifest",
+"method": "GET",
+"op": "GetSessionAttributesManifest",
+"summary": "Get the session attributes manifest",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/audits",
+"method": "GET",
+"op": "GetUserAudits",
+"summary": "Get user's audits",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/email/verify/member",
+"method": "POST",
+"op": "VerifyUserEmailWithoutToken",
+"summary": "Verify user email by ID",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/email/verify",
+"method": "POST",
+"op": "VerifyUserEmail",
+"summary": "Verify user email",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/email/verify/send",
+"method": "POST",
+"op": "SendVerificationEmail",
+"summary": "Send verification email",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/login/switch",
+"method": "POST",
+"op": "SwitchAccountType",
+"summary": "Switch login method",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/login/type",
+"method": "POST",
+"op": "GetLoginType",
+"summary": "Get login authentication type",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/tokens",
+"method": "POST",
+"op": "CreateUserAccessToken",
+"summary": "Create a user access token",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/tokens",
+"method": "GET",
+"op": "GetUserAccessTokensForUser",
+"summary": "Get user access tokens",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/tokens",
+"method": "GET",
+"op": "GetUserAccessTokens",
+"summary": "Get user access tokens",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/tokens/revoke",
+"method": "POST",
+"op": "RevokeUserAccessToken",
+"summary": "Revoke a user access token",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/tokens/non_compliant/count",
+"method": "GET",
+"op": "GetNonCompliantUserAccessTokenCount",
+"summary": "Count non-compliant personal access tokens",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/tokens/non_compliant/revoke",
+"method": "POST",
+"op": "RevokeNonCompliantUserAccessTokens",
+"summary": "Revoke non-compliant personal access tokens",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/tokens/{token_id}",
+"method": "GET",
+"op": "GetUserAccessToken",
+"summary": "Get a user access token",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/tokens/disable",
+"method": "POST",
+"op": "DisableUserAccessToken",
+"summary": "Disable personal access token",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/tokens/enable",
+"method": "POST",
+"op": "EnableUserAccessToken",
+"summary": "Enable personal access token",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/tokens/rotate",
+"method": "POST",
+"op": "RotateUserAccessToken",
+"summary": "Rotate a personal access token",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/tokens/search",
+"method": "POST",
+"op": "SearchUserAccessTokens",
+"summary": "Search tokens",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/auth",
+"method": "PUT",
+"op": "UpdateUserAuth",
+"summary": "Update a user's authentication method",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/terms_of_service",
+"method": "POST",
+"op": "RegisterTermsOfServiceAction",
+"summary": "Records user action when they accept or decline custom terms of service",
+"tags": [
+"users",
+"terms of service"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/terms_of_service",
+"method": "GET",
+"op": "GetUserTermsOfService",
+"summary": "Fetches user's latest terms of service action if the latest action was for acceptance.",
+"tags": [
+"users",
+"terms of service"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/sessions/revoke/all",
+"method": "POST",
+"op": "RevokeSessionsFromAllUsers",
+"summary": "Revoke all sessions from all users.",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/typing",
+"method": "POST",
+"op": "PublishUserTyping",
+"summary": "Publish a user typing websocket event.",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/uploads",
+"method": "GET",
+"op": "GetUploadsForUser",
+"summary": "Get uploads for a user",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/channel_members",
+"method": "GET",
+"op": "GetChannelMembersWithTeamDataForUser",
+"summary": "Get all channel members from all teams for a user",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/migrate_auth/ldap",
+"method": "POST",
+"op": "MigrateAuthToLdap",
+"summary": "Migrate user accounts authentication type to LDAP.",
+"tags": [
+"users",
+"migrate",
+"authentication",
+"LDAP"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/migrate_auth/saml",
+"method": "POST",
+"op": "MigrateAuthToSaml",
+"summary": "Migrate user accounts authentication type to SAML.",
+"tags": [
+"users",
+"migrate",
+"authentication",
+"SAML"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/threads",
+"method": "GET",
+"op": "GetUserThreads",
+"summary": "Get all threads that user is following",
+"tags": [
+"threads"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/read",
+"method": "PUT",
+"op": "MarkAllTeamChannelsRead",
+"summary": "Mark all channels and threads in a team as read",
+"tags": [
+"channels"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/threads/read",
+"method": "PUT",
+"op": "UpdateThreadsReadForUser",
+"summary": "Mark all threads that user is following as read",
+"tags": [
+"threads"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/threads/{thread_id}/read/{timestamp}",
+"method": "PUT",
+"op": "UpdateThreadReadForUser",
+"summary": "Mark a thread that user is following read state to the timestamp",
+"tags": [
+"threads"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/threads/{thread_id}/set_unread/{post_id}",
+"method": "POST",
+"op": "SetThreadUnreadByPostId",
+"summary": "Mark a thread that user is following as unread based on a post id",
+"tags": [
+"threads"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/threads/{thread_id}/following",
+"method": "PUT",
+"op": "StartFollowingThread",
+"summary": "Start following a thread",
+"tags": [
+"threads"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/threads/{thread_id}/following",
+"method": "DELETE",
+"op": "StopFollowingThread",
+"summary": "Stop following a thread",
+"tags": [
+"threads"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/threads/{thread_id}",
+"method": "GET",
+"op": "GetUserThread",
+"summary": "Get a thread followed by the user",
+"tags": [
+"threads"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/drafts",
+"method": "POST",
+"op": "UpsertDraft",
+"summary": "Upsert synced draft",
+"tags": [
+"users",
+"drafts"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/teams/{team_id}/drafts",
+"method": "GET",
+"op": "GetDrafts",
+"summary": "Get synced drafts for a team",
+"tags": [
+"users",
+"drafts"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/channels/{channel_id}/drafts",
+"method": "DELETE",
+"op": "DeleteDraft",
+"summary": "Delete synced draft",
+"tags": [
+"users",
+"drafts"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/channels/{channel_id}/drafts/{thread_id}",
+"method": "DELETE",
+"op": "DeleteDraftForThread",
+"summary": "Delete synced thread draft",
+"tags": [
+"users",
+"drafts"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/data_retention/team_policies",
+"method": "GET",
+"op": "GetTeamPoliciesForUser",
+"summary": "Get the policies which are applied to a user's teams",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/data_retention/channel_policies",
+"method": "GET",
+"op": "GetChannelPoliciesForUser",
+"summary": "Get the policies which are applied to a user's channels",
+"tags": [
+"data retention"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/invalid_emails",
+"method": "GET",
+"op": "GetUsersWithInvalidEmails",
+"summary": "Get users with invalid emails",
+"tags": [
+"users"
+]
+},
+{
+"file": "users",
+"path": "/api/v4/users/{user_id}/reset_failed_attempts",
+"method": "POST",
+"op": "resetPasswordFailedAttempts",
+"summary": "Reset the failed password attempts for a user",
+"tags": [
+"users"
+]
+},
+{
+"file": "views",
+"path": "/api/v4/channels/{channel_id}/views",
+"method": "GET",
+"op": "ListChannelViews",
+"summary": "List channel views",
+"tags": [
+"views"
+]
+},
+{
+"file": "views",
+"path": "/api/v4/channels/{channel_id}/views",
+"method": "POST",
+"op": "CreateChannelView",
+"summary": "Create channel view",
+"tags": [
+"views"
+]
+},
+{
+"file": "views",
+"path": "/api/v4/channels/{channel_id}/views/{view_id}",
+"method": "GET",
+"op": "GetChannelView",
+"summary": "Get a channel view",
+"tags": [
+"views"
+]
+},
+{
+"file": "views",
+"path": "/api/v4/channels/{channel_id}/views/{view_id}",
+"method": "PATCH",
+"op": "UpdateChannelView",
+"summary": "Update a channel view",
+"tags": [
+"views"
+]
+},
+{
+"file": "views",
+"path": "/api/v4/channels/{channel_id}/views/{view_id}",
+"method": "DELETE",
+"op": "DeleteChannelView",
+"summary": "Delete a channel view",
+"tags": [
+"views"
+]
+},
+{
+"file": "views",
+"path": "/api/v4/channels/{channel_id}/views/{view_id}/posts",
+"method": "GET",
+"op": "GetPostsForView",
+"summary": "Get posts for a view",
+"tags": [
+"views"
+]
+},
+{
+"file": "views",
+"path": "/api/v4/channels/{channel_id}/views/{view_id}/sort_order",
+"method": "POST",
+"op": "UpdateChannelViewSortOrder",
+"summary": "Update a channel view's sort order",
+"tags": [
+"views"
+]
+},
+{
+"file": "webhooks",
+"path": "/api/v4/hooks/incoming",
+"method": "POST",
+"op": "CreateIncomingWebhook",
+"summary": "Create an incoming webhook",
+"tags": [
+"webhooks"
+]
+},
+{
+"file": "webhooks",
+"path": "/api/v4/hooks/incoming",
+"method": "GET",
+"op": "GetIncomingWebhooks",
+"summary": "List incoming webhooks",
+"tags": [
+"webhooks"
+]
+},
+{
+"file": "webhooks",
+"path": "/api/v4/hooks/incoming/{hook_id}",
+"method": "GET",
+"op": "GetIncomingWebhook",
+"summary": "Get an incoming webhook",
+"tags": [
+"webhooks"
+]
+},
+{
+"file": "webhooks",
+"path": "/api/v4/hooks/incoming/{hook_id}",
+"method": "DELETE",
+"op": "DeleteIncomingWebhook",
+"summary": "Delete an incoming webhook",
+"tags": [
+"webhooks"
+]
+},
+{
+"file": "webhooks",
+"path": "/api/v4/hooks/incoming/{hook_id}",
+"method": "PUT",
+"op": "UpdateIncomingWebhook",
+"summary": "Update an incoming webhook",
+"tags": [
+"webhooks"
+]
+},
+{
+"file": "webhooks",
+"path": "/api/v4/hooks/outgoing",
+"method": "POST",
+"op": "CreateOutgoingWebhook",
+"summary": "Create an outgoing webhook",
+"tags": [
+"webhooks"
+]
+},
+{
+"file": "webhooks",
+"path": "/api/v4/hooks/outgoing",
+"method": "GET",
+"op": "GetOutgoingWebhooks",
+"summary": "List outgoing webhooks",
+"tags": [
+"webhooks"
+]
+},
+{
+"file": "webhooks",
+"path": "/api/v4/hooks/outgoing/{hook_id}",
+"method": "GET",
+"op": "GetOutgoingWebhook",
+"summary": "Get an outgoing webhook",
+"tags": [
+"webhooks"
+]
+},
+{
+"file": "webhooks",
+"path": "/api/v4/hooks/outgoing/{hook_id}",
+"method": "DELETE",
+"op": "DeleteOutgoingWebhook",
+"summary": "Delete an outgoing webhook",
+"tags": [
+"webhooks"
+]
+},
+{
+"file": "webhooks",
+"path": "/api/v4/hooks/outgoing/{hook_id}",
+"method": "PUT",
+"op": "UpdateOutgoingWebhook",
+"summary": "Update an outgoing webhook",
+"tags": [
+"webhooks"
+]
+},
+{
+"file": "webhooks",
+"path": "/api/v4/hooks/outgoing/{hook_id}/regen_token",
+"method": "POST",
+"op": "RegenOutgoingHookToken",
+"summary": "Regenerate the token for the outgoing webhook.",
+"tags": [
+"webhooks"
+]
+}
+]
