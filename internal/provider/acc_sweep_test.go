@@ -23,6 +23,10 @@ import (
 // picks up what earlier runs left, so a server that has been tested against
 // for months does not accumulate a museum of dead teams.
 
+// outgoingOAuthPageCap is the largest page the outgoing OAuth connection
+// listing accepts.
+const outgoingOAuthPageCap = 100
+
 // sweepPrefixes are the name prefixes the suite gives everything it creates.
 // The second covers the objects created directly by a diagnostic probe rather
 // than through Terraform.
@@ -319,8 +323,10 @@ func sweepOAuthApps(ctx context.Context, c *mmclient.Client, result *sweepResult
 		result.note("oauth apps")
 	}
 
+	// This endpoint caps its page at 100 where the rest of the API allows 200,
+	// and answers 400 rather than clamping.
 	connections, _, err := c.GetOutgoingOAuthConnections(ctx,
-		model.OutgoingOAuthConnectionGetConnectionsFilter{Limit: perPage})
+		model.OutgoingOAuthConnectionGetConnectionsFilter{Limit: outgoingOAuthPageCap})
 	if err != nil {
 		if !mmclient.Unauthorized(err) && !mmclient.NotLicensed(err) {
 			result.fail("outgoing oauth connections", "listing", err)

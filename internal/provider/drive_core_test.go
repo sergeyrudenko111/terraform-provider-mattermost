@@ -1172,6 +1172,33 @@ func TestDriveConfigDoesNotRestoreARedactedValue(t *testing.T) {
 	}
 }
 
+func TestDriveConfigWritesNothingWhenASettingIsUnknown(t *testing.T) {
+	t.Parallel()
+
+	mock := newMockServer(t, map[string]mockRoute{
+		"GET /config": {body: map[string]any{
+			"SupportSettings": map[string]any{"AboutLink": "https://old.example.com"},
+		}},
+		"PUT /config/patch": {body: statusOK},
+	})
+
+	d := newDriver(t, NewConfigResource, mock.client(t))
+
+	// One good setting and one typo in the same document. Mattermost ignores
+	// what it does not recognise, so a provider that wrote first and checked
+	// afterwards would apply the good one, then fail — leaving the server
+	// changed and Terraform's state describing neither state.
+	_, diags := d.create(map[string]any{
+		"settings": `{"SupportSettings":{"AboutLink":"https://new.example.com",` +
+			`"NoSuchThing":"x"}}`,
+	})
+	requireError(t, "naming one good setting and one typo", diags)
+
+	if mock.asked("PUT /config/patch") {
+		t.Error("nothing should be written when any named setting is unknown")
+	}
+}
+
 func TestDriveConfigRefusesAnUnknownSetting(t *testing.T) {
 	t.Parallel()
 

@@ -261,7 +261,10 @@ func TestDriveRemoteCluster(t *testing.T) {
 
 	d := newDriver(t, NewRemoteClusterResource, mock.client(t))
 
-	state, diags := d.create(map[string]any{"name": "acme", "password": "secret"})
+	state, diags := d.create(map[string]any{
+		"name": "acme", "password": "secret",
+		"default_team_id": "team00000000000000000000aa",
+	})
 	requireNoError(t, "creating the connection", diags)
 
 	// The invitation exists only in the create response, so it has to be
@@ -280,7 +283,7 @@ func TestDriveRemoteCluster(t *testing.T) {
 
 	_, diags = d.update(state, map[string]any{
 		"id": "remote00000000000000000000", "name": "acme", "password": "secret",
-		"display_name": "Acme",
+		"display_name": "Acme", "default_team_id": "team00000000000000000000aa",
 	})
 	requireNoError(t, "updating the connection", diags)
 

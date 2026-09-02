@@ -1,0 +1,56 @@
+name: acceptance
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # The suite creates and destroys a great deal on a real server, so it can
+  # also be run deliberately — against a licence, say, that a pull request
+  # from a fork should not see.
+  workflow_dispatch:
+    inputs:
+      mattermost_version:
+        description: Mattermost version to test against
+        required: false
+        default: "11.10"
+
+permissions:
+  contents: read
+
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    # An emulated start on a laptop is slow; on amd64 runners it is not, but
+    # the suite itself takes a few minutes.
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+
+      - name: Start Mattermost
+        env:
+          MATTERMOST_VERSION: ${{ inputs.mattermost_version || '11.10' }}
+        run: docker compose -f test/docker-compose.yml up -d --wait
+
+      - name: Create the administrator and issue a token
+        run: bash test/bootstrap.sh
+
+      - name: Run the acceptance suite
+        run: make testacc
+
+      - name: The server's log, if the suite failed
+        if: failure()
+        run: docker compose -f test/docker-compose.yml logs --tail 200 mattermost
+
+      - name: Stop Mattermost
+        if: always()
+        run: docker compose -f test/docker-compose.yml down -v --remove-orphans

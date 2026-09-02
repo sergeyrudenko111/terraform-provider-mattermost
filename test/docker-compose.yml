@@ -1,0 +1,94 @@
+# A Mattermost server for the acceptance suite to be run against.
+#
+# `make up` starts it and writes the credentials to .env; `make down` removes
+# it and its data. The same file is what CI uses, so a failure on a laptop and
+# a failure in CI are failures of the same thing.
+#
+# Almost everything the suite needs is switched on here rather than through the
+# API, because several of these settings cannot be changed through the API at
+# all: Mattermost refuses PluginSettings.EnableUploads outright, and a setting
+# given in the environment is read-only thereafter. Nothing the acceptance
+# suite writes is set here, so mattermost_config still has settings it can
+# actually change.
+
+name: terraform-provider-mattermost-test
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: mmuser
+      POSTGRES_PASSWORD: mmuser
+      POSTGRES_DB: mattermost
+    # No volume: the database lives in the container's own writable layer and
+    # goes when `make down` removes it. A test server is not something to carry
+    # state across runs.
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mmuser -d mattermost"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mattermost:
+    image: mattermost/mattermost-enterprise-edition:${MATTERMOST_VERSION:-11.10}
+    # Mattermost publishes amd64 images only, so an arm64 host — an Apple
+    # Silicon laptop — runs this one emulated. It is slower to start but
+    # behaves the same, and CI runs on amd64 where no emulation happens.
+    platform: linux/amd64
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "${MATTERMOST_PORT:-8065}:8065"
+    environment:
+      MM_SQLSETTINGS_DRIVERNAME: postgres
+      MM_SQLSETTINGS_DATASOURCE: >-
+        postgres://mmuser:mmuser@postgres:5432/mattermost?sslmode=disable&connect_timeout=10
+      MM_SERVICESETTINGS_SITEURL: http://localhost:${MATTERMOST_PORT:-8065}
+      MM_SERVICESETTINGS_LISTENADDRESS: ":8065"
+      MM_BLEVESETTINGS_INDEXDIR: /mattermost/bleve-indexes
+
+      # Integrations the suite exercises.
+      MM_SERVICESETTINGS_ENABLEUSERACCESSTOKENS: "true"
+      MM_SERVICESETTINGS_ENABLEINCOMINGWEBHOOKS: "true"
+      MM_SERVICESETTINGS_ENABLEOUTGOINGWEBHOOKS: "true"
+      MM_SERVICESETTINGS_ENABLECOMMANDS: "true"
+      MM_SERVICESETTINGS_ENABLEOAUTHSERVICEPROVIDER: "true"
+      MM_SERVICESETTINGS_ENABLEOUTGOINGOAUTHCONNECTIONS: "true"
+      MM_SERVICESETTINGS_ENABLEPOSTUSERNAMEOVERRIDE: "true"
+      MM_SERVICESETTINGS_ENABLEPOSTICONOVERRIDE: "true"
+      MM_SERVICESETTINGS_ENABLEBOTACCOUNTCREATION: "true"
+      MM_SERVICESETTINGS_ENABLECUSTOMEMOJI: "true"
+
+      # Plugin uploads cannot be enabled through the API — Mattermost answers
+      # 403 "not allowed due to security reasons" — so this is the only way the
+      # plugin resource can be exercised at all.
+      MM_PLUGINSETTINGS_ENABLE: "true"
+      MM_PLUGINSETTINGS_ENABLEUPLOADS: "true"
+
+      # Guests, shared channels and the custom brand image, each of which is
+      # gated by a setting as well as by the licence.
+      MM_GUESTACCOUNTSSETTINGS_ENABLE: "true"
+      MM_CONNECTEDWORKSPACESSETTINGS_ENABLESHAREDCHANNELS: "true"
+      MM_CONNECTEDWORKSPACESSETTINGS_ENABLEREMOTECLUSTERSERVICE: "true"
+      MM_TEAMSETTINGS_ENABLECUSTOMBRAND: "true"
+
+      # Let the sweep erase rather than archive, so a run leaves nothing at all
+      # behind. These are off by default on a real server, and should stay off.
+      MM_SERVICESETTINGS_ENABLEAPITEAMDELETION: "true"
+      MM_SERVICESETTINGS_ENABLEAPIUSERDELETION: "true"
+      MM_SERVICESETTINGS_ENABLEAPICHANNELDELETION: "true"
+      MM_SERVICESETTINGS_ENABLEAPIPOSTDELETION: "true"
+
+      # Nothing should try to send mail from a test server.
+      MM_EMAILSETTINGS_SENDEMAILNOTIFICATIONS: "false"
+      MM_EMAILSETTINGS_REQUIREEMAILVERIFICATION: "false"
+      MM_TEAMSETTINGS_MAXUSERSPERTEAM: "1000"
+    # No volumes here either. A tmpfs over /mattermost/data breaks file
+    # uploads, and one over /mattermost/config hides the configuration the
+    # image ships; the container's own layer is both simpler and correct, and
+    # `make down` throws it away.
+    # No healthcheck: the Mattermost image ships no shell and no curl, so
+    # nothing inside the container can run one. test/bootstrap.sh waits on the
+    # ping endpoint from outside instead, which is what `make up` and CI both
+    # go through.

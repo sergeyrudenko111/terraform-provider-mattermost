@@ -24,7 +24,8 @@ func init() {
 		testAccCommandMinimal, testAccCommandMaximal)
 	registerAccConfig("mattermost_oauth_app",
 		testAccOAuthAppMinimal, testAccOAuthAppMaximal)
-	registerAccConfigLicensed("config:ServiceSettings.EnableOutgoingOAuthConnections",
+	registerAccConfigLicensed(
+		"OutgoingOAuthConnections,config:ServiceSettings.EnableOutgoingOAuthConnections",
 		"mattermost_outgoing_oauth_connection",
 		testAccOutgoingOAuthClientCredentials, testAccOutgoingOAuthPassword)
 }
@@ -475,7 +476,9 @@ resource "mattermost_outgoing_oauth_connection" "test" {
 
 // TestAccOutgoingOAuthConnection covers both grant types.
 func TestAccOutgoingOAuthConnection(t *testing.T) {
-	requires(t, "config:ServiceSettings.EnableOutgoingOAuthConnections")
+	// The setting alone is not enough: the endpoints also refuse without an
+	// enterprise licence.
+	requires(t, "OutgoingOAuthConnections,config:ServiceSettings.EnableOutgoingOAuthConnections")
 
 	name := accName(t, "conn")
 
@@ -597,6 +600,9 @@ func checkOutgoingOAuthConnectionDestroyed(t *testing.T) resource.TestCheckFunc 
 	return checkDestroyed(t, "mattermost_outgoing_oauth_connection",
 		func(ctx context.Context, c *mmclient.Client, rs *terraform.ResourceState) error {
 			_, _, err := c.GetOutgoingOAuthConnection(ctx, rs.Primary.ID)
+			if outgoingOAuthConnectionGone(err) {
+				return notFoundErr()
+			}
 
 			return err
 		})

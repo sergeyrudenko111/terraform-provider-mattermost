@@ -614,6 +614,20 @@ func (m *outgoingOAuthConnectionModel) connection(
 	return conn
 }
 
+// outgoingOAuthConnectionMissing is the identifier Mattermost answers with
+// when an outgoing OAuth connection does not exist.
+const outgoingOAuthConnectionMissing = "api.context.outgoing_oauth_connection.list_connections.app_error"
+
+// outgoingOAuthConnectionGone reports whether err says the connection is not
+// there.
+//
+// Reading one that does not exist is answered with a 500 and an identifier
+// about *listing* connections, rather than with the 404 every other object
+// gets, so the generic "is it gone" test cannot recognise it.
+func outgoingOAuthConnectionGone(err error) bool {
+	return mmclient.ErrorID(err) == outgoingOAuthConnectionMissing
+}
+
 // NewOutgoingOAuthConnectionResource returns the
 // mattermost_outgoing_oauth_connection resource.
 func NewOutgoingOAuthConnectionResource() resource.Resource {
@@ -690,6 +704,9 @@ func NewOutgoingOAuthConnectionResource() resource.Resource {
 			ctx context.Context, c *mmclient.Client, id string, _ *outgoingOAuthConnectionModel,
 		) (*model.OutgoingOAuthConnection, error) {
 			conn, _, err := c.GetOutgoingOAuthConnection(ctx, id)
+			if outgoingOAuthConnectionGone(err) {
+				return nil, nil
+			}
 
 			return conn, err
 		},

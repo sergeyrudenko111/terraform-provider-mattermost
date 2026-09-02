@@ -233,6 +233,20 @@ func applyConfigSettings(
 		return map[string]any{}, nil
 	}
 
+	// Check the settings exist before writing any of them. Mattermost ignores
+	// what it does not recognise, so a document with one good setting and one
+	// typo would otherwise apply the good one and then fail — leaving the
+	// server changed, the error raised, and Terraform's state describing
+	// neither.
+	current, err := currentConfig(ctx, c)
+	if err != nil {
+		return nil, err
+	}
+
+	if missing := missingSettings(current, wanted, ""); len(missing) > 0 {
+		return nil, &unknownSettingsError{paths: missing}
+	}
+
 	encoded, err := json.Marshal(wanted)
 	if err != nil {
 		return nil, fmt.Errorf("encoding the settings to apply: %w", err)
@@ -257,10 +271,9 @@ func applyConfigSettings(
 
 	managed := projectJSON(stored, wanted)
 
-	// A setting the server does not have is silently absent from the patch it
-	// accepted, so a typo — or a setting removed in a later Mattermost release
-	// — would look like it had been applied. Naming them is the only way a
-	// practitioner finds out.
+	// The same check again, in case a setting went away between the two reads.
+	// By this point the write has happened, so this can only report — which is
+	// why the check above is the one that matters.
 	if missing := missingSettings(managed, wanted, ""); len(missing) > 0 {
 		return nil, &unknownSettingsError{paths: missing}
 	}

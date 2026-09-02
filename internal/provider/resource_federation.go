@@ -73,14 +73,17 @@ func NewRemoteClusterResource() resource.Resource {
 					Validators:    []validatorString{notEmpty("name")},
 				},
 				"display_name": schema.StringAttribute{
-					Optional:            true,
-					Computed:            true,
-					MarkdownDescription: "Name of the connection as it is shown.",
+					Optional: true,
+					Computed: true,
+					MarkdownDescription: "Name of the connection as it is shown. Defaults to " +
+						"`name`, which is what the server falls back to.",
 				},
 				"default_team_id": schema.StringAttribute{
-					Optional: true,
+					Required: true,
 					MarkdownDescription: "ID of the team that channels shared from the other " +
-						"deployment land in.",
+						"deployment land in. Mattermost requires one: `POST /remotecluster` " +
+						"answers `400` without it, though nothing in the field's documentation " +
+						"says so.",
 					Validators: []validatorString{idValidator("team ID")},
 				},
 				"password": schema.StringAttribute{
@@ -253,8 +256,11 @@ func NewSharedChannelRemoteResource() resource.Resource {
 		) (*sharedChannelInvitation, error) {
 			remoteID, channelID := strValue(state.RemoteID), strValue(state.ChannelID)
 
+			// An invitation the other deployment has not confirmed is left out
+			// of this listing unless it is asked for, so a freshly issued one
+			// would read as already gone.
 			remotes, _, err := c.GetSharedChannelRemotesByRemoteCluster(ctx, remoteID,
-				model.SharedChannelRemoteFilterOpts{}, 0, perPage)
+				model.SharedChannelRemoteFilterOpts{IncludeUnconfirmed: true}, 0, perPage)
 			if err != nil {
 				return nil, err
 			}

@@ -128,6 +128,9 @@ failure rather than as drift in somebody's state file.
 | `POST /jobs/{id}/cancel` answers `500` for a job that has already finished. | The provider reads the job's status before cancelling. |
 | `PUT /config/patch` answers `403` for the settings Mattermost refuses to change through the API at all. | The server's own message names the setting and the reason, and it is passed through unchanged. |
 | Deleting archives rather than erases, unless `ServiceSettings.EnableAPITeamDeletion` and its siblings are on. | Documented per resource; the acceptance sweep erases where the server permits it and archives where it does not. |
+| `GET /oauth/outgoing_connections/{id}` answers `500` — with an error about *listing* — for a connection that does not exist, where everything else answers `404`. | The provider recognises that identifier as "gone", so a connection deleted elsewhere is dropped from state rather than failing the plan. |
+| `GET /remotecluster/{id}/sharedchannelremotes` omits invitations the other deployment has not confirmed unless asked, so a fresh invitation reads as already absent. | The provider asks for unconfirmed invitations, which is what a new one is. |
+| `POST /remotecluster` requires `default_team_id`, which is not documented as required. | `mattermost_remote_cluster.default_team_id` is required. |
 
 The full list, with the exact error identifiers, is in
 [`internal/apispec/FINDINGS.md`](internal/apispec/FINDINGS.md).
@@ -171,13 +174,32 @@ lifecycle, which covers the licence-gated paths — permission schemes, data
 retention, connected deployments — that a server without the right licence
 cannot exercise.
 
-Acceptance tests create and destroy real objects, so point them at a server you
-are willing to have written to:
+Acceptance tests create and destroy real objects, against a real server. The
+server comes from Docker, so there is nothing to arrange and nothing of anyone's
+to break:
 
 ```sh
-cp .env.example .env   # fill in MATTERMOST_URL and MATTERMOST_TOKEN
-make testacc           # 91% statement coverage, against a live server
+make testacc-docker    # start a Mattermost, run the suite, tear it down
 ```
+
+or, to keep the server between runs:
+
+```sh
+make up                # starts Mattermost and writes .env
+make testacc
+make down              # throws the server and its data away
+```
+
+`test/docker-compose.yml` switches on the settings the suite needs, which is
+not merely convenient: `PluginSettings.EnableUploads` cannot be enabled through
+the API at all — Mattermost refuses it as a security matter — so the plugin
+resource can only be exercised against a server started with it on. The same
+goes for permanent deletion, which lets the suite erase what it made rather
+than archive it.
+
+To run against a server of your own instead, fill in `.env` by hand from
+`.env.example` and use `make testacc`. The suite skips whatever that server
+cannot do and says which requirement was missing.
 
 Two gates keep the acceptance suite honest about what it covers:
 

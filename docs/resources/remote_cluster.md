@@ -23,13 +23,13 @@ Requires a licence with shared channels, and `ConnectedWorkspacesSettings.Enable
 
 ### Required
 
+- `default_team_id` (String) ID of the team that channels shared from the other deployment land in. Mattermost requires one: `POST /remotecluster` answers `400` without it, though nothing in the field's documentation says so.
 - `name` (String) Short name for the connection. It cannot be changed, so changing it replaces the connection.
 - `password` (String, Sensitive) Password that protects the invitation. The other deployment's administrator needs it to accept. Mattermost never returns it, and changing it replaces the connection.
 
 ### Optional
 
-- `default_team_id` (String) ID of the team that channels shared from the other deployment land in.
-- `display_name` (String) Name of the connection as it is shown.
+- `display_name` (String) Name of the connection as it is shown. Defaults to `name`, which is what the server falls back to.
 
 ### Read-Only
 

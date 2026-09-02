@@ -265,19 +265,22 @@ func checkRetentionPolicyDestroyed(t *testing.T) resource.TestCheckFunc {
 
 // --- connected deployments -----------------------------------------------
 
-const testAccRemoteClusterMinimal = `
-resource "mattermost_remote_cluster" "test" {
-  name     = "%[1]s"
-  password = "%[2]s"
-}
-`
-
-const testAccRemoteClusterMaximal = `
+const testAccRemoteClusterFixtures = `
 resource "mattermost_team" "host" {
   name         = "%[3]s"
   display_name = "Shared channel host team"
 }
+`
 
+const testAccRemoteClusterMinimal = testAccRemoteClusterFixtures + `
+resource "mattermost_remote_cluster" "test" {
+  name            = "%[1]s"
+  password        = "%[2]s"
+  default_team_id = mattermost_team.host.id
+}
+`
+
+const testAccRemoteClusterMaximal = testAccRemoteClusterFixtures + `
 resource "mattermost_remote_cluster" "test" {
   name            = "%[1]s"
   password        = "%[2]s"
@@ -299,8 +302,9 @@ resource "mattermost_channel" "host" {
 }
 
 resource "mattermost_remote_cluster" "test" {
-  name     = "%[1]s"
-  password = "%[2]s"
+  name            = "%[1]s"
+  password        = "%[2]s"
+  default_team_id = mattermost_team.host.id
 }
 
 resource "mattermost_shared_channel_remote" "test" {

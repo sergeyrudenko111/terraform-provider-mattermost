@@ -185,7 +185,21 @@ const configPrefix = "config:"
 // accRequirementMet reports whether the server offers a requirement. It works
 // from the cached licence and configuration so that it can also be called
 // outside a *testing.T, from the end-of-run registry check.
+//
+// Several requirements may be given, separated by commas, and all must hold:
+// outgoing OAuth connections need both a licence and a configuration setting,
+// and either one alone is not enough to run the test.
 func accRequirementMet(requirement string) bool {
+	if strings.Contains(requirement, ",") {
+		for one := range strings.SplitSeq(requirement, ",") {
+			if !accRequirementMet(strings.TrimSpace(one)) {
+				return false
+			}
+		}
+
+		return true
+	}
+
 	switch {
 	case requirement == "":
 		return true

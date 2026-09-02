@@ -47,11 +47,34 @@ cover:
 	go test -count=1 -coverprofile=coverage.out ./...
 	go tool cover -func=coverage.out | tail -1
 
-## testacc: acceptance tests against a real Mattermost server.
-## Reads credentials from .env; see that file for what is needed.
+## up: start a Mattermost server in Docker and write its credentials to .env.
+.PHONY: up
+up:
+	docker compose -f test/docker-compose.yml up -d --wait
+	bash test/bootstrap.sh
+
+## down: stop that server and throw away everything it held.
+.PHONY: down
+down:
+	docker compose -f test/docker-compose.yml down -v --remove-orphans
+
+## logs: follow the test server's log.
+.PHONY: logs
+logs:
+	docker compose -f test/docker-compose.yml logs -f mattermost
+
+## testacc: acceptance tests against whatever .env points at.
+## `make up` puts a local server there; see .env.example for the rest.
 .PHONY: testacc
 testacc:
 	set -a; . ./.env; set +a; TF_ACC=1 go test -count=1 -timeout 60m -v ./internal/provider/
+
+## testacc-docker: the whole thing from nothing — start a server, run the
+## suite against it, and tear it down again whatever the result.
+.PHONY: testacc-docker
+testacc-docker:
+	$(MAKE) up
+	$(MAKE) testacc; status=$$?; $(MAKE) down; exit $$status
 
 ## clean-sandbox: remove everything the acceptance suite has left on the server.
 ## An ordinary `make testacc` run does this for itself; this is for tidying up
