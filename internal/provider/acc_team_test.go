@@ -41,6 +41,18 @@ resource "mattermost_team" "test" {
 }
 `
 
+// testAccTeamEmptyDescription sets an optional string to the empty string,
+// which the API stores as an absent value and reports back as "". Terraform
+// requires it back exactly as it was configured, so this is the shape that
+// catches an optional attribute being reported as null.
+const testAccTeamEmptyDescription = `
+resource "mattermost_team" "test" {
+  name         = "%[1]s"
+  display_name = "%[2]s"
+  description  = ""
+}
+`
+
 // testAccTeamScheme covers the one attribute that needs a licence: a team
 // bound to a custom permission scheme.
 const testAccTeamScheme = `
@@ -109,6 +121,14 @@ func TestAccTeam(t *testing.T) {
 				ResourceName:      "mattermost_team.test",
 				ImportState:       true,
 				ImportStateVerify: true,
+			},
+			{
+				// An empty string is not the same as an unset attribute: the
+				// apply has to end with description as "" rather than null.
+				Config: accConfig(testAccTeamEmptyDescription, name, display),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("mattermost_team.test", "description", ""),
+				),
 			},
 			{
 				// Back to the minimum: the attributes removed from the

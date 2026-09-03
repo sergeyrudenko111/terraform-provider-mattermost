@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"maps"
+	"reflect"
 	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -81,6 +82,47 @@ type crud[T, A any, PT modelPtr[T, A]] struct {
 	noImport bool
 }
 
+// applyKeepingEmpty copies the API object into the model, then puts back every
+// empty string the model held beforehand.
+//
+// Mattermost writes an unset string as "" rather than omitting it, so optString
+// cannot tell an empty value from an absent one and reports both as null. On an
+// Optional attribute Terraform will not accept that: a plan that set "" has to
+// come back as "", or the apply fails with "provider produced inconsistent
+// result". On a refresh it reads as drift that no apply ever settles.
+func applyKeepingEmpty[T, A any, PT modelPtr[T, A]](model *T, obj *A) {
+	before := *model
+	PT(model).Apply(obj)
+	keepEmptyStrings(model, &before)
+}
+
+// keepEmptyStrings restores each string field that held "" before and is null
+// after.
+func keepEmptyStrings[T any](after, before *T) {
+	now := reflect.ValueOf(after).Elem()
+	prior := reflect.ValueOf(before).Elem()
+	empty := reflect.ValueOf(types.StringValue(""))
+
+	for i := range now.NumField() {
+		field := now.Field(i)
+		if !field.CanSet() {
+			continue
+		}
+
+		applied, ok := reflect.TypeAssert[types.String](field)
+		if !ok || !applied.IsNull() {
+			continue
+		}
+
+		planned, ok := reflect.TypeAssert[types.String](prior.Field(i))
+		if !ok || planned.IsNull() || planned.IsUnknown() || planned.ValueString() != "" {
+			continue
+		}
+
+		field.Set(empty)
+	}
+}
+
 func (r *crud[T, A, PT]) Metadata(
 	_ context.Context,
 	req resource.MetadataRequest,
@@ -117,7 +159,7 @@ func (r *crud[T, A, PT]) Create(
 		return
 	}
 
-	PT(&model).Apply(obj)
+	applyKeepingEmpty[T, A, PT](&model, obj)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &model)...)
 }
 
@@ -152,7 +194,7 @@ func (r *crud[T, A, PT]) Read(ctx context.Context, req resource.ReadRequest, res
 		return
 	}
 
-	PT(&model).Apply(obj)
+	applyKeepingEmpty[T, A, PT](&model, obj)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &model)...)
 }
 
@@ -193,7 +235,7 @@ func (r *crud[T, A, PT]) Update(
 		return
 	}
 
-	PT(&plan).Apply(obj)
+	applyKeepingEmpty[T, A, PT](&plan, obj)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 }
 

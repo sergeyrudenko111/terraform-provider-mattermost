@@ -8,7 +8,9 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	rschema "github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
+	"github.com/mattermost/mattermost/server/public/model"
 )
 
 func TestExampleIDLooksLikeAnIdentifier(t *testing.T) {
@@ -203,5 +205,41 @@ func TestSelectorNote(t *testing.T) {
 		if !strings.Contains(got, want) {
 			t.Errorf("selectorNote = %q, want it to mention %q", got, want)
 		}
+	}
+}
+
+func TestApplyKeepsAnEmptyStringTheConfigurationSet(t *testing.T) {
+	t.Parallel()
+
+	// A team planned with an empty description and no company name. Mattermost
+	// reports both as "", which optString maps to null; only the first was
+	// asked for, so only the first has to survive as "".
+	planned := teamModel{
+		Name:        types.StringValue("engineering"),
+		DisplayName: types.StringValue("Engineering"),
+		Description: types.StringValue(""),
+		CompanyName: types.StringNull(),
+		SchemeID:    types.StringUnknown(),
+	}
+
+	applyKeepingEmpty[teamModel, model.Team, *teamModel](&planned, &model.Team{
+		Id:          "t1",
+		Name:        "engineering",
+		DisplayName: "Engineering",
+	})
+
+	if planned.Description.IsNull() || planned.Description.ValueString() != "" {
+		t.Errorf("description = %v, want an empty string: Terraform rejects a planned \"\" coming back null",
+			planned.Description)
+	}
+	if !planned.CompanyName.IsNull() {
+		t.Errorf("company_name = %v, want null: nothing asked for it", planned.CompanyName)
+	}
+	if !planned.SchemeID.IsNull() {
+		t.Errorf("scheme_id = %v, want null: an unknown plan value is not an empty string",
+			planned.SchemeID)
+	}
+	if planned.ID.ValueString() != "t1" {
+		t.Errorf("id = %v, want the applied object's", planned.ID)
 	}
 }

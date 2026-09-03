@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.1 (2026-09-03)
+
+### Fixed
+
+An optional string configured as the empty string came back as null once
+applied, which Terraform refuses with "provider produced inconsistent result
+after apply" — `description = ""` on a `mattermost_team` was enough, and every
+optional string on every resource was affected. Mattermost writes an unset
+string as `""` rather than omitting it, so the provider could not tell an empty
+value from an absent one and reported both as null; it now keeps the empty
+string where that is what was configured. An imported resource still reports an
+empty string as absent, having no configured value to compare against.
+
 ## 0.1.0 (2026-09-01)
 
 First release.
