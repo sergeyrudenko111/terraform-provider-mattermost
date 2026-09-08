@@ -7,6 +7,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/mapplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
@@ -88,6 +89,14 @@ func useStateForUnknown() planModifierString {
 // requiresReplace marks a string attribute that cannot be changed in place.
 func requiresReplace() planModifierString {
 	return stringplanmodifier.RequiresReplace()
+}
+
+// planModifierBool is the framework's bool plan modifier interface.
+type planModifierBool = planmodifier.Bool
+
+// requiresReplaceBool marks a bool attribute that cannot be changed in place.
+func requiresReplaceBool() planModifierBool {
+	return boolplanmodifier.RequiresReplace()
 }
 
 // planModifier is the framework's map plan modifier interface.

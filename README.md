@@ -13,7 +13,7 @@ channels, users, bots and their access tokens, webhooks, slash commands and
 OAuth applications, permission schemes and roles, groups, custom emoji, the
 system configuration, and the licence itself.
 
-**39 resources**, **32 data sources**, and every one of the **600 operations**
+**41 resources**, **32 data sources**, and every one of the **600 operations**
 in the documented [Mattermost API v4](https://developers.mattermost.com/api-documentation/)
 accounted for — see [API coverage](#api-coverage) below for what that means.
 
@@ -128,6 +128,11 @@ failure rather than as drift in somebody's state file.
 | `POST /jobs/{id}/cancel` answers `500` for a job that has already finished. | The provider reads the job's status before cancelling. |
 | `PUT /config/patch` answers `403` for the settings Mattermost refuses to change through the API at all. | The server's own message names the setting and the reason, and it is passed through unchanged. |
 | Deleting archives rather than erases, unless `ServiceSettings.EnableAPITeamDeletion` and its siblings are on. | Documented per resource; the acceptance sweep erases where the server permits it and archives where it does not. |
+| `POST /teams/{id}/invite-guests/email` answers `501` unless `ServiceSettings.EnableEmailInvitations` is on — a switch that says nothing about guests, checked before the licence. | Documented on both invitation resources and in the guests guide. |
+| The magic link is a `guest_magic_link=true` query parameter that `Client4.InviteGuestsToTeamGracefully` does not pass, so calling the method sends an ordinary signup link instead. | The provider builds that request itself, and a test asserts the parameter is on the wire. |
+| With `graceful=true` the invitation endpoints answer `200` whatever happened and bury per-address failures in the body. | The provider fails the apply naming every address the server refused. |
+| Nothing reads a pending invitation back, and the only cancel there is invalidates every outstanding invitation on the server. | The invitation resources read as no-ops and warn on destroy; every attribute forces replacement, so `-replace` re-sends. |
+| An account may send twenty invitation emails an hour; past that the server answers `413` with a message whose template placeholders were never filled in — *"reset after `<no value>` seconds"*. | The provider recognises the identifier and explains the limit instead. |
 | `GET /oauth/outgoing_connections/{id}` answers `500` — with an error about *listing* — for a connection that does not exist, where everything else answers `404`. | The provider recognises that identifier as "gone", so a connection deleted elsewhere is dropped from state rather than failing the plan. |
 | `GET /remotecluster/{id}/sharedchannelremotes` omits invitations the other deployment has not confirmed unless asked, so a fresh invitation reads as already absent. | The provider asks for unconfirmed invitations, which is what a new one is. |
 | `POST /remotecluster` requires `default_team_id`, which is not documented as required. | `mattermost_remote_cluster.default_team_id` is required. |
@@ -151,10 +156,10 @@ or if the resources it names are not the ones the provider offers:
 
 | Class | Operations | |
 |---|---:|---|
-| `resource` | 157 | managed by a Terraform resource |
+| `resource` | 159 | managed by a Terraform resource |
 | `datasource` | 24 | read by a Terraform data source |
 | `internal` | 2 | used by the provider without being surfaced |
-| `not-configuration` | 177 | not configuration, and not a fit for a Terraform plan — sending a message, marking a channel read, running a search, Cloud billing |
+| `not-configuration` | 175 | not configuration, and not a fit for a Terraform plan — sending a message, marking a channel read, running a search, Cloud billing |
 | `client-only` | 240 | reachable through the embedded client, not surfaced as a resource |
 
 A Mattermost release that adds endpoints makes the check fail until somebody has
@@ -197,6 +202,11 @@ resource can only be exercised against a server started with it on. The same
 goes for permanent deletion, which lets the suite erase what it made rather
 than archive it.
 
+The stack also runs a mail catcher, because one thing the provider does cannot
+be checked any other way: a guest's magic link exists only inside the
+invitation email, and the API's answer says nothing about it. The suite reads
+the mail and asserts the link is there, rather than trusting a `200`.
+
 To run against a server of your own instead, fill in `.env` by hand from
 `.env.example` and use `make testacc`. The suite skips whatever that server
 cannot do and says which requirement was missing.
@@ -223,6 +233,12 @@ Every acceptance run sweeps up after itself, whatever the outcome: a failed run
 is exactly the one that leaves objects behind. The sweep removes everything
 named `tfacc-*`, including leftovers from runs that were interrupted, erasing
 where the server permits permanent deletion and archiving where it does not.
+
+One limit is worth knowing before it surprises you: Mattermost allows an
+account twenty invitation emails an hour, counted in the server's memory. The
+invitation tests spend six of that per run, so running the suite repeatedly
+against the same container will eventually fail them; `make down && make up`
+starts a fresh server and clears it.
 
 To tidy up after a run that was killed outright:
 

@@ -443,3 +443,25 @@ func parseInt64(s string) (int64, error) {
 
 	return parsed, nil
 }
+
+// stringsFromList reads a Terraform list of strings that is already known,
+// for the resources that carry a value forward rather than re-reading it.
+func stringsFromList(v types.List) []string {
+	if v.IsNull() || v.IsUnknown() {
+		return nil
+	}
+
+	out := make([]string, 0, len(v.Elements()))
+
+	for _, element := range v.Elements() {
+		if s, ok := element.(types.String); ok {
+			out = append(out, s.ValueString())
+		}
+	}
+
+	return out
+}
+
+// nowRFC3339 renders the current moment, for the resources that record when
+// something was done because the API keeps no record of it.
+func nowRFC3339() string { return time.Now().UTC().Format(time.RFC3339) }

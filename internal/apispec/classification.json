@@ -212,7 +212,7 @@
  "DELETE /api/v4/teams/invites/email": {
   "kind": "not-configuration",
   "op": "InvalidateEmailInvites",
-  "reason": "sending an invitation, which is an act rather than a state to converge on"
+  "reason": "sending or accepting an invitation on someone's behalf, which is an act rather than a state to converge on; the two invitations an administrator sends are resources, matched above"
  },
  "DELETE /api/v4/teams/{team_id}": {
   "kind": "resource",
@@ -1077,7 +1077,7 @@
  "GET /api/v4/teams/invite/{invite_id}": {
   "kind": "not-configuration",
   "op": "GetTeamInviteInfo",
-  "reason": "sending an invitation, which is an act rather than a state to converge on"
+  "reason": "sending or accepting an invitation on someone's behalf, which is an act rather than a state to converge on; the two invitations an administrator sends are resources, matched above"
  },
  "GET /api/v4/teams/name/{team_name}": {
   "kind": "datasource",
@@ -2222,12 +2222,12 @@
  "POST /api/v4/remotecluster/accept_invite": {
   "kind": "not-configuration",
   "op": "AcceptRemoteClusterInvite",
-  "reason": "sending an invitation, which is an act rather than a state to converge on"
+  "reason": "sending or accepting an invitation on someone's behalf, which is an act rather than a state to converge on; the two invitations an administrator sends are resources, matched above"
  },
  "POST /api/v4/remotecluster/confirm_invite": {
   "kind": "not-configuration",
   "op": "RemoteClusterConfirmInvite",
-  "reason": "sending an invitation, which is an act rather than a state to converge on"
+  "reason": "sending or accepting an invitation on someone's behalf, which is an act rather than a state to converge on; the two invitations an administrator sends are resources, matched above"
  },
  "POST /api/v4/remotecluster/msg": {
   "kind": "client-only",
@@ -2257,7 +2257,7 @@
  "POST /api/v4/remotecluster/{remote_id}/generate_invite": {
   "kind": "not-configuration",
   "op": "GenerateRemoteClusterInvite",
-  "reason": "sending an invitation, which is an act rather than a state to converge on"
+  "reason": "sending or accepting an invitation on someone's behalf, which is an act rather than a state to converge on; the two invitations an administrator sends are resources, matched above"
  },
  "POST /api/v4/remotecluster/{user_id}/image": {
   "kind": "client-only",
@@ -2352,7 +2352,7 @@
  "POST /api/v4/teams/members/invite": {
   "kind": "not-configuration",
   "op": "AddTeamMemberFromInvite",
-  "reason": "sending an invitation, which is an act rather than a state to converge on"
+  "reason": "sending or accepting an invitation on someone's behalf, which is an act rather than a state to converge on; the two invitations an administrator sends are resources, matched above"
  },
  "POST /api/v4/teams/search": {
   "kind": "not-configuration",
@@ -2380,14 +2380,14 @@
   "target": "mattermost_team_icon"
  },
  "POST /api/v4/teams/{team_id}/invite-guests/email": {
-  "kind": "not-configuration",
+  "kind": "resource",
   "op": "InviteGuestsToTeam",
-  "reason": "sending an invitation, which is an act rather than a state to converge on"
+  "target": "mattermost_guest_invitation"
  },
  "POST /api/v4/teams/{team_id}/invite/email": {
-  "kind": "not-configuration",
+  "kind": "resource",
   "op": "InviteUsersToTeam",
-  "reason": "sending an invitation, which is an act rather than a state to converge on"
+  "target": "mattermost_team_invitation"
  },
  "POST /api/v4/teams/{team_id}/members": {
   "kind": "resource",
@@ -2412,7 +2412,7 @@
  "POST /api/v4/teams/{team_id}/regenerate_invite_id": {
   "kind": "not-configuration",
   "op": "RegenerateTeamInviteId",
-  "reason": "sending an invitation, which is an act rather than a state to converge on"
+  "reason": "sending or accepting an invitation on someone's behalf, which is an act rather than a state to converge on; the two invitations an administrator sends are resources, matched above"
  },
  "POST /api/v4/teams/{team_id}/restore": {
   "kind": "client-only",

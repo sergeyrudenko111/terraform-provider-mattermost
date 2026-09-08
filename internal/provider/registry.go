@@ -17,6 +17,8 @@ func providerResources() []func() resource.Resource {
 		NewUserResource,
 		NewTeamMemberResource,
 		NewChannelMemberResource,
+		NewGuestInvitationResource,
+		NewTeamInvitationResource,
 		NewBotResource,
 		NewUserAccessTokenResource,
 		NewIncomingWebhookResource,

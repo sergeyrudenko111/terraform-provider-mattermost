@@ -46,13 +46,20 @@ type mockServer struct {
 	requests []string
 	// bodies records the request bodies, keyed by "METHOD /path".
 	bodies map[string]string
+	// queries records the query strings, keyed by "METHOD /path", for the few
+	// endpoints whose behaviour a query parameter decides.
+	queries map[string]string
 }
 
 // newMockServer starts a stand-in server with the given routes.
 func newMockServer(t *testing.T, routes map[string]mockRoute) *mockServer {
 	t.Helper()
 
-	mock := &mockServer{routes: routes, bodies: map[string]string{}}
+	mock := &mockServer{
+		routes:  routes,
+		bodies:  map[string]string{},
+		queries: map[string]string{},
+	}
 
 	mock.Server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		key := r.Method + " " + strings.TrimPrefix(r.URL.Path, "/api/v4")
@@ -65,6 +72,7 @@ func newMockServer(t *testing.T, routes map[string]mockRoute) *mockServer {
 		mock.mu.Lock()
 		mock.requests = append(mock.requests, key)
 		mock.bodies[key] = string(body)
+		mock.queries[key] = r.URL.RawQuery
 		route, known := mock.routes[key]
 		mock.mu.Unlock()
 
@@ -129,6 +137,14 @@ func (m *mockServer) bodyFor(key string) string {
 	defer m.mu.Unlock()
 
 	return m.bodies[key]
+}
+
+// queryFor returns the query string sent to one route.
+func (m *mockServer) queryFor(key string) string {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+
+	return m.queries[key]
 }
 
 // seen returns every request the server received, in order.

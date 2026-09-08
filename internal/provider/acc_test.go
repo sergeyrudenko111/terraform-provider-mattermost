@@ -595,6 +595,8 @@ func accSuiteRequirementMet(requirement string) bool {
 		return accCustomProfileAttributesAvailable
 	case accRequireLDAPGroupDN:
 		return os.Getenv("MATTERMOST_LDAP_GROUP_DN") != ""
+	case accRequireMailbox:
+		return mailboxURL() != ""
 	default:
 		return false
 	}

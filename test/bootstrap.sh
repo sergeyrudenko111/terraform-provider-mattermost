@@ -10,6 +10,7 @@
 set -euo pipefail
 
 PORT="${MATTERMOST_PORT:-8065}"
+MAILPIT_PORT="${MAILPIT_PORT:-8025}"
 URL="http://localhost:${PORT}"
 ADMIN_USER="${MATTERMOST_ADMIN_USERNAME:-tfadmin}"
 ADMIN_PASS="${MATTERMOST_ADMIN_PASSWORD:-Terraform-acceptance-1!}"
@@ -127,6 +128,9 @@ MATTERMOST_INSECURE=0
 MATTERMOST_LICENSE_FILE=${MATTERMOST_LICENSE_FILE:-}
 MATTERMOST_PLUGIN_URL=
 MATTERMOST_LDAP_GROUP_DN=
+# Mailpit catches the mail the server sends, so the guest invitation test can
+# read the magic link out of the invitation instead of trusting the 200.
+MATTERMOST_MAILBOX_URL=http://localhost:${MAILPIT_PORT}
 ENV
 
 say "wrote ${ENV_FILE}"

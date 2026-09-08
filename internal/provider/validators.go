@@ -340,3 +340,37 @@ func triggerWhenValidator() validatorInt64 {
 			"when a message is exactly a trigger word",
 	}
 }
+
+// validatorSet is the framework's set validator interface.
+type validatorSet = validator.Set
+
+// nonEmptySetValidator rejects an empty set for an attribute whose whole
+// purpose is what it lists, where the API would either fail obscurely or
+// succeed and do nothing.
+type nonEmptySetValidator struct{ what string }
+
+func (v nonEmptySetValidator) Description(_ context.Context) string {
+	return "must list at least one value"
+}
+
+func (v nonEmptySetValidator) MarkdownDescription(ctx context.Context) string {
+	return v.Description(ctx)
+}
+
+func (v nonEmptySetValidator) ValidateSet(
+	_ context.Context,
+	req validator.SetRequest,
+	resp *validator.SetResponse,
+) {
+	if req.ConfigValue.IsNull() || req.ConfigValue.IsUnknown() {
+		return
+	}
+
+	if len(req.ConfigValue.Elements()) == 0 {
+		resp.Diagnostics.AddAttributeError(req.Path, "Empty "+v.what,
+			"This attribute must list at least one value.")
+	}
+}
+
+// nonEmptySet rejects a set attribute that is set but lists nothing.
+func nonEmptySet(what string) validatorSet { return nonEmptySetValidator{what: what} }

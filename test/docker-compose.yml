@@ -29,6 +29,15 @@ services:
       timeout: 3s
       retries: 30
 
+  # Mattermost delivers guest invitations by email, and the magic link only
+  # exists inside that email. Catching the mail is the only way a test can
+  # check the invitation actually carried a usable link, rather than trusting
+  # a 200 from the send.
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "${MAILPIT_PORT:-8025}:8025"
+
   mattermost:
     image: mattermost/mattermost-enterprise-edition:${MATTERMOST_VERSION:-11.10}
     # Mattermost publishes amd64 images only, so an arm64 host — an Apple
@@ -38,6 +47,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+      mailpit:
+        condition: service_started
     ports:
       - "${MATTERMOST_PORT:-8065}:8065"
     environment:
@@ -69,6 +80,7 @@ services:
       # Guests, shared channels and the custom brand image, each of which is
       # gated by a setting as well as by the licence.
       MM_GUESTACCOUNTSSETTINGS_ENABLE: "true"
+      MM_GUESTACCOUNTSSETTINGS_ENABLEGUESTMAGICLINK: "true"
       MM_CONNECTEDWORKSPACESSETTINGS_ENABLESHAREDCHANNELS: "true"
       MM_CONNECTEDWORKSPACESSETTINGS_ENABLEREMOTECLUSTERSERVICE: "true"
       MM_TEAMSETTINGS_ENABLECUSTOMBRAND: "true"
@@ -80,9 +92,19 @@ services:
       MM_SERVICESETTINGS_ENABLEAPICHANNELDELETION: "true"
       MM_SERVICESETTINGS_ENABLEAPIPOSTDELETION: "true"
 
-      # Nothing should try to send mail from a test server.
-      MM_EMAILSETTINGS_SENDEMAILNOTIFICATIONS: "false"
+      # Mail goes to the catcher above, never anywhere real.
+      MM_EMAILSETTINGS_SENDEMAILNOTIFICATIONS: "true"
+      # Guest invitations are email invitations, and this switch gates them
+      # for guests as well as for members: without it the invite endpoints
+      # answer 501, licence or no licence.
+      MM_SERVICESETTINGS_ENABLEEMAILINVITATIONS: "true"
       MM_EMAILSETTINGS_REQUIREEMAILVERIFICATION: "false"
+      MM_EMAILSETTINGS_SMTPSERVER: mailpit
+      MM_EMAILSETTINGS_SMTPPORT: "1025"
+      MM_EMAILSETTINGS_CONNECTIONSECURITY: ""
+      MM_EMAILSETTINGS_FEEDBACKEMAIL: mattermost@example.com
+      MM_EMAILSETTINGS_REPLYTOADDRESS: mattermost@example.com
+      MM_EMAILSETTINGS_FEEDBACKNAME: Mattermost
       MM_TEAMSETTINGS_MAXUSERSPERTEAM: "1000"
     # No volumes here either. A tmpfs over /mattermost/data breaks file
     # uploads, and one over /mattermost/config hides the configuration the

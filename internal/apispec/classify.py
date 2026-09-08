@@ -142,6 +142,9 @@ RESOURCE_OPERATIONS = {
     "RemovePlugin": "mattermost_plugin", "EnablePlugin": "mattermost_plugin",
     "DisablePlugin": "mattermost_plugin", "GetPlugins": "mattermost_plugin",
     "CreateJob": "mattermost_job", "GetJob": "mattermost_job", "CancelJob": "mattermost_job",
+    # invitations
+    "InviteGuestsToTeam": "mattermost_guest_invitation",
+    "InviteUsersToTeam": "mattermost_team_invitation",
     # federation and retention
     "CreateRemoteCluster": "mattermost_remote_cluster",
     "GetRemoteCluster": "mattermost_remote_cluster",
@@ -229,7 +232,9 @@ RULES = [
      "not-configuration",
      "not an administrative endpoint: a socket, a test fixture, or client telemetry"),
     (r"Invite|invite", "not-configuration",
-     "sending an invitation, which is an act rather than a state to converge on"),
+     "sending or accepting an invitation on someone's behalf, which is an act rather "
+     "than a state to converge on; the two invitations an administrator sends are "
+     "resources, matched above"),
 
     # Real administrative endpoints the provider does not surface as
     # resources, but which anyone importing its client can call.

@@ -111,8 +111,55 @@ func sweepAcceptanceObjects(ctx context.Context, c *mmclient.Client) *sweepResul
 	sweepTeams(ctx, c, result, permanent)
 	sweepBots(ctx, c, result)
 	sweepUsers(ctx, c, result, permanentUsers)
+	sweepMailbox(ctx, result)
 
 	return result
+}
+
+// sweepMailbox empties the mail catcher of everything the suite caused to be
+// sent. Enabling SMTP so that the invitation tests can read a magic link also
+// makes every account the suite creates generate a welcome mail, and those
+// would otherwise pile up in a mailbox kept between runs.
+func sweepMailbox(ctx context.Context, result *sweepResult) {
+	if mailboxURL() == "" {
+		return
+	}
+
+	var page struct {
+		Messages []mailboxMessage `json:"messages"`
+	}
+
+	if err := mailboxGet(ctx, "/api/v1/messages?limit=500", &page); err != nil {
+		result.fail("messages", "the mailbox listing", err)
+
+		return
+	}
+
+	var ids []string
+
+	for _, message := range page.Messages {
+		for _, to := range message.To {
+			if isSwept(to.Address) {
+				ids = append(ids, message.ID)
+
+				break
+			}
+		}
+	}
+
+	if len(ids) == 0 {
+		return
+	}
+
+	if err := mailboxDelete(ctx, ids); err != nil {
+		result.fail("messages", "the suite's mail", err)
+
+		return
+	}
+
+	for range ids {
+		result.note("messages")
+	}
 }
 
 // sweepTeams archives or erases the suite's teams, and the slash commands that
