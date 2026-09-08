@@ -9,8 +9,8 @@ description: |-
   Sending an invitation is an act, not a state. Mattermost offers no way to read a pending invitation back, and the only way to cancel one — DELETE /teams/invites/email — invalidates every outstanding invitation on the server, not just this one. So:
   Reading does nothing. Terraform cannot tell whether an invitation was accepted, expired, or revoked in the system console.Destroying does nothing. The resource leaves state and the invitation stands until it expires, which Mattermost does after 48 hours. A warning says so.Every attribute forces replacement, so changing one re-sends the invitation. That is the only sensible reading of a change: an invitation already sent cannot be edited.
   To send the same invitation again — because it expired, or the mail went astray — use terraform apply -replace.
-  Once a guest accepts, they are an ordinary account, and mattermost_team_member and mattermost_channel_member manage their access from then on. See the guide below for finding them without breaking a plan when they have not accepted yet.
-  Requires a licence with guest accounts and GuestAccountsSettings.Enable; magic_link additionally requires GuestAccountsSettings.EnableGuestMagicLink. The server also needs working SMTP, since the invitation is an email.
+  Once a guest accepts, they are an ordinary account, and mattermost_team_member and mattermost_channel_member manage their access from then on. The guests guide ../guides/guests shows how to find them without breaking a plan while they have not accepted yet.
+  Requires a licence with guest accounts, GuestAccountsSettings.Enable, and ServiceSettings.EnableEmailInvitations — which says nothing about guests and is checked before the licence, so a server without it answers 501 however well guests are set up. magic_link needs GuestAccountsSettings.EnableGuestMagicLink as well. And the server needs working SMTP, since the invitation is an email.
 ---
 
 # mattermost_guest_invitation (Resource)
@@ -29,9 +29,9 @@ Sending an invitation is an act, not a state. Mattermost offers no way to read a
 
 To send the same invitation again — because it expired, or the mail went astray — use `terraform apply -replace`.
 
-Once a guest accepts, they are an ordinary account, and `mattermost_team_member` and `mattermost_channel_member` manage their access from then on. See the guide below for finding them without breaking a plan when they have not accepted yet.
+Once a guest accepts, they are an ordinary account, and `mattermost_team_member` and `mattermost_channel_member` manage their access from then on. The [guests guide](../guides/guests) shows how to find them without breaking a plan while they have not accepted yet.
 
-Requires a licence with guest accounts and `GuestAccountsSettings.Enable`; `magic_link` additionally requires `GuestAccountsSettings.EnableGuestMagicLink`. The server also needs working SMTP, since the invitation is an email.
+Requires a licence with guest accounts, `GuestAccountsSettings.Enable`, and `ServiceSettings.EnableEmailInvitations` — which says nothing about guests and is checked before the licence, so a server without it answers `501` however well guests are set up. `magic_link` needs `GuestAccountsSettings.EnableGuestMagicLink` as well. And the server needs working SMTP, since the invitation is an email.
 
 
 

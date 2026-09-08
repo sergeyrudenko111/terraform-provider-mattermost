@@ -86,11 +86,14 @@ func NewGuestInvitationResource() resource.Resource {
 				"astray — use `terraform apply -replace`.\n\n" +
 				"Once a guest accepts, they are an ordinary account, and " +
 				"`mattermost_team_member` and `mattermost_channel_member` manage their access " +
-				"from then on. See the guide below for finding them without breaking a plan when " +
-				"they have not accepted yet.\n\n" +
-				"Requires a licence with guest accounts and `GuestAccountsSettings.Enable`; " +
-				"`magic_link` additionally requires `GuestAccountsSettings.EnableGuestMagicLink`. " +
-				"The server also needs working SMTP, since the invitation is an email.",
+				"from then on. The [guests guide](../guides/guests) shows how to find them " +
+				"without breaking a plan while they have not accepted yet.\n\n" +
+				"Requires a licence with guest accounts, `GuestAccountsSettings.Enable`, and " +
+				"`ServiceSettings.EnableEmailInvitations` — which says nothing about guests and " +
+				"is checked before the licence, so a server without it answers `501` however " +
+				"well guests are set up. `magic_link` needs " +
+				"`GuestAccountsSettings.EnableGuestMagicLink` as well. And the server needs " +
+				"working SMTP, since the invitation is an email.",
 			Attributes: map[string]schema.Attribute{
 				"id": schema.StringAttribute{
 					Computed: true,
@@ -344,7 +347,8 @@ func NewTeamInvitationResource() resource.Resource {
 				"and **destroying does nothing**, because Mattermost offers no way to read a " +
 				"pending invitation and no way to cancel one on its own. Every attribute forces " +
 				"replacement, so a change re-sends. Use `terraform apply -replace` to send the " +
-				"same invitation again.\n\n" +
+				"same invitation again. The [guests guide](../guides/guests) covers both " +
+				"resources.\n\n" +
 				"Requires `ServiceSettings.EnableEmailInvitations` and working SMTP.",
 			Attributes: map[string]schema.Attribute{
 				"id": schema.StringAttribute{

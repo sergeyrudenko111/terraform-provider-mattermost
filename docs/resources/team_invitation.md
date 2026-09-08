@@ -5,7 +5,7 @@ subcategory: ""
 description: |-
   An invitation for people to join a team as ordinary members.
   This is mattermost_guest_invitation for members rather than guests: the invitee joins with the run of the team instead of the channels you name, and needs no guest licence. To invite someone as a guest, or to send a link that signs them in without a password, use mattermost_guest_invitation.
-  The same caveats apply, and they are worth repeating: reading does nothing and destroying does nothing, because Mattermost offers no way to read a pending invitation and no way to cancel one on its own. Every attribute forces replacement, so a change re-sends. Use terraform apply -replace to send the same invitation again.
+  The same caveats apply, and they are worth repeating: reading does nothing and destroying does nothing, because Mattermost offers no way to read a pending invitation and no way to cancel one on its own. Every attribute forces replacement, so a change re-sends. Use terraform apply -replace to send the same invitation again. The guests guide ../guides/guests covers both resources.
   Requires ServiceSettings.EnableEmailInvitations and working SMTP.
 ---
 
@@ -15,7 +15,7 @@ An invitation for people to join a team as ordinary members.
 
 This is `mattermost_guest_invitation` for members rather than guests: the invitee joins with the run of the team instead of the channels you name, and needs no guest licence. To invite someone as a guest, or to send a link that signs them in without a password, use `mattermost_guest_invitation`.
 
-The same caveats apply, and they are worth repeating: **reading does nothing** and **destroying does nothing**, because Mattermost offers no way to read a pending invitation and no way to cancel one on its own. Every attribute forces replacement, so a change re-sends. Use `terraform apply -replace` to send the same invitation again.
+The same caveats apply, and they are worth repeating: **reading does nothing** and **destroying does nothing**, because Mattermost offers no way to read a pending invitation and no way to cancel one on its own. Every attribute forces replacement, so a change re-sends. Use `terraform apply -replace` to send the same invitation again. The [guests guide](../guides/guests) covers both resources.
 
 Requires `ServiceSettings.EnableEmailInvitations` and working SMTP.
 
