@@ -25,6 +25,7 @@ An incoming webhook: a URL that posts a message into a channel when something ou
 - `description` (String) What the webhook is for.
 - `display_name` (String) Name of the webhook, shown in the integrations list.
 - `icon_url` (String) Profile picture to post with. Requires `ServiceSettings.EnablePostIconOverride`.
+- `user_id` (String) ID of the user the webhook posts as. Defaults to the caller. Setting it to another user (for example a bot) requires `manage_others_incoming_webhooks`. Immutable: changing it recreates the webhook.
 - `username` (String) Username to post as, overriding the one on the account that created the webhook. Requires `ServiceSettings.EnablePostUsernameOverride`.
 
 ### Read-Only
@@ -34,4 +35,3 @@ An incoming webhook: a URL that posts a message into a channel when something ou
 - `team_id` (String) ID of the team the webhook belongs to, which follows from its channel.
 - `update_at` (String) When the webhook was last changed (RFC 3339).
 - `url` (String, Sensitive) The address to POST a message to. Anyone holding it can post into the channel, so it is treated as a secret.
-- `user_id` (String) ID of the user the webhook posts as.

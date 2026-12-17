@@ -100,8 +100,13 @@ func NewIncomingWebhookResource() resource.Resource {
 						"false, a caller may name another channel in the payload.",
 				},
 				"user_id": schema.StringAttribute{
-					Computed:            true,
-					MarkdownDescription: "ID of the user the webhook posts as.",
+					Optional: true,
+					Computed: true,
+					MarkdownDescription: "ID of the user the webhook posts as. Defaults to " +
+						"the caller. Setting it to another user (for example a bot) " +
+						"requires `manage_others_incoming_webhooks`. Immutable: " +
+						"changing it recreates the webhook.",
+					PlanModifiers: []planModifierString{useStateForUnknown(), requiresReplace()},
 				},
 				"url": schema.StringAttribute{
 					Computed:  true,
@@ -160,6 +165,7 @@ func NewIncomingWebhookResource() resource.Resource {
 func (m *incomingWebhookModel) hook(id string) *model.IncomingWebhook {
 	return &model.IncomingWebhook{
 		Id:            id,
+		UserId:        strValue(m.UserID),
 		ChannelId:     strValue(m.ChannelID),
 		DisplayName:   strValue(m.DisplayName),
 		Description:   strValue(m.Description),

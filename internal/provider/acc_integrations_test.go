@@ -213,8 +213,11 @@ resource "mattermost_outgoing_webhook" "test" {
 `
 
 const testAccHooksMaximal = testAccHookFixtures + `
+data "mattermost_me" "current" {}
+
 resource "mattermost_incoming_webhook" "test" {
   channel_id     = mattermost_channel.host.id
+  user_id        = data.mattermost_me.current.id
   display_name   = "Acceptance incoming hook"
   description    = "Exercised by the acceptance suite."
   username       = "acc-hook"
@@ -270,6 +273,8 @@ func TestAccWebhooks(t *testing.T) {
 			{
 				Config: accConfig(testAccHooksMaximal, team, channel, trigger),
 				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttrPair("mattermost_incoming_webhook.test",
+						"user_id", "data.mattermost_me.current", "id"),
 					resource.TestCheckResourceAttr("mattermost_incoming_webhook.test",
 						"display_name", "Acceptance incoming hook"),
 					resource.TestCheckResourceAttr("mattermost_incoming_webhook.test",
@@ -301,6 +306,126 @@ func TestAccWebhooks(t *testing.T) {
 				ResourceName:      "mattermost_outgoing_webhook.test",
 				ImportState:       true,
 				ImportStateVerify: true,
+			},
+		},
+	})
+}
+
+// testAccIncomingHookOwnedByBot exercises the user_id override: a hook whose
+// owner is a bot the caller created, which Mattermost allows a session with
+// manage_others_incoming_webhooks to set. The bot is added to the team and
+// channel first because the server refuses a hook whose owner cannot read its
+// channel (server/channels/app/webhook.go: user_membership check).
+const testAccIncomingHookOwnedByBot = `
+resource "mattermost_team" "host" {
+  name         = "%[1]s"
+  display_name = "Webhook host team"
+}
+
+resource "mattermost_channel" "host" {
+  team_id      = mattermost_team.host.id
+  name         = "%[2]s"
+  display_name = "Webhook host channel"
+}
+
+resource "mattermost_bot" "owner" {
+  username = "%[3]s"
+}
+
+resource "mattermost_team_member" "owner" {
+  team_id = mattermost_team.host.id
+  user_id = mattermost_bot.owner.id
+}
+
+resource "mattermost_channel_member" "owner" {
+  channel_id = mattermost_channel.host.id
+  user_id    = mattermost_bot.owner.id
+
+  depends_on = [mattermost_team_member.owner]
+}
+
+resource "mattermost_incoming_webhook" "test" {
+  channel_id = mattermost_channel.host.id
+  user_id    = mattermost_bot.owner.id
+
+  depends_on = [mattermost_channel_member.owner]
+}
+`
+
+// TestAccIncomingWebhookOwnedByBot covers the user_id attribute: a system
+// admin session mints a webhook owned by a bot, posts through that webhook,
+// and expects it to persist that owner — not silently rewrite it to the
+// caller. Changing user_id afterwards must recreate the webhook.
+func TestAccIncomingWebhookOwnedByBot(t *testing.T) {
+	requires(t, "config:ServiceSettings.EnableIncomingWebhooks")
+
+	team := accName(t, "t")
+	channel := accName(t, "c")
+	botA := accName(t, "bota")
+	botB := accName(t, "botb")
+
+	// A second bot, to prove that changing user_id recreates the webhook.
+	configReplaced := `
+resource "mattermost_team" "host" {
+  name         = "` + team + `"
+  display_name = "Webhook host team"
+}
+
+resource "mattermost_channel" "host" {
+  team_id      = mattermost_team.host.id
+  name         = "` + channel + `"
+  display_name = "Webhook host channel"
+}
+
+resource "mattermost_bot" "owner" {
+  username = "` + botB + `"
+}
+
+resource "mattermost_team_member" "owner" {
+  team_id = mattermost_team.host.id
+  user_id = mattermost_bot.owner.id
+}
+
+resource "mattermost_channel_member" "owner" {
+  channel_id = mattermost_channel.host.id
+  user_id    = mattermost_bot.owner.id
+
+  depends_on = [mattermost_team_member.owner]
+}
+
+resource "mattermost_incoming_webhook" "test" {
+  channel_id = mattermost_channel.host.id
+  user_id    = mattermost_bot.owner.id
+
+  depends_on = [mattermost_channel_member.owner]
+}
+`
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6Providers,
+		CheckDestroy:             checkIncomingHookDestroyed(t),
+		Steps: []resource.TestStep{
+			{
+				Config: accConfig(testAccIncomingHookOwnedByBot, team, channel, botA),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttrPair("mattermost_incoming_webhook.test",
+						"user_id", "mattermost_bot.owner", "id"),
+				),
+			},
+			{
+				ResourceName:      "mattermost_incoming_webhook.test",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
+			{
+				// Changing user_id is a replace: the new webhook belongs to
+				// the new bot.
+				Config: configReplaced,
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttrPair("mattermost_incoming_webhook.test",
+						"user_id", "mattermost_bot.owner", "id"),
+				),
 			},
 		},
 	})

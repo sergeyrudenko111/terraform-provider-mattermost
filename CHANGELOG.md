@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+`mattermost_incoming_webhook.user_id` is now optional: a session with
+`manage_others_incoming_webhooks` (stock on `system_admin`) can create a
+webhook owned by another user — typically a bot, so a hook posts as the
+integration rather than the operator who ran the apply. Omitting it keeps the
+previous behaviour and the field remains computed. Changing it after creation
+is a replace, since Mattermost treats the owner as immutable.
+
 ## 0.1.1 (2026-09-03)
 
 ### Fixed
